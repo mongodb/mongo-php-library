@@ -26,6 +26,7 @@ use MongoDB\Exception\InvalidArgumentException;
 use MongoDB\Exception\UnsupportedException;
 
 use function is_int;
+use function MongoDB\is_in_transaction;
 
 /**
  * Operation for the dropIndexes command.
@@ -88,7 +89,7 @@ final class DropIndexes
      */
     public function execute(Server $server): void
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }

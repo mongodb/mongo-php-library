@@ -14,6 +14,7 @@ use MongoDB\Exception\UnsupportedValueException;
 use stdClass;
 
 use function assert;
+use function is_array;
 use function is_string;
 use function sprintf;
 
@@ -34,6 +35,7 @@ final class OperatorEncoder implements Encoder
 
     public function encode(mixed $value): stdClass
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }
@@ -85,8 +87,9 @@ final class OperatorEncoder implements Encoder
             // the value properties are merged into the parent object.
             if ($name === null) {
                 $val = $this->recursiveEncode($val);
-                foreach ($val as $k => $v) {
-                    $result->{$k} = $v;
+                assert(is_array($val) || $val instanceof stdClass);
+                foreach ($val as $k => $v) { // @mago-expect analysis:non-iterable-object-iteration
+                    $result->{(string) $k} = $v;
                 }
             } else {
                 $result->{$name} = $this->recursiveEncode($val);
@@ -119,7 +122,7 @@ final class OperatorEncoder implements Encoder
         assert(is_string($value::NAME));
 
         $object = new stdClass();
-        $object->{$value::NAME} = $result;
+        $object->{$value::NAME} = $result; // @mago-expect analysis:string-member-selector
 
         return $object;
     }

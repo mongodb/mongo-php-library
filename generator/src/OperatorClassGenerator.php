@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace MongoDB\CodeGenerator;
 
+use DateTimeInterface;
 use MongoDB\BSON\Javascript;
+use MongoDB\BSON\Type;
 use MongoDB\Builder\Type\Encode;
+use MongoDB\Builder\Type\FieldQueryInterface;
 use MongoDB\Builder\Type\OperatorInterface;
+use MongoDB\Builder\Type\QueryInterface;
 use MongoDB\Builder\Type\QueryObject;
 use MongoDB\CodeGenerator\Definition\GeneratorDefinition;
 use MongoDB\CodeGenerator\Definition\OperatorDefinition;
@@ -109,7 +113,7 @@ class OperatorClassGenerator extends OperatorGenerator
                 } elseif ($argument->variadic === VariadicType::Object) {
                     $namespace->addUse(stdClass::class);
                     $property->setType(stdClass::class);
-                    $property->addComment('@var stdClass<' . $type->doc . '> $' . $argument->propertyName . rtrim(' ' . $argument->description));
+                    $property->addComment('@var stdClass $' . $argument->propertyName . rtrim(' ' . $argument->description));
                     $namespace->addUseFunction('is_string');
                     $namespace->addUse(InvalidArgumentException::class);
                     $constructor->addBody(<<<PHP
@@ -199,9 +203,17 @@ class OperatorClassGenerator extends OperatorGenerator
                 if ($type->query) {
                     $namespace->addUseFunction('is_array');
                     $namespace->addUse(QueryObject::class);
+                    $namespace->addUse(DateTimeInterface::class);
+                    $namespace->addUse(Type::class);
+                    $namespace->addUse(FieldQueryInterface::class);
+                    $namespace->addUse(QueryInterface::class);
+                    $namespace->addUse(stdClass::class);
+                    $arrayQuery = $argument->propertyName . 'Array';
                     $constructor->addBody(<<<PHP
                         if (is_array(\${$argument->propertyName})) {
-                            \${$argument->propertyName} = QueryObject::create(\${$argument->propertyName});
+                            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> \${$arrayQuery} */
+                            \${$arrayQuery} = \${$argument->propertyName};
+                            \${$argument->propertyName} = QueryObject::create(\${$arrayQuery});
                         }
 
                         PHP);

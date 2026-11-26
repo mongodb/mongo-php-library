@@ -121,12 +121,17 @@ class BSONIterator implements Iterator
             throw new UnexpectedValueException(sprintf('Expected at least %d bytes; %d remaining', self::BSON_SIZE, $this->bufferLength - $this->position));
         }
 
-        [, $documentLength] = unpack('V', substr($this->buffer, $this->position, self::BSON_SIZE));
+        $unpacked = unpack('V', substr($this->buffer, $this->position, self::BSON_SIZE));
+        assert(is_array($unpacked));
+
+        [, $documentLength] = $unpacked;
         assert(is_int($documentLength));
 
         if ($this->bufferLength - $this->position < $documentLength) {
             throw new UnexpectedValueException(sprintf('Expected %d bytes; %d remaining', $documentLength, $this->bufferLength - $this->position));
         }
+
+        assert(is_array($this->options['typeMap']));
 
         $this->current = Document::fromBSON(substr($this->buffer, $this->position, $documentLength))->toPHP($this->options['typeMap']);
         $this->position += $documentLength;

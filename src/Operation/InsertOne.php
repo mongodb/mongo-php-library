@@ -30,6 +30,7 @@ use MongoDB\InsertOneResult;
 use function is_bool;
 use function MongoDB\create_namespace;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 
 /**
  * Operation for inserting a single document with the insert command.
@@ -107,7 +108,7 @@ final class InsertOne
      */
     public function execute(Server $server): InsertOneResult
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if (isset($this->options['writeConcern']) && $inTransaction) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }
@@ -162,7 +163,9 @@ final class InsertOne
     private function validateDocument(array|object $document, DocumentCodec|null $codec): array|object
     {
         if ($codec) {
-            $document = $codec->encode($document);
+            /** @var object $encodableDocument */
+            $encodableDocument = $document;
+            $document = $codec->encode($encodableDocument);
         }
 
         if (! is_document($document)) {

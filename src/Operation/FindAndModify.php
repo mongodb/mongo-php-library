@@ -38,6 +38,7 @@ use function is_object;
 use function is_string;
 use function MongoDB\create_field_path_type_map;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 use function MongoDB\is_pipeline;
 use function MongoDB\is_write_concern_acknowledged;
 use function MongoDB\server_supports_feature;
@@ -227,16 +228,19 @@ final class FindAndModify implements Explainable
     {
         /* CRUD spec requires a client-side error when using "hint" with an
          * unacknowledged write concern on an unsupported server. */
-        if (
-            isset($this->options['writeConcern'])
-            && ! is_write_concern_acknowledged($this->options['writeConcern'])
-            && isset($this->options['hint'])
-            && ! server_supports_feature($server, self::WIRE_VERSION_FOR_HINT)
-        ) {
-            throw UnsupportedException::hintNotSupported();
+        if (isset($this->options['writeConcern'])) {
+            assert($this->options['writeConcern'] instanceof WriteConcern);
+
+            if (
+                ! is_write_concern_acknowledged($this->options['writeConcern'])
+                && isset($this->options['hint'])
+                && ! server_supports_feature($server, self::WIRE_VERSION_FOR_HINT)
+            ) {
+                throw UnsupportedException::hintNotSupported();
+            }
         }
 
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }
@@ -248,18 +252,26 @@ final class FindAndModify implements Explainable
             $result = current($cursor->toArray());
             assert($result instanceof Document);
 
+            /** @var Document|null $value */
             $value = $result->get('value');
+
+            assert($this->options['codec'] instanceof DocumentCodec);
 
             return $value === null ? $value : $this->options['codec']->decode($value);
         }
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap(create_field_path_type_map($this->options['typeMap'], 'value'));
         }
 
         $result = current($cursor->toArray());
 
-        return is_object($result) ? $result->value ?? null : null;
+        /** @var array|object|null $value */
+        $value = is_object($result) ? $result->value ?? null : null;
+
+        return $value;
     }
 
     /**

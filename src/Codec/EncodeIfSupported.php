@@ -38,6 +38,10 @@ trait EncodeIfSupported
     /** @psalm-return ($value is NativeType ? BSONType : $value) */
     public function encodeIfSupported(mixed $value): mixed
     {
-        return $this->canEncode($value) ? $this->encode($value) : $value;
+        if ($this->canEncode($value)) {
+            return $this->encode($value);
+        }
+
+        return $value;
     }
 }

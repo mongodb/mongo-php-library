@@ -256,9 +256,9 @@ final class StreamWrapper
      */
     public function stream_stat(): array
     {
-        assert($this->stream !== null);
-
         $stat = $this->getStatTemplate();
+
+        assert($this->stream !== null);
 
         $stat[2] =
             $stat['mode'] = $this->stream instanceof ReadableStream
@@ -334,6 +334,7 @@ final class StreamWrapper
         assert($this->stream === null);
 
         try {
+            $openedPath = null;
             $this->stream_open($path, 'r', 0, $openedPath);
         } catch (FileNotFoundException) {
             return false;
@@ -344,7 +345,7 @@ final class StreamWrapper
 
     /**
      * @return array{collectionWrapper: CollectionWrapper, file: object}|array{collectionWrapper: CollectionWrapper, filename: string, options: array}
-     * @psalm-return ($mode == 'r' or $mode == 'rb' ? array{collectionWrapper: CollectionWrapper, file: object} : array{collectionWrapper: CollectionWrapper, filename: string, options: array})
+     * @psalm-return ($mode is 'r'|'rb' ? array{collectionWrapper: CollectionWrapper, file: object} : array{collectionWrapper: CollectionWrapper, filename: string, options: array})
      */
     private function getContext(string $path, string $mode): array
     {
@@ -378,6 +379,7 @@ final class StreamWrapper
             throw LogicException::invalidContextCollectionWrapper($context['collectionWrapper']);
         }
 
+        /** @var ContextOptions $context */
         return $context;
     }
 

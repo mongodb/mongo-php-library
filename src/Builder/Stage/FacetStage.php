@@ -31,7 +31,7 @@ final class FacetStage implements StageInterface, OperatorInterface
     public const NAME = '$facet';
     public const PROPERTIES = ['facet' => 'facet'];
 
-    /** @var stdClass<BSONArray|PackedArray|Pipeline|array> $facet */
+    /** @var stdClass $facet */
     public readonly stdClass $facet;
 
     /** @param BSONArray|PackedArray|Pipeline|array ...$facet */

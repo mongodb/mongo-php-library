@@ -31,7 +31,7 @@ final class BitOperator implements UpdateInterface, OperatorInterface
     public const PROPERTIES = ['field' => 'field'];
 
     /**
-     * @var stdClass<Document|Serializable|array|stdClass> $field Each field maps to an object containing exactly one bitwise operation:
+     * @var stdClass $field Each field maps to an object containing exactly one bitwise operation:
      * and, or, or xor.
      */
     public readonly stdClass $field;

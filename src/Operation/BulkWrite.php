@@ -39,6 +39,7 @@ use function key;
 use function MongoDB\create_namespace;
 use function MongoDB\is_document;
 use function MongoDB\is_first_key_operator;
+use function MongoDB\is_in_transaction;
 use function MongoDB\is_pipeline;
 use function sprintf;
 
@@ -207,7 +208,7 @@ final class BulkWrite
      */
     public function execute(Server $server): BulkWriteResult
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }
@@ -222,17 +223,23 @@ final class BulkWrite
             switch ($type) {
                 case self::DELETE_MANY:
                 case self::DELETE_ONE:
-                    $bulk->delete($args[0], $args[1]);
+                    /** @var array{0: array|object, 1?: array} $deleteArgs */
+                    $deleteArgs = $args;
+                    $bulk->delete($deleteArgs[0], $deleteArgs[1] ?? null);
                     break;
 
                 case self::INSERT_ONE:
-                    $insertedIds[$i] = $bulk->insert($args[0]);
+                    /** @var array{0: array|object} $insertArgs */
+                    $insertArgs = $args;
+                    $insertedIds[$i] = $bulk->insert($insertArgs[0]);
                     break;
 
                 case self::UPDATE_MANY:
                 case self::UPDATE_ONE:
                 case self::REPLACE_ONE:
-                    $bulk->update($args[0], $args[1], $args[2]);
+                    /** @var array{0: array|object, 1: array|object, 2?: array} $updateArgs */
+                    $updateArgs = $args;
+                    $bulk->update($updateArgs[0], $updateArgs[1], $updateArgs[2] ?? null);
                     break;
             }
         }
@@ -285,21 +292,26 @@ final class BulkWrite
     }
 
     /**
-     * @psalm-param list<OperationShape> $operations
+     * @psalm-param list<array<string, array<array-key, mixed>>> $operations
      * @psalm-return list<OperationShape>
      */
     private function validateOperations(array $operations, DocumentCodec|null $codec, Encoder $builderEncoder): array
     {
         foreach ($operations as $i => &$operation) {
-            if (! is_array($operation)) {
-                throw InvalidArgumentException::invalidType(sprintf('$operations[%d]', $i), $operation, 'array');
+            /** @var mixed $rawOperation */
+            $rawOperation = $operation;
+
+            if (! is_array($rawOperation)) {
+                throw InvalidArgumentException::invalidType(sprintf('$operations[%d]', $i), $rawOperation, 'array');
             }
 
             if (count($operation) !== 1) {
                 throw new InvalidArgumentException(sprintf('Expected one element in $operation[%d], actually: %d', $i, count($operation)));
             }
 
+            /** @var string $type */
             $type = key($operation);
+            /** @var array<array-key, mixed> $args */
             $args = current($operation);
 
             if (! isset($args[0]) && ! array_key_exists(0, $args)) {
@@ -315,7 +327,9 @@ final class BulkWrite
                     // $args[0] was already validated above. Since DocumentCodec::encode will always return a Document
                     // instance, there is no need to re-validate the returned value here.
                     if ($codec) {
-                        $operation[$type][0] = $codec->encode($args[0]);
+                        /** @var object $encodableDocument */
+                        $encodableDocument = $args[0];
+                        $operation[$type][0] = $codec->encode($encodableDocument);
                     }
 
                     break;
@@ -348,7 +362,9 @@ final class BulkWrite
                     }
 
                     if ($codec) {
-                        $operation[$type][1] = $codec->encode($args[1]);
+                        /** @var object $encodableDocument */
+                        $encodableDocument = $args[1];
+                        $operation[$type][1] = $codec->encode($encodableDocument);
                     }
 
                     if (! is_document($args[1])) {
@@ -360,11 +376,14 @@ final class BulkWrite
                         $args[1] = (object) $args[1];
                     }
 
-                    if (is_first_key_operator($args[1])) {
+                    /** @var array|object $replacement */
+                    $replacement = $args[1];
+
+                    if (is_first_key_operator($replacement)) {
                         throw new InvalidArgumentException(sprintf('First key in $operations[%d]["%s"][1] is an update operator', $i, $type));
                     }
 
-                    if (is_pipeline($args[1], true /* allowEmpty */)) {
+                    if (is_pipeline($replacement, true /* allowEmpty */)) {
                         throw new InvalidArgumentException(sprintf('$operations[%d]["%s"][1] is an update pipeline', $i, $type));
                     }
 
@@ -401,7 +420,9 @@ final class BulkWrite
                         throw new InvalidArgumentException(sprintf('Missing second argument for $operations[%d]["%s"]', $i, $type));
                     }
 
-                    $operation[$type][1] = $args[1] = $builderEncoder->encodeIfSupported($args[1]);
+                    /** @var array|object $encodedUpdate */
+                    $encodedUpdate = $builderEncoder->encodeIfSupported($args[1]);
+                    $operation[$type][1] = $args[1] = $encodedUpdate;
 
                     if ((! is_document($args[1]) || ! is_first_key_operator($args[1])) && ! is_pipeline($args[1])) {
                         throw new InvalidArgumentException(sprintf('Expected update operator(s) or non-empty pipeline for $operations[%d]["%s"][1]', $i, $type));
@@ -413,7 +434,8 @@ final class BulkWrite
                         throw InvalidArgumentException::invalidType(sprintf('$operations[%d]["%s"][2]', $i, $type), $args[2], 'array');
                     }
 
-                    $args[2]['multi'] = $type === self::UPDATE_MANY;
+                    $multi = $type === self::UPDATE_MANY;
+                    $args[2]['multi'] = $multi;
                     $args[2] += ['upsert' => false];
 
                     if (isset($args[2]['arrayFilters']) && ! is_array($args[2]['arrayFilters'])) {
@@ -428,7 +450,7 @@ final class BulkWrite
                         throw InvalidArgumentException::expectedDocumentType(sprintf('$operations[%d]["%s"][2]["sort"]', $i, $type), $args[2]['sort']);
                     }
 
-                    if (isset($args[2]['sort']) && $args[2]['multi']) {
+                    if (isset($args[2]['sort']) && $multi) {
                         throw new InvalidArgumentException(sprintf('"sort" option cannot be used with $operations[%d]["%s"]', $i, $type));
                     }
 
@@ -445,6 +467,9 @@ final class BulkWrite
             }
         }
 
-        return $operations;
+        /** @var list<OperationShape> $validated */
+        $validated = $operations;
+
+        return $validated;
     }
 }

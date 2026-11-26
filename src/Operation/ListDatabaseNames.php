@@ -75,6 +75,7 @@ final class ListDatabaseNames
      */
     public function execute(Server $server): Iterator
     {
+        /** @var list<array{name: string}> $result */
         $result = $this->listDatabases->execute($server);
 
         return new ArrayIterator(array_column($result, 'name'));

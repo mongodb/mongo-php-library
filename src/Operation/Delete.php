@@ -26,9 +26,11 @@ use MongoDB\Driver\WriteConcern;
 use MongoDB\Exception\InvalidArgumentException;
 use MongoDB\Exception\UnsupportedException;
 
+use function assert;
 use function is_string;
 use function MongoDB\create_namespace;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 use function MongoDB\is_write_concern_acknowledged;
 use function MongoDB\server_supports_feature;
 
@@ -130,16 +132,19 @@ final class Delete implements Explainable
     {
         /* CRUD spec requires a client-side error when using "hint" with an
          * unacknowledged write concern on an unsupported server. */
-        if (
-            isset($this->options['writeConcern'])
-            && ! is_write_concern_acknowledged($this->options['writeConcern'])
-            && isset($this->options['hint'])
-            && ! server_supports_feature($server, self::WIRE_VERSION_FOR_HINT)
-        ) {
-            throw UnsupportedException::hintNotSupported();
+        if (isset($this->options['writeConcern'])) {
+            assert($this->options['writeConcern'] instanceof WriteConcern);
+
+            if (
+                ! is_write_concern_acknowledged($this->options['writeConcern'])
+                && isset($this->options['hint'])
+                && ! server_supports_feature($server, self::WIRE_VERSION_FOR_HINT)
+            ) {
+                throw UnsupportedException::hintNotSupported();
+            }
         }
 
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }

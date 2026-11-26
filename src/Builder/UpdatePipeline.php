@@ -28,7 +28,7 @@ final class UpdatePipeline implements IteratorAggregate
     private readonly array $stages;
 
     /**
-     * @psalm-param stage|list<stage> ...$stagesOrPipelines
+     * @psalm-param stage|UpdatePipeline|list<stage|UpdatePipeline> ...$stagesOrPipelines
      *
      * @no-named-arguments
      */

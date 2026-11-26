@@ -31,7 +31,7 @@ final class PullOperator implements UpdateInterface, OperatorInterface
     public const NAME = '$pull';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<DateTimeInterface|FieldQueryInterface|Type|array|bool|float|int|null|stdClass|string> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param DateTimeInterface|FieldQueryInterface|Type|array|bool|float|int|null|stdClass|string ...$field */

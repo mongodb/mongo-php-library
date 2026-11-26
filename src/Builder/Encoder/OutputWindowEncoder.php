@@ -15,6 +15,7 @@ use stdClass;
 
 use function array_key_first;
 use function get_debug_type;
+use function MongoDB\document_to_array;
 use function MongoDB\is_first_key_operator;
 use function sprintf;
 
@@ -35,16 +36,18 @@ final class OutputWindowEncoder implements Encoder
 
     public function encode(mixed $value): stdClass
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }
 
+        /** @var array<array-key, mixed>|object $result */
         $result = $this->recursiveEncode($value->operator);
 
         // Transform the result into an stdClass if a document is provided
         if (! $value->operator instanceof WindowInterface) {
             if (! is_first_key_operator($result)) {
-                $firstKey = array_key_first((array) $result);
+                $firstKey = array_key_first(document_to_array($result));
 
                 throw new LogicException(sprintf('Expected OutputWindow::$operator to be an operator. Got "%s"', $firstKey ?? 'null'));
             }

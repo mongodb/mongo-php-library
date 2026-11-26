@@ -518,10 +518,13 @@ class Bucket
     {
         $options += ['revision' => -1];
 
-        $file = $this->collectionWrapper->findFileByFilenameAndRevision($filename, $options['revision']);
+        /** @var int $revision */
+        $revision = $options['revision'];
+
+        $file = $this->collectionWrapper->findFileByFilenameAndRevision($filename, $revision);
 
         if ($file === null) {
-            throw FileNotFoundException::byFilenameAndRevision($filename, $options['revision'], $this->getFilesNamespace());
+            throw FileNotFoundException::byFilenameAndRevision($filename, $revision, $this->getFilesNamespace());
         }
 
         return $this->openDownloadStreamByFile($file);
@@ -582,7 +585,12 @@ class Bucket
         }
 
         // Use a closure to expose the private method into another class
-        StreamWrapper::setContextResolver($alias, fn (string $path, string $mode, array $context) => $this->resolveStreamContext($path, $mode, $context));
+        StreamWrapper::setContextResolver($alias, function (string $path, string $mode, array $rawContext): array {
+            /** @var array{revision?: int, chunkSizeBytes?: int} $context */
+            $context = $rawContext;
+
+            return $this->resolveStreamContext($path, $mode, $context);
+        });
     }
 
     /**

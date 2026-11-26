@@ -47,7 +47,9 @@ final class CallbackIterator implements Iterator
      */
     public function __construct(Traversable $traversable, callable $callback)
     {
-        $this->iterator = $traversable instanceof Iterator ? $traversable : new IteratorIterator($traversable);
+        /** @var Iterator<TKey, TValue> $iterator */
+        $iterator = $traversable instanceof Iterator ? $traversable : new IteratorIterator($traversable);
+        $this->iterator = $iterator;
         $this->callback = $callback;
     }
 

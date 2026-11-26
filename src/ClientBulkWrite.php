@@ -112,7 +112,9 @@ final class ClientBulkWrite
     public function insertOne(array|object $document, mixed &$id = null): self
     {
         if ($this->codec) {
-            $document = $this->codec->encode($document);
+            /** @var object $encodableDocument */
+            $encodableDocument = $document;
+            $document = $this->codec->encode($encodableDocument);
         }
 
         // Capture the document's _id, which may have been generated, in an optional output variable
@@ -128,7 +130,9 @@ final class ClientBulkWrite
         $filter = $this->builderEncoder->encodeIfSupported($filter);
 
         if ($this->codec) {
-            $replacement = $this->codec->encode($replacement);
+            /** @var object $encodableReplacement */
+            $encodableReplacement = $replacement;
+            $replacement = $this->codec->encode($encodableReplacement);
         }
 
         // Treat empty arrays as replacement documents for BC

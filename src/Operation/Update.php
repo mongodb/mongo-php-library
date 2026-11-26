@@ -32,6 +32,7 @@ use function is_string;
 use function MongoDB\create_namespace;
 use function MongoDB\is_document;
 use function MongoDB\is_first_key_operator;
+use function MongoDB\is_in_transaction;
 use function MongoDB\is_pipeline;
 
 /**
@@ -177,7 +178,7 @@ final class Update implements Explainable
      */
     public function execute(Server $server): UpdateResult
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }

@@ -27,6 +27,7 @@ final class DateTimeEncoder implements Encoder
 
     public function encode(mixed $value): UTCDateTime
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

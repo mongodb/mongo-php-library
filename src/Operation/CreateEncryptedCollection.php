@@ -78,8 +78,11 @@ final class CreateEncryptedCollection
 
         $this->createCollection = new CreateCollection($databaseName, $collectionName, $this->options);
 
-        /** @psalm-var array{ecocCollection?: ?string, escCollection?: ?string} */
-        $encryptedFields = document_to_array($this->options['encryptedFields']);
+        /** @var array|object $encryptedFields */
+        $encryptedFields = $this->options['encryptedFields'];
+
+        /** @psalm-var array{ecocCollection?: string|null, escCollection?: string|null} */
+        $encryptedFields = document_to_array($encryptedFields);
         $enxcolOptions = ['clusteredIndex' => ['key' => ['_id' => 1], 'unique' => true]];
 
         $this->createMetadataCollections = [
@@ -105,8 +108,11 @@ final class CreateEncryptedCollection
      */
     public function createDataKeys(ClientEncryption $clientEncryption, string $kmsProvider, array|null $masterKey): array
     {
-        /** @psalm-var array{fields: list<array{keyId: ?Binary}|object{keyId: ?Binary}>|Serializable|PackedArray} */
-        $encryptedFields = document_to_array($this->options['encryptedFields']);
+        /** @var array|object $encryptedFields */
+        $encryptedFields = $this->options['encryptedFields'];
+
+        /** @psalm-var array{fields?: list<array{keyId: ?Binary}|object{keyId: ?Binary}>|Serializable|PackedArray} */
+        $encryptedFields = document_to_array($encryptedFields);
 
         // NOP if there are no fields to examine
         if (! isset($encryptedFields['fields'])) {

@@ -26,6 +26,7 @@ final class DictionaryEncoder implements Encoder
 
     public function encode(mixed $value): string|int|array|stdClass
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

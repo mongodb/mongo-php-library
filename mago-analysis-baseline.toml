@@ -14,33 +14,9 @@ count = 1
 
 [[issues]]
 file = "examples/atlas_search.php"
-code = "mixed-argument"
-message = "The second value for `echo` is too general."
-count = 1
-
-[[issues]]
-file = "examples/atlas_search.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
-
-[[issues]]
-file = "examples/atlas_search.php"
-code = "mixed-property-access"
-message = "Attempting to access property `$name` on a non-object type (`mixed`)."
-count = 3
-
-[[issues]]
-file = "examples/atlas_search.php"
-code = "mixed-property-access"
-message = "Attempting to access property `$queryable` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "examples/atlas_search.php"
-code = "possibly-invalid-array-access"
-message = "Cannot perform array access on value of type `object`."
-count = 1
+count = 2
 
 [[issues]]
 file = "examples/bulk.php"
@@ -97,12 +73,6 @@ message = 'Ambiguous property access: $test on class `MongoDB\Client`.'
 count = 1
 
 [[issues]]
-file = "examples/gridfs_stream.php"
-code = "possibly-false-argument"
-message = "Argument #1 of function `strlen` is possibly `false`, but parameter type `string` does not accept it."
-count = 1
-
-[[issues]]
 file = "examples/gridfs_stream_wrapper.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $test on class `MongoDB\Client`.'
@@ -125,12 +95,6 @@ file = "examples/persistable.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$data` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 2
-
-[[issues]]
-file = "examples/persistable.php"
-code = "mixed-property-type-coercion"
-message = 'A value with a less specific type `array<int, mixed>` is being assigned to property `$emails` (array<array-key, MongoDB\Examples\Persistable\PersistableEmail>).'
-count = 1
 
 [[issues]]
 file = "examples/persistable.php"
@@ -170,12 +134,6 @@ count = 1
 
 [[issues]]
 file = "examples/typemap.php"
-code = "mixed-property-type-coercion"
-message = 'A value with a less specific type `array<array-key, mixed>` is being assigned to property `$emails` (array<array-key, MongoDB\Examples\Typemap\TypeMapEmail>).'
-count = 1
-
-[[issues]]
-file = "examples/typemap.php"
 code = "non-documented-property"
 message = 'Ambiguous property access: $test on class `MongoDB\Client`.'
 count = 1
@@ -199,12 +157,6 @@ message = 'Ambiguous property access: $with_transaction on class `MongoDB\Databa
 count = 1
 
 [[issues]]
-file = "src/Builder/Accumulator.php"
-code = "docblock-parameter-narrowing"
-message = 'Docblock type `enum(MongoDB\Builder\Type\Optional)|non-empty-string` for parameter `$unit` drops part of native type `enum(MongoDB\Builder\Type\Optional)|enum(MongoDB\Builder\Type\TimeUnit)|string`.'
-count = 1
-
-[[issues]]
 file = "src/Builder/Accumulator/ConcatArraysAccumulator.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
@@ -223,12 +175,6 @@ message = "Type `array` in return type of `encode` is imprecise, equivalent to `
 count = 1
 
 [[issues]]
-file = "src/Builder/BuilderEncoder.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\Builder\BuilderEncoder::encode`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
 file = "src/Builder/Encoder/CombinedFieldQueryEncoder.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
@@ -236,20 +182,8 @@ count = 2
 
 [[issues]]
 file = "src/Builder/Encoder/CombinedFieldQueryEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/CombinedFieldQueryEncoder.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/DateTimeEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
 count = 1
 
 [[issues]]
@@ -259,82 +193,16 @@ message = "Type `array` in return type of `encode` is imprecise, equivalent to `
 count = 1
 
 [[issues]]
-file = "src/Builder/Encoder/DictionaryEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/FieldPathEncoder.php"
-code = "mixed-operand"
-message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/FieldPathEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/FieldPathEncoder.php"
-code = "non-existent-property"
-message = 'Property `$name` does not exist on interface `MongoDB\Builder\Type\FieldPathInterface`.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/OperatorEncoder.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/OperatorEncoder.php"
-code = "invalid-member-selector"
-message = "Invalid type `mixed` used as a member selector; a string is expected."
-count = 1
-
-[[issues]]
 file = "src/Builder/Encoder/OperatorEncoder.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 6
-
-[[issues]]
-file = "src/Builder/Encoder/OperatorEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
+count = 5
 
 [[issues]]
 file = "src/Builder/Encoder/OperatorEncoder.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
 count = 5
-
-[[issues]]
-file = "src/Builder/Encoder/OutputWindowEncoder.php"
-code = "invalid-type-cast"
-message = "Casting `mixed` to `array`."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/OutputWindowEncoder.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\is_first_key_operator`: expected `array<array-key, mixed>|object`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/OutputWindowEncoder.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/OutputWindowEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
 
 [[issues]]
 file = "src/Builder/Encoder/PipelineEncoder.php"
@@ -344,27 +212,9 @@ count = 1
 
 [[issues]]
 file = "src/Builder/Encoder/QueryEncoder.php"
-code = "less-specific-argument"
-message = "Argument type mismatch for argument #2 of `property_exists`: expected `string`, but provided type `array-key` is less specific."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/QueryEncoder.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `get_object_vars`: expected `object`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/QueryEncoder.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
-
-[[issues]]
-file = "src/Builder/Encoder/QueryEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
 
 [[issues]]
 file = "src/Builder/Encoder/QueryEncoder.php"
@@ -377,12 +227,6 @@ file = "src/Builder/Encoder/RecursiveEncode.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
-
-[[issues]]
-file = "src/Builder/Encoder/RecursiveEncode.php"
-code = "possible-method-access-on-null"
-message = "Attempting to call a method on `null`."
-count = 1
 
 [[issues]]
 file = "src/Builder/Encoder/RecursiveEncode.php"
@@ -404,20 +248,8 @@ count = 3
 
 [[issues]]
 file = "src/Builder/Encoder/UpdateEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/UpdateEncoder.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/VariableEncoder.php"
-code = "no-value"
-message = 'Argument #1 passed to method `MongoDB\Exception\UnsupportedValueException::invalidEncodableValue` has type `never`, meaning it cannot produce a value.'
 count = 1
 
 [[issues]]
@@ -542,15 +374,9 @@ count = 1
 
 [[issues]]
 file = "src/Builder/Pipeline.php"
-code = "docblock-parameter-narrowing"
-message = 'Docblock type `MongoDB\Builder\Type\StageInterface|array<string, mixed>|list<MongoDB\Builder\Type\StageInterface|array<string, mixed>|stdClass>|stdClass` for parameter `$stagesOrPipelines` drops part of native type `MongoDB\Builder\Pipeline|MongoDB\Builder\Type\StageInterface|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Pipeline.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/Builder/Pipeline.php"
@@ -559,28 +385,10 @@ message = "Type `array` in property `$stages` is imprecise, equivalent to `array
 count = 1
 
 [[issues]]
-file = "src/Builder/Pipeline.php"
-code = "invalid-property-access"
-message = "Attempting to access property `$stages` on a non-object type (`never`)."
-count = 1
-
-[[issues]]
-file = "src/Builder/Pipeline.php"
-code = "no-value"
-message = "Argument #2 passed to function `array_merge` has type `never`, meaning it cannot produce a value."
-count = 1
-
-[[issues]]
 file = "src/Builder/Query.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$query` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 2
-
-[[issues]]
-file = "src/Builder/Query.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Builder\Type\CombinedFieldQuery::__construct`: expected `list<MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|MongoDB\Builder\Type\QueryInterface|array<array-key, mixed>|null|scalar|stdClass>`, but possibly received `array<array-key, MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|array<array-key, mixed>|null|scalar|stdClass>`.'
-count = 1
 
 [[issues]]
 file = "src/Builder/Query/AllOperator.php"
@@ -592,12 +400,6 @@ count = 1
 file = "src/Builder/Query/AndOperator.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 1
-
-[[issues]]
-file = "src/Builder/Query/ElemMatchOperator.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #1 of `MongoDB\Builder\Type\QueryObject::create`: expected `array<array-key, DateTimeInterface|MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|MongoDB\Builder\Type\QueryInterface|array<array-key, mixed>|null|scalar|stdClass>`, but provided type `array<array-key, mixed>` is less specific.'
 count = 1
 
 [[issues]]
@@ -625,99 +427,21 @@ message = 'Object of type `MongoDB\BSON\Document` cast to `array`. Property visi
 count = 1
 
 [[issues]]
-file = "src/Builder/Stage/AddFieldsStage.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/FacetStage.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/GeoNearStage.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #1 of `MongoDB\Builder\Type\QueryObject::create`: expected `array<array-key, DateTimeInterface|MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|MongoDB\Builder\Type\QueryInterface|array<array-key, mixed>|null|scalar|stdClass>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/GraphLookupStage.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #1 of `MongoDB\Builder\Type\QueryObject::create`: expected `array<array-key, DateTimeInterface|MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|MongoDB\Builder\Type\QueryInterface|array<array-key, mixed>|null|scalar|stdClass>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/GroupStage.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/MatchStage.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #1 of `MongoDB\Builder\Type\QueryObject::create`: expected `array<array-key, DateTimeInterface|MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|MongoDB\Builder\Type\QueryInterface|array<array-key, mixed>|null|scalar|stdClass>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/ProjectStage.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/SetStage.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Stage/SortStage.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
 file = "src/Builder/Stage/UnsetStage.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
 count = 1
 
 [[issues]]
-file = "src/Builder/Stage/VectorSearchStage.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #1 of `MongoDB\Builder\Type\QueryObject::create`: expected `array<array-key, DateTimeInterface|MongoDB\BSON\Type|MongoDB\Builder\Type\FieldQueryInterface|MongoDB\Builder\Type\QueryInterface|array<array-key, mixed>|null|scalar|stdClass>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 2
-
-[[issues]]
 file = "src/Builder/Type/CombinedFieldQuery.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
 count = 1
 
 [[issues]]
-file = "src/Builder/Type/CombinedFieldQuery.php"
-code = "possibly-null-argument"
-message = "Argument #1 of function `array_key_exists` is possibly `null`, but parameter type `bool|float|int|string` does not accept it."
-count = 1
-
-[[issues]]
-file = "src/Builder/Type/CombinedFieldQuery.php"
-code = "possibly-null-array-index"
-message = "Possibly using `null` as an array index to access element."
-count = 1
-
-[[issues]]
 file = "src/Builder/Type/DictionaryInterface.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getValue` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Builder/Type/OutputWindow.php"
-code = "docblock-parameter-narrowing"
-message = 'Docblock type `enum(MongoDB\Builder\Type\Optional)|non-empty-string` for parameter `$unit` drops part of native type `enum(MongoDB\Builder\Type\Optional)|enum(MongoDB\Builder\Type\TimeUnit)|string`.'
 count = 1
 
 [[issues]]
@@ -787,135 +511,15 @@ message = "Type `array` in property `$update` is imprecise, equivalent to `array
 count = 1
 
 [[issues]]
-file = "src/Builder/Update.php"
-code = "mixed-return-statement"
-message = "Could not infer a precise return type for function `{closure:src/Builder/Update.php:40:17}`. Saw type `mixed`."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update.php"
-code = "non-existent-property"
-message = 'Property `$name` does not exist on interface `MongoDB\Builder\Type\FieldPathInterface`.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/AddToSetOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/BitOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/CurrentDateOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/IncOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/MaxOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/MinOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/MulOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/PopOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/PullAllOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/PullOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/PushOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/RenameOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/SetOnInsertOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/SetOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/Update/UnsetOperator.php"
-code = "excess-template-parameter"
-message = "Too many template arguments for `stdClass`: expected 0, but found 1."
-count = 1
-
-[[issues]]
-file = "src/Builder/UpdatePipeline.php"
-code = "docblock-parameter-narrowing"
-message = 'Docblock type `MongoDB\Builder\Type\UpdateStageInterface|array<string, mixed>|list<MongoDB\Builder\Type\UpdateStageInterface|array<string, mixed>|stdClass>|stdClass` for parameter `$stagesOrPipelines` drops part of native type `MongoDB\Builder\Type\UpdateStageInterface|MongoDB\Builder\UpdatePipeline|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
 file = "src/Builder/UpdatePipeline.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/Builder/UpdatePipeline.php"
 code = "imprecise-type"
 message = "Type `array` in property `$stages` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Builder/UpdatePipeline.php"
-code = "invalid-property-access"
-message = "Attempting to access property `$stages` on a non-object type (`never`)."
-count = 1
-
-[[issues]]
-file = "src/Builder/UpdatePipeline.php"
-code = "no-value"
-message = "Argument #2 passed to function `array_merge` has type `never`, meaning it cannot produce a value."
 count = 1
 
 [[issues]]
@@ -946,12 +550,6 @@ count = 1
 file = "src/ChangeStream.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getResumeToken` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/ChangeStream.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\ChangeStream::getCursorId`: expected `MongoDB\BSON\Int64`, but found `unknown-ref(MongoDB\BSON\Int64)`.'
 count = 1
 
 [[issues]]
@@ -1007,36 +605,6 @@ file = "src/ClientBulkWrite.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$update` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 2
-
-[[issues]]
-file = "src/ClientBulkWrite.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Codec\DocumentCodec::encode`: expected `object`, but possibly received `array<array-key, mixed>|object`.'
-count = 2
-
-[[issues]]
-file = "src/Codec/DecodeIfSupported.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\Codec\DecodeIfSupported::decodeIfSupported`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Codec/EncodeIfSupported.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\Codec\EncodeIfSupported::encodeIfSupported`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "falsable-return-statement"
-message = '''Function `MongoDB\Collection::createIndex` is declared to return `string` but possibly returns 'false' (inferred as `false|string`).'''
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "falsable-return-statement"
-message = '''Function `MongoDB\Collection::createSearchIndex` is declared to return `string` but possibly returns 'false' (inferred as `false|string`).'''
-count = 1
 
 [[issues]]
 file = "src/Collection.php"
@@ -1147,48 +715,6 @@ message = "Type `array` in return type of `inheritWriteOptions` is imprecise, eq
 count = 1
 
 [[issues]]
-file = "src/Collection.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\Collection::createIndex`: expected `string`, but found `false|string`.'
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\Collection::createSearchIndex`: expected `string`, but found `false|string`.'
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Builder\Pipeline::__construct`: expected `MongoDB\Builder\Type\StageInterface|array<string, mixed>|list<MongoDB\Builder\Type\StageInterface|array<string, mixed>|stdClass>|stdClass`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "src/Collection.php"
-code = "mixed-property-type-coercion"
-message = 'A value with a less specific type `MongoDB\Builder\BuilderEncoder|MongoDB\Codec\Encoder<mixed, mixed>` is being assigned to property `$builderEncoder` (MongoDB\Codec\Encoder<MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass, mixed>).'
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\is_last_pipeline_operator_write`: expected `array<array-key, mixed>`, but possibly received `MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #3 of `MongoDB\Operation\Aggregate::__construct`: expected `array<array-key, mixed>`, but possibly received `MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
-file = "src/Collection.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #4 of `MongoDB\Operation\Watch::__construct`: expected `array<array-key, mixed>`, but possibly received `MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
 file = "src/Command/ListCollections.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
@@ -1240,36 +766,6 @@ count = 1
 file = "src/Database.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `modifyCollection` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Database.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Builder\Pipeline::__construct`: expected `MongoDB\Builder\Type\StageInterface|array<string, mixed>|list<MongoDB\Builder\Type\StageInterface|array<string, mixed>|stdClass>|stdClass`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "src/Database.php"
-code = "mixed-property-type-coercion"
-message = 'A value with a less specific type `MongoDB\Builder\BuilderEncoder|MongoDB\Codec\Encoder<mixed, mixed>` is being assigned to property `$builderEncoder` (MongoDB\Codec\Encoder<MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass, mixed>).'
-count = 1
-
-[[issues]]
-file = "src/Database.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\is_last_pipeline_operator_write`: expected `array<array-key, mixed>`, but possibly received `MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
-file = "src/Database.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #3 of `MongoDB\Operation\Aggregate::__construct`: expected `array<array-key, mixed>`, but possibly received `MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass`.'
-count = 1
-
-[[issues]]
-file = "src/Database.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #4 of `MongoDB\Operation\Watch::__construct`: expected `array<array-key, mixed>`, but possibly received `MongoDB\BSON\Document|MongoDB\BSON\PackedArray|array<array-key, mixed>|stdClass`.'
 count = 1
 
 [[issues]]
@@ -1363,24 +859,6 @@ message = "Function `openUploadStream` is missing a return type hint."
 count = 1
 
 [[issues]]
-file = "src/GridFS/Bucket.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `MongoDB\GridFS\CollectionWrapper::findFileByFilenameAndRevision`: expected `int`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/GridFS/Bucket.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `MongoDB\GridFS\Exception\FileNotFoundException::byFilenameAndRevision`: expected `int`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/GridFS/Bucket.php"
-code = "possibly-invalid-argument"
-message = '''Possible argument type mismatch for argument #3 of `MongoDB\GridFS\Bucket::resolveStreamContext`: expected `array{'chunkSizeBytes'?: int, 'revision'?: int}`, but possibly received `array<array-key, mixed>`.'''
-count = 1
-
-[[issues]]
 file = "src/GridFS/CollectionWrapper.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$actualKeys` is imprecise, equivalent to `array<array-key, mixed>`."
@@ -1417,39 +895,15 @@ message = "Parameter `$source` is missing a type hint."
 count = 3
 
 [[issues]]
-file = "src/GridFS/Exception/StreamException.php"
-code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'uri' accessed on `array{'base64'?: bool, 'blocked'?: bool, 'charset'?: string, 'crypto'?: array{'cipher_bits': int, 'cipher_name': string, 'cipher_version': string, 'protocol': string}, 'eof'?: bool, 'mediatype'?: string, 'mode': string, 'seekable': bool, 'stream_type': string, 'timed_out'?: bool, 'unread_bytes': int, 'uri'?: string, 'wrapper_data'?: mixed, 'wrapper_type'?: string}`."
-count = 5
-
-[[issues]]
 file = "src/GridFS/ReadableStream.php"
 code = "ambiguous-object-property-access"
 message = "Cannot statically verify property access on a generic `object` type."
-count = 6
+count = 3
 
 [[issues]]
 file = "src/GridFS/ReadableStream.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `__debugInfo` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/GridFS/ReadableStream.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\GridFS\Exception\CorruptFileException::unexpectedIndex`: expected `int`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/GridFS/ReadableStream.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "src/GridFS/ReadableStream.php"
-code = "mixed-operand"
-message = "Right operand in `>` comparison has `mixed` type."
 count = 1
 
 [[issues]]
@@ -1472,18 +926,6 @@ count = 1
 
 [[issues]]
 file = "src/GridFS/StreamWrapper.php"
-code = "less-specific-nested-return-statement"
-message = '''Returned type `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'file'?: mixed, 'filename'?: mixed, 'options'?: mixed}|array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, ...}` is less specific than the declared return type `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'file'?: object, 'filename'?: string, 'options'?: array<array-key, mixed>}` for function `MongoDB\GridFS\StreamWrapper::getContext` due to nested 'mixed'.'''
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "malformed-docblock-comment"
-message = "Failed to parse function-like docblock comment."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
 code = "missing-property-type"
 message = "Property `$context` is missing a type hint."
 count = 1
@@ -1492,48 +934,6 @@ count = 1
 file = "src/GridFS/StreamWrapper.php"
 code = "mixed-assignment"
 message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "possible-method-access-on-null"
-message = "Attempting to call a method on `null`."
-count = 2
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "possibly-invalid-argument"
-message = '''Possible argument type mismatch for argument #1 of `MongoDB\GridFS\StreamWrapper::initReadableStream`: expected `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'file': object}`, but possibly received `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'file'?: object, 'filename'?: string, 'options'?: array<array-key, mixed>}`.'''
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "possibly-invalid-argument"
-message = '''Possible argument type mismatch for argument #1 of `MongoDB\GridFS\StreamWrapper::initWritableStream`: expected `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'filename': string, 'options': array<array-key, mixed>}`, but possibly received `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'file'?: object, 'filename'?: string, 'options'?: array<array-key, mixed>}`.'''
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `MongoDB\GridFS\CollectionWrapper::deleteFileAndChunksByFilename` is possibly `null`, but parameter type `string` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `MongoDB\GridFS\CollectionWrapper::updateFilenameForFilename` is possibly `null`, but parameter type `string` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "possibly-undefined-string-array-index"
-message = '''Possibly undefined array key 'filename' accessed on `array{'collectionWrapper': MongoDB\GridFS\CollectionWrapper, 'file'?: object, 'filename'?: string, 'options'?: array<array-key, mixed>}`.'''
-count = 2
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "reference-to-undefined-variable"
-message = "Reference created from a previously undefined variable `$openedPath`."
 count = 1
 
 [[issues]]
@@ -1562,12 +962,6 @@ count = 1
 
 [[issues]]
 file = "src/Model/AutoEncryptionOptions.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 1
-
-[[issues]]
-file = "src/Model/AutoEncryptionOptions.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$kmsProviders` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -1582,18 +976,6 @@ count = 1
 file = "src/Model/AutoEncryptionOptions.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `toArray` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Model/AutoEncryptionOptions.php"
-code = "no-value"
-message = 'Argument #2 passed to method `MongoDB\Exception\InvalidArgumentException::invalidType` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Model/AutoEncryptionOptions.php"
-code = "redundant-logical-operation"
-message = "Redundant `&&` operation: left operand is evaluated and right operand is always falsy."
 count = 1
 
 [[issues]]
@@ -1616,12 +998,6 @@ count = 1
 
 [[issues]]
 file = "src/Model/BSONArray.php"
-code = "incompatible-parameter-type"
-message = 'Parameter `$data` of `MongoDB\Model\BSONArray::bsonunserialize()` expects type `array<int, mixed>` but parent `MongoDB\BSON\Unserializable::bsonunserialize()` expects type `array<array-key, mixed>`'
-count = 1
-
-[[issues]]
-file = "src/Model/BSONArray.php"
 code = "missing-return-type"
 message = "Function `__clone` is missing a return type hint."
 count = 1
@@ -1640,12 +1016,6 @@ count = 1
 
 [[issues]]
 file = "src/Model/BSONDocument.php"
-code = "incompatible-parameter-type"
-message = 'Parameter `$data` of `MongoDB\Model\BSONDocument::bsonunserialize()` expects type `array<string, mixed>` but parent `MongoDB\BSON\Unserializable::bsonunserialize()` expects type `array<array-key, mixed>`'
-count = 1
-
-[[issues]]
-file = "src/Model/BSONDocument.php"
 code = "missing-return-type"
 message = "Function `__clone` is missing a return type hint."
 count = 1
@@ -1657,57 +1027,15 @@ message = "Assigning `mixed` type to a variable may lead to unexpected behavior.
 count = 1
 
 [[issues]]
-file = "src/Model/BSONDocument.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `ArrayObject::__construct`: expected `class-string<ArrayIterator<array-key, mixed>>`, but possibly received `class-string<ArrayIterator<string, mixed>>|class-string<ArrayObject<string, mixed>>`."
-count = 1
-
-[[issues]]
 file = "src/Model/BSONIterator.php"
 code = "imprecise-type"
 message = "Type `array` in property `$current` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
 
 [[issues]]
-file = "src/Model/BSONIterator.php"
-code = "invalid-destructuring-source"
-message = "Invalid destructuring assignment: Cannot unpack type `array{1: int<0, 4294967295>}|false` into variables."
-count = 1
-
-[[issues]]
-file = "src/Model/BSONIterator.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\BSON\Document::toPHP`: expected `array<array-key, mixed>|null`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Model/BSONIterator.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Model/CachingIterator.php"
-code = "invalid-property-assignment-value"
-message = '''Invalid type for property `$items`: expected `list<array{0: ('TKey.mongodb\model\cachingiterator extends array-key), 1: ('TValue.mongodb\model\cachingiterator extends mixed)}>`, but got `non-empty-list<array{0: ('TKey.mongodb\model\cachingiterator extends array-key)|null, 1: ('TValue.mongodb\model\cachingiterator extends mixed)|null}>`.'''
-count = 1
-
-[[issues]]
-file = "src/Model/CachingIterator.php"
-code = "mixed-property-type-coercion"
-message = '''A value with a less specific type `Iterator<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>|IteratorIterator<mixed, mixed, DOMNodeList<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>|DatePeriod<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>|Ds\Collection<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>|IteratorAggregate<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>|PDOStatement<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>>` is being assigned to property `$iterator` (Iterator<('TKey.mongodb\model\cachingiterator extends array-key), ('TValue.mongodb\model\cachingiterator extends mixed)>).'''
-count = 1
-
-[[issues]]
 file = "src/Model/CallbackIterator.php"
 code = "missing-property-type"
 message = "Property `$callback` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Model/CallbackIterator.php"
-code = "mixed-property-type-coercion"
-message = '''A value with a less specific type `Iterator<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>|IteratorIterator<mixed, mixed, DOMNodeList<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>|DatePeriod<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>|Ds\Collection<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>|IteratorAggregate<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>|PDOStatement<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>>` is being assigned to property `$iterator` (Iterator<('TKey.mongodb\model\callbackiterator extends array-key), ('TValue.mongodb\model\callbackiterator extends mixed)>).'''
 count = 1
 
 [[issues]]
@@ -1736,12 +1064,6 @@ count = 1
 
 [[issues]]
 file = "src/Model/ChangeStreamIterator.php"
-code = "invalid-property-assignment-value"
-message = 'Invalid type for property `$server`: expected `MongoDB\Driver\Server`, but got `unknown-ref(MongoDB\Driver\Server)`.'
-count = 1
-
-[[issues]]
-file = "src/Model/ChangeStreamIterator.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
@@ -1750,30 +1072,6 @@ count = 2
 file = "src/Model/CodecCursor.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$typemap` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Model/CodecCursor.php"
-code = "incompatible-return-type"
-message = 'Return type `MongoDB\BSON\Int64` of `MongoDB\Model\CodecCursor::getid()` is incompatible with parent return type `unknown-ref(MongoDB\BSON\Int64)` of `MongoDB\Driver\CursorInterface::getid()`'
-count = 1
-
-[[issues]]
-file = "src/Model/CodecCursor.php"
-code = "incompatible-return-type"
-message = 'Return type `MongoDB\Driver\Server` of `MongoDB\Model\CodecCursor::getserver()` is incompatible with parent return type `unknown-ref(MongoDB\Driver\Server)` of `MongoDB\Driver\CursorInterface::getserver()`'
-count = 1
-
-[[issues]]
-file = "src/Model/CodecCursor.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\Model\CodecCursor::getId`: expected `MongoDB\BSON\Int64`, but found `unknown-ref(MongoDB\BSON\Int64)`.'
-count = 1
-
-[[issues]]
-file = "src/Model/CodecCursor.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\Model\CodecCursor::getServer`: expected `MongoDB\Driver\Server`, but found `unknown-ref(MongoDB\Driver\Server)`.'
 count = 1
 
 [[issues]]
@@ -1874,50 +1172,8 @@ count = 1
 
 [[issues]]
 file = "src/Model/IndexInput.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `nonnull`, which is not iterable."
-count = 1
-
-[[issues]]
-file = "src/Model/IndexInput.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Model\IndexInput::generateIndexName`: expected `array<array-key, mixed>|object`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Model/IndexInput.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "src/Model/IndexInput.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
-
-[[issues]]
-file = "src/Model/IndexInput.php"
-code = "mixed-operand"
-message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
-count = 1
-
-[[issues]]
-file = "src/Model/IndexInput.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\Model\IndexInput::__toString`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Model/SearchIndexInput.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 3
-
-[[issues]]
-file = "src/Model/SearchIndexInput.php"
-code = "redundant-logical-operation"
-message = "Redundant `&&` operation: left operand is evaluated and right operand is always falsy."
 count = 2
 
 [[issues]]
@@ -1939,40 +1195,10 @@ message = "Type `array` in return type of `getCommandDocument` is imprecise, equ
 count = 1
 
 [[issues]]
-file = "src/Operation/Aggregate.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Driver\CursorInterface::setTypeMap`: expected `array<array-key, mixed>`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/Aggregate.php"
-code = "mixed-argument"
-message = '''Invalid argument type for argument #2 of `MongoDB\Model\CodecCursor::fromCursor`: expected `MongoDB\Codec\DocumentCodec<('NativeClass.mongodb\model\codeccursor::fromcursor() extends object)>`, but found `nonnull`.'''
-count = 1
-
-[[issues]]
-file = "src/Operation/Aggregate.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/Aggregate.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "false-argument"
-message = "Argument #2 of function `array_key_exists` is `false`, but parameter type `array<array-key, mixed>` does not accept it."
-count = 1
-
-[[issues]]
 file = "src/Operation/BulkWrite.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 3
+count = 1
 
 [[issues]]
 file = "src/Operation/BulkWrite.php"
@@ -1990,132 +1216,6 @@ count = 1
 file = "src/Operation/BulkWrite.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createExecuteOptions` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "invalid-return-statement"
-message = '''Invalid return type for function `MongoDB\Operation\BulkWrite::validateOperations`: expected `list<array{'deleteMany': array{0: array<array-key, mixed>|object, 1?: array<array-key, mixed>}}|array{'deleteOne': array{0: array<array-key, mixed>|object, 1?: array<array-key, mixed>}}|array{'insertOne': array{0: array<array-key, mixed>|object}}|array{'replaceOne': array{0: array<array-key, mixed>|object, 1: array<array-key, mixed>|object, 2?: array<array-key, mixed>}}|array{'updateMany': array{0: array<array-key, mixed>|object, 1: array<array-key, mixed>|object, 2?: array<array-key, mixed>}}|array{'updateOne': array{0: array<array-key, mixed>|object, 1: array<array-key, mixed>|object, 2?: array<array-key, mixed>}}>`, but found `list<array{'deleteMany'?: array{0: mixed, 1?: array<array-key, mixed>}, 'deleteOne'?: array{0: mixed, 1?: array<array-key, mixed>}, 'insertOne'?: array{0: array<array-key, mixed>|object}|list{MongoDB\BSON\Document}, 'replaceOne'?: array{0: mixed, 1: array<array-key, mixed>|object, 2?: array<array-key, mixed>}|list{mixed, MongoDB\BSON\Document, array{'upsert': bool, ...}}, 'updateMany'?: array{0: mixed, 1: mixed, 2?: array<array-key, mixed>}, 'updateOne'?: array{0: mixed, 1: mixed, 2?: array<array-key, mixed>}}>`.'''
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\is_first_key_operator`: expected `array<array-key, mixed>|object`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\is_pipeline`: expected `array<array-key, mixed>|object`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 2
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "no-value"
-message = 'Argument #2 passed to method `MongoDB\Exception\InvalidArgumentException::invalidType` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-false-argument"
-message = "Argument #2 of function `array_key_exists` is possibly `false`, but parameter type `array<array-key, mixed>` does not accept it."
-count = 2
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-false-array-access"
-message = "Cannot perform array access on possibly `false` value."
-count = 27
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Codec\DocumentCodec::encode`: expected `object`, but possibly received `array<array-key, mixed>|null|object`.'
-count = 2
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #2 of `MongoDB\Driver\BulkWrite::delete`: expected `array<array-key, mixed>|null`, but possibly received `array<array-key, mixed>|null|object`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of function `MongoDB\is_first_key_operator` is possibly `null`, but parameter type `array<array-key, mixed>|object` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of function `MongoDB\is_pipeline` is possibly `null`, but parameter type `array<array-key, mixed>|object` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `MongoDB\Codec\DocumentCodec::encode` is possibly `null`, but parameter type `object` does not accept it.'
-count = 2
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `MongoDB\Driver\BulkWrite::delete` is possibly `null`, but parameter type `array<array-key, mixed>|object` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `MongoDB\Driver\BulkWrite::insert` is possibly `null`, but parameter type `array<array-key, mixed>|object` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `MongoDB\Driver\BulkWrite::update` is possibly `null`, but parameter type `array<array-key, mixed>|object` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-null-argument"
-message = 'Argument #2 of method `MongoDB\Driver\BulkWrite::update` is possibly `null`, but parameter type `array<array-key, mixed>|object` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array key 1 accessed on `array{0: array<array-key, mixed>|object, 1?: array<array-key, mixed>|object, 2?: array<array-key, mixed>}`."
-count = 7
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array key 1 accessed on `array{0: array<array-key, mixed>|object, 1?: array{}|object, 2?: array<array-key, mixed>}`."
-count = 1
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array key 1 accessed on `array{0: array<array-key, mixed>|object, 1?: non-empty-array<array-key, mixed>|object, 2?: array<array-key, mixed>}`."
-count = 2
-
-[[issues]]
-file = "src/Operation/BulkWrite.php"
-code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array key 2 accessed on `array{0: array<array-key, mixed>|object, 1?: array<array-key, mixed>|object, 2?: array<array-key, mixed>}`."
 count = 1
 
 [[issues]]
@@ -2146,18 +1246,6 @@ count = 1
 file = "src/Operation/Count.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/Count.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/Count.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
@@ -2180,12 +1268,6 @@ count = 1
 
 [[issues]]
 file = "src/Operation/CreateEncryptedCollection.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateEncryptedCollection.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$masterKey` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -2198,26 +1280,8 @@ count = 1
 
 [[issues]]
 file = "src/Operation/CreateEncryptedCollection.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\document_to_array`: expected `array<array-key, mixed>|object`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateEncryptedCollection.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\document_to_array`: expected `array<array-key, mixed>|object`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateEncryptedCollection.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateEncryptedCollection.php"
-code = "never-return"
-message = "Cannot return value with type 'never' from this function."
 count = 1
 
 [[issues]]
@@ -2228,68 +1292,20 @@ count = 1
 
 [[issues]]
 file = "src/Operation/CreateIndexes.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateIndexes.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
-
-[[issues]]
-file = "src/Operation/CreateIndexes.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateIndexes.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
 file = "src/Operation/CreateSearchIndexes.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateSearchIndexes.php"
-code = "imprecise-type"
-message = "Type `array` in property `$indexes` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateSearchIndexes.php"
-code = "less-specific-nested-return-statement"
-message = '''Returned type `array<array-key, mixed>` is less specific than the declared return type `array<array-key, string>` for function `MongoDB\Operation\CreateSearchIndexes::execute` due to nested 'mixed'.'''
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateSearchIndexes.php"
-code = "no-value"
-message = 'Argument #2 passed to method `MongoDB\Exception\InvalidArgumentException::invalidType` has type `never`, meaning it cannot produce a value.'
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateSearchIndexes.php"
-code = "possibly-invalid-argument"
-message = '''Possible argument type mismatch for argument #1 of `MongoDB\Model\SearchIndexInput::__construct`: expected `array{'definition': array{'analyzer'?: string, 'analyzers'?: list<array{'charFilters'?: list<array{'ignoredTags'?: list<string>, 'type': string('htmlStrip')}|array{'mappings'?: array<string, string>, 'type': string('mapping')}|array{'type': string('icuNormalize')|string('persian')}>, 'name': string, 'tokenFilters'?: list<array{'type': string, ...}>, 'tokenizer': array{'type': string}}>, 'fields'?: list<array{'hnswOptions'?: array{'maxEdges'?: int, 'numEdgeCandidates'?: int}, 'indexingMethod'?: string('flat')|string('hnsw'), 'modality': string('text'), 'model': string, 'numDimensions'?: int, 'path': string, 'quantization'?: string('binary')|string('binaryNoRescore')|string('float')|string('scalar'), 'similarity'?: string('cosine')|string('dotProduct')|string('euclidean'), 'type': string('autoEmbed')}|array{'hnswOptions'?: array{'maxEdges'?: int, 'numEdgeCandidates'?: int}, 'indexingMethod'?: string('flat')|string('hnsw'), 'numDimensions': int, 'path': string, 'quantization'?: string('binary')|string('none')|string('scalar'), 'similarity': string('cosine')|string('dotProduct')|string('euclidean'), 'type': string('vector')}|array{'path': string, 'type': string('filter')}>, 'mappings'?: array{'dynamic'?: bool, 'fields'?: array<string, array{'analyzer'?: string, 'foldDiacritics'?: bool, 'maxGrams'?: int, 'minGrams'?: int, 'similarity'?: array{'type': string('bm25')|string('boolean')|string('stableTfl')}, 'tokenization'?: string('edgeGram')|string('nGram')|string('rightEdgeGram'), 'type': string('autocomplete')}|array{'analyzer'?: string, 'ignoreAbove'?: int, 'indexOptions'?: string('docs')|string('freqs')|string('offsets')|string('positions'), 'multi'?: array<string, array<string, mixed>>, 'norms'?: string('include')|string('omit'), 'searchAnalyzer'?: string, 'similarity'?: array{'type': string('bm25')|string('boolean')|string('stableTfl')}, 'store'?: bool, 'type': string('string')}|array{'dynamic'?: bool, 'fields': array<string, array<array-key, mixed>>, 'type': string('document')|string('embeddedDocuments')}|array{'indexDoubles'?: bool, 'indexIntegers'?: bool, 'representation'?: string('double')|string('int64'), 'type': string('number')|string('numberFacet')}|array{'indexShapes'?: bool, 'type': string('geo')}|array{'normalizer'?: string('lowercase')|string('none'), 'type': string('token')}|array{'type': string('boolean')|string('date')|string('dateFacet')|string('objectId')|string('stringFacet')|string('uuid')}|list<array{'type': string, ...}>>}, 'searchAnalyzer'?: string, 'storedSource'?: array{'exclude': list<string>}|array{'include': list<string>}|bool, 'synonyms'?: list<array{'analyzer': string, 'name': string, 'source'?: array{'collection': string}}>}|object, 'name'?: string, 'type'?: string}`, but possibly received `array<array-key, mixed>`.'''
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
 file = "src/Operation/DatabaseCommand.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/DatabaseCommand.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Driver\CursorInterface::setTypeMap`: expected `array<array-key, mixed>`, but found `nonnull`.'
 count = 1
 
 [[issues]]
@@ -2314,24 +1330,6 @@ count = 1
 file = "src/Operation/Delete.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/Delete.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\is_write_concern_acknowledged`: expected `MongoDB\Driver\WriteConcern`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/Delete.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/Delete.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
@@ -2371,39 +1369,9 @@ message = "Type `array` in return type of `getCommandDocument` is imprecise, equ
 count = 1
 
 [[issues]]
-file = "src/Operation/Distinct.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\create_field_path_type_map`: expected `array<array-key, mixed>`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/Distinct.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/Distinct.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 1
-
-[[issues]]
 file = "src/Operation/DropCollection.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/DropCollection.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/DropCollection.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
@@ -2413,27 +1381,9 @@ message = "Type `array` in return type of `createOptions` is imprecise, equivale
 count = 1
 
 [[issues]]
-file = "src/Operation/DropEncryptedCollection.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\document_to_array`: expected `array<array-key, mixed>|object`, but found `nonnull`.'
-count = 1
-
-[[issues]]
 file = "src/Operation/DropIndexes.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/DropIndexes.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/DropIndexes.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
@@ -2450,12 +1400,6 @@ count = 1
 
 [[issues]]
 file = "src/Operation/Explain.php"
-code = "falsable-return-statement"
-message = '''Function `MongoDB\Operation\Explain::execute` is declared to return `array<array-key, mixed>|object` but possibly returns 'false' (inferred as `array<array-key, mixed>|false|object`).'''
-count = 1
-
-[[issues]]
-file = "src/Operation/Explain.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -2464,18 +1408,6 @@ count = 1
 file = "src/Operation/Explain.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `execute` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/Explain.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\Operation\Explain::execute`: expected `array<array-key, mixed>|object`, but found `array<array-key, mixed>|false|object`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/Explain.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Driver\CursorInterface::setTypeMap`: expected `array<array-key, mixed>`, but found `nonnull`.'
 count = 1
 
 [[issues]]
@@ -2500,30 +1432,6 @@ count = 1
 file = "src/Operation/Find.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/Find.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Driver\CursorInterface::setTypeMap`: expected `array<array-key, mixed>`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/Find.php"
-code = "mixed-argument"
-message = '''Invalid argument type for argument #2 of `MongoDB\Model\CodecCursor::fromCursor`: expected `MongoDB\Codec\DocumentCodec<('NativeClass.mongodb\model\codeccursor::fromcursor() extends object)>`, but found `nonnull`.'''
-count = 1
-
-[[issues]]
-file = "src/Operation/Find.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/Find.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
@@ -2555,48 +1463,6 @@ file = "src/Operation/FindAndModify.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\create_field_path_type_map`: expected `array<array-key, mixed>`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\is_write_concern_acknowledged`: expected `MongoDB\Driver\WriteConcern`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-method-access"
-message = "Attempting to call method `decode()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 1
-
-[[issues]]
-file = "src/Operation/FindAndModify.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\Operation\FindAndModify::execute`. Saw type `mixed`.'
-count = 2
 
 [[issues]]
 file = "src/Operation/FindOne.php"
@@ -2644,12 +1510,6 @@ count = 1
 file = "src/Operation/FindOneAndReplace.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `validateReplacement` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/FindOneAndReplace.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Codec\DocumentCodec::encode`: expected `object`, but possibly received `array<array-key, mixed>|object`.'
 count = 1
 
 [[issues]]
@@ -2689,24 +1549,6 @@ message = "Type `array` in return type of `createExecuteOptions` is imprecise, e
 count = 1
 
 [[issues]]
-file = "src/Operation/InsertMany.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/InsertMany.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 1
-
-[[issues]]
-file = "src/Operation/InsertMany.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Codec\DocumentCodec::encode`: expected `object`, but possibly received `array<array-key, mixed>|object`.'
-count = 1
-
-[[issues]]
 file = "src/Operation/InsertOne.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$document` is imprecise, equivalent to `array<array-key, mixed>`."
@@ -2743,36 +1585,6 @@ message = "Assigning `mixed` type to a variable may lead to unexpected behavior.
 count = 1
 
 [[issues]]
-file = "src/Operation/InsertOne.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/InsertOne.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
-count = 1
-
-[[issues]]
-file = "src/Operation/InsertOne.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Codec\DocumentCodec::encode`: expected `object`, but possibly received `array<array-key, mixed>|object`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/ListDatabaseNames.php"
-code = "less-specific-nested-argument-type"
-message = "Argument type mismatch for argument #1 of `array_column`: expected `array<array-key, array<string('name'), ('V.array_column() extends mixed)>|object>|list<array<string('name'), ('V.array_column() extends mixed)>|object>`, but provided type `array<array-key, mixed>` is less specific."
-count = 1
-
-[[issues]]
-file = "src/Operation/ListDatabaseNames.php"
-code = "less-specific-return-statement"
-message = 'Returned type `ArrayIterator<array-key, mixed>` is less specific than the declared return type `Iterator<int, string>` for function `MongoDB\Operation\ListDatabaseNames::execute`.'
-count = 1
-
-[[issues]]
 file = "src/Operation/ListIndexes.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
@@ -2792,44 +1604,14 @@ count = 1
 
 [[issues]]
 file = "src/Operation/ModifyCollection.php"
-code = "falsable-return-statement"
-message = '''Function `MongoDB\Operation\ModifyCollection::execute` is declared to return `array<array-key, mixed>|object` but possibly returns 'false' (inferred as `array<array-key, mixed>|false|object`).'''
-count = 1
-
-[[issues]]
-file = "src/Operation/ModifyCollection.php"
-code = "imprecise-type"
-message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/ModifyCollection.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `MongoDB\Operation\ModifyCollection::execute`: expected `array<array-key, mixed>|object`, but found `array<array-key, mixed>|false|object`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/ModifyCollection.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\Driver\CursorInterface::setTypeMap`: expected `array<array-key, mixed>`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/RenameCollection.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
 
 [[issues]]
 file = "src/Operation/RenameCollection.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/RenameCollection.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
+code = "imprecise-type"
+message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
 
 [[issues]]
@@ -2842,12 +1624,6 @@ count = 1
 file = "src/Operation/ReplaceOne.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `validateReplacement` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/ReplaceOne.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `MongoDB\Codec\DocumentCodec::encode`: expected `object`, but possibly received `array<array-key, mixed>|object`.'
 count = 1
 
 [[issues]]
@@ -2878,18 +1654,6 @@ count = 1
 file = "src/Operation/Update.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
-count = 1
-
-[[issues]]
-file = "src/Operation/Update.php"
-code = "mixed-method-access"
-message = "Attempting to call method `isInTransaction()` on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "src/Operation/Update.php"
-code = "mixed-operand"
-message = "Right operand in `&&` operation has `mixed` type."
 count = 1
 
 [[issues]]
@@ -2929,33 +1693,9 @@ message = "Type `array` in return type of `getInitialResumeToken` is imprecise, 
 count = 1
 
 [[issues]]
-file = "src/Operation/Watch.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\Operation\Watch::getInitialResumeToken`. Saw type `nonnull`.'
-count = 2
-
-[[issues]]
 file = "src/Operation/WithTransaction.php"
 code = "missing-property-type"
 message = "Property `$callback` is missing a type hint."
-count = 1
-
-[[issues]]
-file = "src/Operation/WithTransaction.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #1 of `usleep`: expected `non-negative-int`, but possibly received `int`."
-count = 1
-
-[[issues]]
-file = "src/Operation/WithTransaction.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #2 of `MongoDB\Operation\WithTransaction::commitTransaction`: expected `int`, but possibly received `false|float|int`.'
-count = 1
-
-[[issues]]
-file = "src/Operation/WithTransaction.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #3 of `MongoDB\Operation\WithTransaction::checkForRetryableError`: expected `int`, but possibly received `false|float|int`.'
 count = 1
 
 [[issues]]
@@ -3021,41 +1761,11 @@ count = 1
 [[issues]]
 file = "src/functions.php"
 code = "invalid-type-cast"
-message = "Casting type `null` to `array` will produce an empty array."
-count = 1
-
-[[issues]]
-file = "src/functions.php"
-code = "invalid-type-cast"
 message = "Object of type `object` cast to `array`. Property visibility (public, protected, private) affects the resulting array."
 count = 1
-
-[[issues]]
-file = "src/functions.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `MongoDB\is_first_key_operator`: expected `array<array-key, mixed>|object`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/functions.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `mixed`."
-count = 2
 
 [[issues]]
 file = "src/functions.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 4
-
-[[issues]]
-file = "src/functions.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\get_encrypted_fields_from_driver`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/functions.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `MongoDB\get_encrypted_fields_from_server`. Saw type `mixed`.'
-count = 1

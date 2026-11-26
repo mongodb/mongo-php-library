@@ -41,6 +41,7 @@ $stream = $bucket->openDownloadStreamByName('hello.txt');
 $size = 0;
 while (! feof($stream)) {
     $data = fread($stream, 2 ** 10);
+    assert($data !== false);
     $size += strlen($data);
 }
 

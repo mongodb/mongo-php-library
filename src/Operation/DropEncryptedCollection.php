@@ -70,8 +70,11 @@ final class DropEncryptedCollection
             throw InvalidArgumentException::expectedDocumentType('"encryptedFields" option', $options['encryptedFields']);
         }
 
-        /** @psalm-var array{ecocCollection?: ?string, escCollection?: ?string} */
-        $encryptedFields = document_to_array($options['encryptedFields']);
+        /** @var array|object $encryptedFields */
+        $encryptedFields = $options['encryptedFields'];
+
+        /** @psalm-var array{ecocCollection?: string|null, escCollection?: string|null} */
+        $encryptedFields = document_to_array($encryptedFields);
 
         $this->dropMetadataCollections = [
             new DropCollection($databaseName, $encryptedFields['escCollection'] ?? 'enxcol_.' . $collectionName . '.esc'),

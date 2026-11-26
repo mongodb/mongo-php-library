@@ -76,10 +76,11 @@ class BSONArray extends ArrayObject implements JsonSerializable, Serializable, U
      * Unserialize the document to BSON.
      *
      * @see https://php.net/mongodb-bson-unserializable.bsonunserialize
-     * @param array<int, mixed> $data Array data
+     * @param array<array-key, mixed> $data Array data
      */
     public function bsonUnserialize(array $data): void
     {
+        /** @var array<int, mixed> $data */
         parent::__construct($data);
     }
 

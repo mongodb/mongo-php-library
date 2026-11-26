@@ -34,6 +34,7 @@ use function is_int;
 use function is_object;
 use function is_string;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 
 /**
  * Operation for the count command.
@@ -130,7 +131,7 @@ final class Count implements Explainable
      */
     public function execute(Server $server): int
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['readConcern'])) {
             throw UnsupportedException::readConcernNotSupportedInTransaction();
         }

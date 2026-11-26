@@ -32,7 +32,7 @@ final class ProjectStage implements StageInterface, UpdateStageInterface, Operat
     public const NAME = '$project';
     public const PROPERTIES = ['specification' => 'specification'];
 
-    /** @var stdClass<DateTimeInterface|ExpressionInterface|Type|array|bool|float|int|null|stdClass|string> $specification */
+    /** @var stdClass $specification */
     public readonly stdClass $specification;
 
     /** @param DateTimeInterface|ExpressionInterface|Type|array|bool|float|int|null|stdClass|string ...$specification */

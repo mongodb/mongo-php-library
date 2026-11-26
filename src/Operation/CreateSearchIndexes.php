@@ -41,6 +41,7 @@ use function sprintf;
  */
 final class CreateSearchIndexes
 {
+    /** @var list<SearchIndexInput> */
     private array $indexes = [];
 
     /**
@@ -48,7 +49,7 @@ final class CreateSearchIndexes
      *
      * @param string                 $databaseName   Database name
      * @param string                 $collectionName Collection name
-     * @param array[]                $indexes        List of search index specifications
+     * @param array                  $indexes        List of search index specifications
      * @param array{comment?: mixed} $options        Command options
      * @throws InvalidArgumentException for parameter parsing errors
      */
@@ -98,6 +99,9 @@ final class CreateSearchIndexes
         /** @var object{indexesCreated: list<object{name: string}>} $result */
         $result = current($cursor->toArray());
 
-        return array_column($result->indexesCreated, 'name');
+        /** @var list<string> $names */
+        $names = array_column($result->indexesCreated, 'name');
+
+        return $names;
     }
 }

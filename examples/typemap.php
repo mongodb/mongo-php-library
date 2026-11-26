@@ -55,8 +55,9 @@ class TypeMapEntry implements Unserializable
         $this->id = $data['_id'];
         $this->name = (string) $data['name'];
 
-        /** @psalm-suppress MixedPropertyTypeCoercion */
-        $this->emails = $data['emails'];
+        /** @var array<array-key, TypeMapEmail> $emails */
+        $emails = $data['emails'];
+        $this->emails = $emails;
     }
 }
 

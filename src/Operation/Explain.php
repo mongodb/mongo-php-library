@@ -25,6 +25,7 @@ use MongoDB\Driver\Session;
 use MongoDB\Exception\InvalidArgumentException;
 use MongoDB\Exception\UnsupportedException;
 
+use function assert;
 use function current;
 use function is_array;
 use function is_string;
@@ -94,9 +95,12 @@ final class Explain
         $cursor = $server->executeCommand($this->databaseName, $this->createCommand(), $this->createOptions());
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap($this->options['typeMap']);
         }
 
+        /** @var array|object */
         return current($cursor->toArray());
     }
 

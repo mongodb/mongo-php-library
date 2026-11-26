@@ -54,8 +54,9 @@ class PersistableEntry implements Persistable
         $this->id = $data['_id'];
         $this->name = (string) $data['name'];
 
-        /** @psalm-suppress MixedPropertyTypeCoercion */
-        $this->emails = $data['emails']->getArrayCopy(); // Emails will be passed as a BSONArray instance
+        /** @var array<array-key, PersistableEmail> $emails */
+        $emails = $data['emails']->getArrayCopy(); // Emails will be passed as a BSONArray instance
+        $this->emails = $emails;
     }
 }
 

@@ -31,6 +31,7 @@ use function array_map;
 use function is_array;
 use function is_int;
 use function is_string;
+use function MongoDB\is_in_transaction;
 use function MongoDB\server_supports_feature;
 use function sprintf;
 
@@ -70,13 +71,13 @@ final class CreateIndexes
      *
      * @param string  $databaseName   Database name
      * @param string  $collectionName Collection name
-     * @param array[] $indexes        List of index specifications
+     * @param array   $indexes        List of index specifications
      * @param array   $options        Command options
      * @throws InvalidArgumentException for parameter/option parsing errors
      */
     public function __construct(private string $databaseName, private string $collectionName, array $indexes, private array $options = [])
     {
-        if (empty($indexes)) {
+        if ($indexes === []) {
             throw new InvalidArgumentException('$indexes is empty');
         }
 
@@ -122,7 +123,7 @@ final class CreateIndexes
      */
     public function execute(Server $server): array
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }

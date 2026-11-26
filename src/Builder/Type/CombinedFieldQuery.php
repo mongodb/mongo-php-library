@@ -13,6 +13,7 @@ use function array_key_exists;
 use function array_key_first;
 use function array_merge;
 use function array_reduce;
+use function assert;
 use function count;
 use function get_debug_type;
 use function get_object_vars;
@@ -80,6 +81,8 @@ final class CombinedFieldQuery implements FieldQueryInterface
             } else {
                 throw new InvalidArgumentException(sprintf('Expected filters to be a list of field query operators, array or stdClass, %s given', get_debug_type($fieldQuery)));
             }
+
+            assert(is_string($operator));
 
             if (array_key_exists($operator, $seenOperators)) {
                 throw new InvalidArgumentException(sprintf('Duplicate operator "%s" detected', $operator));

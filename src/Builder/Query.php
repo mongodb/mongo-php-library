@@ -32,6 +32,7 @@ final class Query
      */
     public static function fieldQuery(FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null ...$query): FieldQueryInterface
     {
+        /** @var list<FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $query */
         return new CombinedFieldQuery($query);
     }
 

@@ -52,7 +52,7 @@ class BSONDocument extends ArrayObject implements JsonSerializable, Serializable
      *
      * @see https://php.net/arrayobject.construct
      * @param array<string, mixed>|stdClass $input
-     * @psalm-param class-string<ArrayIterator<string,mixed>>|class-string<ArrayObject<string,mixed>> $iteratorClass
+     * @psalm-param class-string<ArrayIterator<string,mixed>> $iteratorClass
      */
     public function __construct(array|stdClass $input = [], int $flags = ArrayObject::ARRAY_AS_PROPS, string $iteratorClass = ArrayIterator::class)
     {
@@ -87,10 +87,11 @@ class BSONDocument extends ArrayObject implements JsonSerializable, Serializable
      * Unserialize the document to BSON.
      *
      * @see https://php.net/mongodb-bson-unserializable.bsonunserialize
-     * @param array<string, mixed> $data Array data
+     * @param array<array-key, mixed> $data Array data
      */
     public function bsonUnserialize(array $data): void
     {
+        /** @var array<string, mixed> $data */
         parent::__construct($data, ArrayObject::ARRAY_AS_PROPS);
     }
 

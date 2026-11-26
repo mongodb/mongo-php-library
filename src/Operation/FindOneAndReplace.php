@@ -171,7 +171,9 @@ final class FindOneAndReplace implements Explainable
     private function validateReplacement(array|object $replacement, DocumentCodec|null $codec): array|object
     {
         if (isset($codec)) {
-            $replacement = $codec->encode($replacement);
+            /** @var object $encodableReplacement */
+            $encodableReplacement = $replacement;
+            $replacement = $codec->encode($encodableReplacement);
         }
 
         if (! is_document($replacement)) {

@@ -27,6 +27,7 @@ use MongoDB\Exception\UnsupportedException;
 
 use function is_bool;
 use function MongoDB\create_namespace;
+use function MongoDB\is_in_transaction;
 
 /**
  * Operation for the renameCollection command.
@@ -94,7 +95,7 @@ final class RenameCollection
      */
     public function execute(Server $server): void
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }

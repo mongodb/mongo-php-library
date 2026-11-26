@@ -31,6 +31,7 @@ use function array_is_list;
 use function is_bool;
 use function MongoDB\create_namespace;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 use function sprintf;
 
 /**
@@ -124,7 +125,7 @@ final class InsertMany
      */
     public function execute(Server $server): InsertManyResult
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }
@@ -195,7 +196,9 @@ final class InsertMany
 
         foreach ($documents as $i => $document) {
             if ($codec) {
-                $document = $documents[$i] = $codec->encode($document);
+                /** @var object $encodableDocument */
+                $encodableDocument = $document;
+                $document = $documents[$i] = $codec->encode($encodableDocument);
             }
 
             if (! is_document($document)) {

@@ -8,13 +8,16 @@ declare(strict_types=1);
 
 namespace MongoDB\Builder\Stage;
 
+use DateTimeInterface;
 use MongoDB\BSON\Decimal128;
 use MongoDB\BSON\Document;
 use MongoDB\BSON\Int64;
 use MongoDB\BSON\Serializable;
+use MongoDB\BSON\Type;
 use MongoDB\Builder\Expression\ResolvesToNumber;
 use MongoDB\Builder\Expression\ResolvesToObject;
 use MongoDB\Builder\Type\Encode;
+use MongoDB\Builder\Type\FieldQueryInterface;
 use MongoDB\Builder\Type\InputStageInterface;
 use MongoDB\Builder\Type\OperatorInterface;
 use MongoDB\Builder\Type\Optional;
@@ -143,7 +146,9 @@ final class GeoNearStage implements InputStageInterface, OperatorInterface
 
         $this->minDistance = $minDistance;
         if (is_array($query)) {
-            $query = QueryObject::create($query);
+            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $queryArray */
+            $queryArray = $query;
+            $query = QueryObject::create($queryArray);
         }
 
         $this->query = $query;

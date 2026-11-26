@@ -157,12 +157,6 @@ message = "Method name `url_stat` should be in camel case."
 count = 1
 
 [[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "valid-docblock"
-message = "Unexpected token in PHPDoc type"
-count = 1
-
-[[issues]]
 file = "src/Model/ChangeStreamIterator.php"
 code = "no-redundant-final"
 message = "The `final` modifier on method `commandFailed` is redundant as the class is already final."
@@ -212,12 +206,6 @@ count = 1
 
 [[issues]]
 file = "src/Operation/BulkWrite.php"
-code = "no-empty"
-message = "Use of the `empty` construct."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateIndexes.php"
 code = "no-empty"
 message = "Use of the `empty` construct."
 count = 1

@@ -8,6 +8,7 @@ use MongoDB\Driver\Exception\RuntimeException;
 use MongoDB\Driver\Session;
 use Throwable;
 
+use function assert;
 use function call_user_func;
 use function floor;
 use function hrtime;
@@ -72,7 +73,7 @@ final class WithTransaction
      */
     public function execute(Session $session): void
     {
-        $startTime = hrtime(true);
+        $startTime = (int) hrtime(true);
         $transactionAttempt = 0;
 
         while (true) {
@@ -114,6 +115,7 @@ final class WithTransaction
     private function backoff(Throwable $e, int $startTime, int $transactionAttempt): void
     {
         $backoffMs = $this->computeBackoffMs($transactionAttempt);
+        assert($backoffMs >= 0);
 
         // If backing off for the computed time would exceed the total transaction time limit, do not back off and
         // throw the original error to break out of the transaction loop instead

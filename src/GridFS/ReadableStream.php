@@ -173,8 +173,8 @@ final class ReadableStream
      */
     public function seek(int $offset): void
     {
-        if ($offset < 0 || $offset > $this->file->length) {
-            throw new InvalidArgumentException(sprintf('$offset must be >= 0 and <= %d; given: %d', $this->file->length, $offset));
+        if ($offset < 0 || $offset > $this->length) {
+            throw new InvalidArgumentException(sprintf('$offset must be >= 0 and <= %d; given: %d', $this->length, $offset));
         }
 
         /* Compute the offsets for the chunk and buffer (i.e. chunk data) from
@@ -247,6 +247,7 @@ final class ReadableStream
 
         $currentChunk = $this->chunksIterator->current();
         assert(is_object($currentChunk));
+        assert(is_integer($currentChunk->n));
 
         if ($currentChunk->n !== $this->chunkOffset) {
             throw CorruptFileException::unexpectedIndex($currentChunk->n, $this->chunkOffset);

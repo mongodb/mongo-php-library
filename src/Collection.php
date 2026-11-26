@@ -211,7 +211,9 @@ class Collection implements Stringable
             throw InvalidArgumentException::invalidType('"autoEncryptionEnabled" option', $options['autoEncryptionEnabled'], 'boolean');
         }
 
-        $this->builderEncoder = $options['builderEncoder'] ?? new BuilderEncoder();
+        /** @var Encoder<array|stdClass|Document|PackedArray, mixed> $builderEncoder */
+        $builderEncoder = $options['builderEncoder'] ?? new BuilderEncoder();
+        $this->builderEncoder = $builderEncoder;
         $this->codec = $options['codec'] ?? null;
         $this->readConcern = $options['readConcern'] ?? $this->manager->getReadConcern();
         $this->readPreference = $options['readPreference'] ?? $this->manager->getReadPreference();
@@ -268,6 +270,7 @@ class Collection implements Stringable
             $pipeline = new Pipeline(...$pipeline);
         }
 
+        /** @var array<array-key, mixed> $pipeline */
         $pipeline = $this->builderEncoder->encodeIfSupported($pipeline);
 
         $hasWriteStage = is_last_pipeline_operator_write($pipeline);
@@ -377,6 +380,7 @@ class Collection implements Stringable
         $indexOptions = array_diff_key($options, $operationOptionKeys);
         $operationOptions = array_intersect_key($options, $operationOptionKeys);
 
+        /** @var string */
         return current($this->createIndexes([['key' => $key] + $indexOptions], $operationOptions));
     }
 
@@ -441,6 +445,7 @@ class Collection implements Stringable
         $indexes = [['definition' => $definition] + $indexOptions];
         $names = $this->createSearchIndexes($indexes, $operationOptions);
 
+        /** @var string */
         return current($names);
     }
 
@@ -1094,6 +1099,7 @@ class Collection implements Stringable
             $pipeline = new Pipeline(...$pipeline);
         }
 
+        /** @var array<array-key, mixed> $pipeline */
         $pipeline = $this->builderEncoder->encodeIfSupported($pipeline);
 
         $options = $this->inheritReadOptions($options);

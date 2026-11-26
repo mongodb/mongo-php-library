@@ -50,7 +50,11 @@ if ($count === 0) {
     exit(1);
 }
 
-// Delete the index if it already exists
+/**
+ * Delete the index if it already exists
+ *
+ * @var list<object{name: string, queryable: bool}> $indexes
+ */
 $indexes = iterator_to_array($collection->listSearchIndexes());
 foreach ($indexes as $index) {
     if ($index->name === 'default') {
@@ -61,6 +65,7 @@ foreach ($indexes as $index) {
         wait(function () use ($collection) {
             echo '.';
             foreach ($collection->listSearchIndexes() as $index) {
+                /** @var object{name: string, queryable: bool} $index */
                 if ($index->name === 'default') {
                     return false;
                 }
@@ -85,6 +90,7 @@ $collection->createSearchIndex(
 wait(function () use ($collection) {
     echo '.';
     foreach ($collection->listSearchIndexes() as $index) {
+        /** @var object{name: string, queryable: bool} $index */
         if ($index->name === 'default') {
             return $index->queryable;
         }
@@ -110,6 +116,7 @@ $results = $collection->aggregate([
 ])->toArray();
 
 foreach ($results as $document) {
+    /** @var array{name: string} $document */
     echo ' - ', $document['name'], "\n";
 }
 

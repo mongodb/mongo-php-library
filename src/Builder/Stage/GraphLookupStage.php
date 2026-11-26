@@ -13,6 +13,7 @@ use MongoDB\BSON\PackedArray;
 use MongoDB\BSON\Type;
 use MongoDB\Builder\Type\Encode;
 use MongoDB\Builder\Type\ExpressionInterface;
+use MongoDB\Builder\Type\FieldQueryInterface;
 use MongoDB\Builder\Type\OperatorInterface;
 use MongoDB\Builder\Type\Optional;
 use MongoDB\Builder\Type\QueryInterface;
@@ -107,7 +108,9 @@ final class GraphLookupStage implements StageInterface, OperatorInterface
         $this->maxDepth = $maxDepth;
         $this->depthField = $depthField;
         if (is_array($restrictSearchWithMatch)) {
-            $restrictSearchWithMatch = QueryObject::create($restrictSearchWithMatch);
+            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $restrictSearchWithMatchArray */
+            $restrictSearchWithMatchArray = $restrictSearchWithMatch;
+            $restrictSearchWithMatch = QueryObject::create($restrictSearchWithMatchArray);
         }
 
         $this->restrictSearchWithMatch = $restrictSearchWithMatch;

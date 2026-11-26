@@ -38,6 +38,10 @@ trait DecodeIfSupported
     /** @psalm-return ($value is BSONType ? NativeType : $value) */
     public function decodeIfSupported(mixed $value): mixed
     {
-        return $this->canDecode($value) ? $this->decode($value) : $value;
+        if ($this->canDecode($value)) {
+            return $this->decode($value);
+        }
+
+        return $value;
     }
 }

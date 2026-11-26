@@ -141,7 +141,9 @@ class Database implements Stringable
             throw InvalidArgumentException::invalidType('"autoEncryptionEnabled" option', $options['autoEncryptionEnabled'], 'boolean');
         }
 
-        $this->builderEncoder = $options['builderEncoder'] ?? new BuilderEncoder();
+        /** @var Encoder<array|stdClass|Document|PackedArray, mixed> $builderEncoder */
+        $builderEncoder = $options['builderEncoder'] ?? new BuilderEncoder();
+        $this->builderEncoder = $builderEncoder;
         $this->readConcern = $options['readConcern'] ?? $this->manager->getReadConcern();
         $this->readPreference = $options['readPreference'] ?? $this->manager->getReadPreference();
         $this->typeMap = $options['typeMap'] ?? self::DEFAULT_TYPE_MAP;
@@ -211,6 +213,7 @@ class Database implements Stringable
             $pipeline = new Pipeline(...$pipeline);
         }
 
+        /** @var array<array-key, mixed> $pipeline */
         $pipeline = $this->builderEncoder->encodeIfSupported($pipeline);
 
         $hasWriteStage = is_last_pipeline_operator_write($pipeline);
@@ -614,6 +617,7 @@ class Database implements Stringable
             $pipeline = new Pipeline(...$pipeline);
         }
 
+        /** @var array<array-key, mixed> $pipeline */
         $pipeline = $this->builderEncoder->encodeIfSupported($pipeline);
 
         if (! isset($options['readPreference']) && ! is_in_transaction($options)) {

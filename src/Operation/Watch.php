@@ -390,11 +390,17 @@ final class Watch implements /* @internal */ CommandSubscriber
         }
 
         if (isset($this->changeStreamOptions['startAfter'])) {
-            return $this->changeStreamOptions['startAfter'];
+            /** @var array|object $resumeToken */
+            $resumeToken = $this->changeStreamOptions['startAfter'];
+
+            return $resumeToken;
         }
 
         if (isset($this->changeStreamOptions['resumeAfter'])) {
-            return $this->changeStreamOptions['resumeAfter'];
+            /** @var array|object $resumeToken */
+            $resumeToken = $this->changeStreamOptions['resumeAfter'];
+
+            return $resumeToken;
         }
 
         return null;

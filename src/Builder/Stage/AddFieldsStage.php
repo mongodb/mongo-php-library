@@ -32,7 +32,7 @@ final class AddFieldsStage implements StageInterface, UpdateStageInterface, Oper
     public const NAME = '$addFields';
     public const PROPERTIES = ['expression' => 'expression'];
 
-    /** @var stdClass<DateTimeInterface|ExpressionInterface|Type|array|bool|float|int|null|stdClass|string> $expression Specify the name of each field to add and set its value to an aggregation expression or an empty object. */
+    /** @var stdClass $expression Specify the name of each field to add and set its value to an aggregation expression or an empty object. */
     public readonly stdClass $expression;
 
     /** @param DateTimeInterface|ExpressionInterface|Type|array|bool|float|int|null|stdClass|string ...$expression Specify the name of each field to add and set its value to an aggregation expression or an empty object. */

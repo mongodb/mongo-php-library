@@ -36,6 +36,7 @@ use function is_int;
 use function is_string;
 use function MongoDB\create_namespace;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 
 /**
  * Operation for the find command.
@@ -260,7 +261,7 @@ final class Find implements Explainable
      */
     public function execute(Server $server): CursorInterface
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['readConcern'])) {
             throw UnsupportedException::readConcernNotSupportedInTransaction();
         }
@@ -268,10 +269,14 @@ final class Find implements Explainable
         $cursor = $server->executeQuery($this->namespace, new Query($this->filter, $this->createQueryOptions()), $this->createExecuteOptions());
 
         if (isset($this->options['codec'])) {
+            assert($this->options['codec'] instanceof DocumentCodec);
+
             return CodecCursor::fromCursor($cursor, $this->options['codec']);
         }
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap($this->options['typeMap']);
         }
 

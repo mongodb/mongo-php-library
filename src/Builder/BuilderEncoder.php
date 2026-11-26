@@ -92,6 +92,7 @@ final class BuilderEncoder implements Encoder
             throw UnsupportedValueException::invalidEncodableValue($value);
         }
 
+        /** @var Type|stdClass|array|string|int */
         return $encoder->encode($value);
     }
 

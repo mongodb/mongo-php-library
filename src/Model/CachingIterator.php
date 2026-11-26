@@ -64,7 +64,9 @@ final class CachingIterator implements Countable, Iterator
      */
     public function __construct(Traversable $traversable)
     {
-        $this->iterator = $traversable instanceof Iterator ? $traversable : new IteratorIterator($traversable);
+        /** @var Iterator<TKey, TValue> $iterator */
+        $iterator = $traversable instanceof Iterator ? $traversable : new IteratorIterator($traversable);
+        $this->iterator = $iterator;
 
         $this->iterator->rewind();
         $this->storeCurrentItem();
@@ -160,9 +162,14 @@ final class CachingIterator implements Countable, Iterator
         }
 
         // Storing a new item in the internal cache
+        /** @var TKey $key */
+        $key = $this->iterator->key();
+        /** @var TValue $value */
+        $value = $this->iterator->current();
+
         $this->items[] = [
-            self::FIELD_KEY => $this->iterator->key(),
-            self::FIELD_VALUE => $this->iterator->current(),
+            self::FIELD_KEY => $key,
+            self::FIELD_VALUE => $value,
         ];
     }
 }

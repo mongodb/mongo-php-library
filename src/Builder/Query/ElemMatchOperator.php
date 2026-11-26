@@ -39,7 +39,9 @@ final class ElemMatchOperator implements FieldQueryInterface, OperatorInterface
         DateTimeInterface|Type|FieldQueryInterface|QueryInterface|stdClass|array|bool|float|int|null|string $query,
     ) {
         if (is_array($query)) {
-            $query = QueryObject::create($query);
+            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $queryArray */
+            $queryArray = $query;
+            $query = QueryObject::create($queryArray);
         }
 
         $this->query = $query;

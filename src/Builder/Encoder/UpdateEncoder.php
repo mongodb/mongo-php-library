@@ -36,6 +36,7 @@ final class UpdateEncoder implements Encoder
     /** @return array<string, mixed> */
     public function encode(mixed $value): array
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

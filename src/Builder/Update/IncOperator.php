@@ -30,7 +30,7 @@ final class IncOperator implements UpdateInterface, OperatorInterface
     public const NAME = '$inc';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<Decimal128|Int64|float|int> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param Decimal128|Int64|float|int ...$field */

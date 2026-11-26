@@ -28,7 +28,7 @@ final class PopOperator implements UpdateInterface, OperatorInterface
     public const NAME = '$pop';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<int> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param int ...$field */

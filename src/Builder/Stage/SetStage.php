@@ -33,7 +33,7 @@ final class SetStage implements StageInterface, UpdateStageInterface, OperatorIn
     public const NAME = '$set';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<DateTimeInterface|ExpressionInterface|Type|array|bool|float|int|null|stdClass|string> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param DateTimeInterface|ExpressionInterface|Type|array|bool|float|int|null|stdClass|string ...$field */

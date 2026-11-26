@@ -31,7 +31,7 @@ final class CurrentDateOperator implements UpdateInterface, OperatorInterface
     public const PROPERTIES = ['field' => 'field'];
 
     /**
-     * @var stdClass<Document|Serializable|array|bool|stdClass> $field The value for each field can be either:
+     * @var stdClass $field The value for each field can be either:
      * - true, to set the field to the current date.
      * - a document with $type set to "date" or "timestamp".
      */

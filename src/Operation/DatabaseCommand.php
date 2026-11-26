@@ -24,6 +24,7 @@ use MongoDB\Driver\Server;
 use MongoDB\Driver\Session;
 use MongoDB\Exception\InvalidArgumentException;
 
+use function assert;
 use function is_array;
 use function MongoDB\is_document;
 
@@ -83,6 +84,8 @@ final class DatabaseCommand
         $cursor = $server->executeCommand($this->databaseName, $this->command, $this->createOptions());
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap($this->options['typeMap']);
         }
 

@@ -30,7 +30,7 @@ final class SetOnInsertOperator implements UpdateInterface, OperatorInterface
     public const NAME = '$setOnInsert';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<DateTimeInterface|Type|array|bool|float|int|null|stdClass|string> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param DateTimeInterface|Type|array|bool|float|int|null|stdClass|string ...$field */

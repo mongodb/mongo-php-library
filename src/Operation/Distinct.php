@@ -27,6 +27,7 @@ use MongoDB\Exception\InvalidArgumentException;
 use MongoDB\Exception\UnexpectedValueException;
 use MongoDB\Exception\UnsupportedException;
 
+use function assert;
 use function current;
 use function is_array;
 use function is_int;
@@ -34,6 +35,7 @@ use function is_object;
 use function is_string;
 use function MongoDB\create_field_path_type_map;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 
 /**
  * Operation for the distinct command.
@@ -126,7 +128,7 @@ final class Distinct implements Explainable
      */
     public function execute(Server $server): array
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['readConcern'])) {
             throw UnsupportedException::readConcernNotSupportedInTransaction();
         }
@@ -134,6 +136,8 @@ final class Distinct implements Explainable
         $cursor = $server->executeReadCommand($this->databaseName, new Command($this->createCommandDocument()), $this->createOptions());
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap(create_field_path_type_map($this->options['typeMap'], 'values.$'));
         }
 

@@ -34,12 +34,14 @@ use MongoDB\Exception\UnsupportedException;
 use MongoDB\Model\CodecCursor;
 use stdClass;
 
+use function assert;
 use function is_array;
 use function is_bool;
 use function is_int;
 use function is_string;
 use function MongoDB\extract_read_preference_from_options;
 use function MongoDB\is_document;
+use function MongoDB\is_in_transaction;
 use function MongoDB\is_last_pipeline_operator_write;
 use function MongoDB\is_pipeline;
 
@@ -220,7 +222,7 @@ final class Aggregate implements Explainable
      */
     public function execute(Server $server): CursorInterface
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction) {
             if (isset($this->options['readConcern'])) {
                 throw UnsupportedException::readConcernNotSupportedInTransaction();
@@ -247,10 +249,14 @@ final class Aggregate implements Explainable
         }
 
         if (isset($this->options['codec'])) {
+            assert($this->options['codec'] instanceof DocumentCodec);
+
             return CodecCursor::fromCursor($cursor, $this->options['codec']);
         }
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap($this->options['typeMap']);
         }
 

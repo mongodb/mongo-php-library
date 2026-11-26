@@ -33,6 +33,7 @@ final class QueryEncoder implements Encoder
 
     public function encode(mixed $value): stdClass
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }
@@ -40,9 +41,12 @@ final class QueryEncoder implements Encoder
         $result = new stdClass();
         foreach ($value->queries as $key => $value) {
             if ($value instanceof QueryInterface) {
+                /** @var stdClass $encoded */
+                $encoded = $this->recursiveEncode($value);
+
                 // The sub-objects is merged into the main object, replacing duplicate keys
-                foreach (get_object_vars($this->recursiveEncode($value)) as $subKey => $subValue) {
-                    if (property_exists($result, $subKey)) {
+                foreach (get_object_vars($encoded) as $subKey => $subValue) {
+                    if (property_exists($result, (string) $subKey)) {
                         throw new LogicException(sprintf('Duplicate key "%s" in query object', $subKey));
                     }
 

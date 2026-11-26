@@ -55,14 +55,19 @@ final class IndexInput implements Serializable, Stringable
             throw InvalidArgumentException::expectedDocumentType('"key" option', $index['key']);
         }
 
-        foreach ($index['key'] as $fieldName => $order) {
+        /** @var array|object $document */
+        $document = $index['key'];
+
+        $key = document_to_array($document);
+
+        foreach ($key as $fieldName => $order) {
             if (! is_int($order) && ! is_float($order) && ! is_string($order)) {
                 throw InvalidArgumentException::invalidType(sprintf('order value for "%s" field within "key" option', $fieldName), $order, 'numeric or string');
             }
         }
 
         if (! isset($index['name'])) {
-            $this->index['name'] = $this->generateIndexName($index['key']);
+            $this->index['name'] = $this->generateIndexName($key);
         }
 
         if (! is_string($this->index['name'])) {
@@ -75,7 +80,10 @@ final class IndexInput implements Serializable, Stringable
      */
     public function __toString(): string
     {
-        return $this->index['name'];
+        /** @var string $name */
+        $name = $this->index['name'];
+
+        return $name;
     }
 
     /**
@@ -103,6 +111,7 @@ final class IndexInput implements Serializable, Stringable
         $name = '';
 
         foreach ($document as $field => $type) {
+            /** @var int|float|string $type */
             $name .= ($name !== '' ? '_' : '') . $field . '_' . $type;
         }
 

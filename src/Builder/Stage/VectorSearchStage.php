@@ -8,11 +8,14 @@ declare(strict_types=1);
 
 namespace MongoDB\Builder\Stage;
 
+use DateTimeInterface;
 use MongoDB\BSON\Binary;
 use MongoDB\BSON\Document;
 use MongoDB\BSON\PackedArray;
 use MongoDB\BSON\Serializable;
+use MongoDB\BSON\Type;
 use MongoDB\Builder\Type\Encode;
+use MongoDB\Builder\Type\FieldQueryInterface;
 use MongoDB\Builder\Type\InputStageInterface;
 use MongoDB\Builder\Type\OperatorInterface;
 use MongoDB\Builder\Type\Optional;
@@ -153,7 +156,9 @@ final class VectorSearchStage implements InputStageInterface, OperatorInterface
         $this->queryVector = $queryVector;
         $this->exact = $exact;
         if (is_array($filter)) {
-            $filter = QueryObject::create($filter);
+            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $filterArray */
+            $filterArray = $filter;
+            $filter = QueryObject::create($filterArray);
         }
 
         $this->filter = $filter;
@@ -161,7 +166,9 @@ final class VectorSearchStage implements InputStageInterface, OperatorInterface
         $this->returnStoredSource = $returnStoredSource;
         $this->nestedOptions = $nestedOptions;
         if (is_array($parentFilter)) {
-            $parentFilter = QueryObject::create($parentFilter);
+            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $parentFilterArray */
+            $parentFilterArray = $parentFilter;
+            $parentFilter = QueryObject::create($parentFilterArray);
         }
 
         $this->parentFilter = $parentFilter;

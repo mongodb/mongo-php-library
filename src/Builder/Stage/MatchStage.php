@@ -8,11 +8,15 @@ declare(strict_types=1);
 
 namespace MongoDB\Builder\Stage;
 
+use DateTimeInterface;
+use MongoDB\BSON\Type;
 use MongoDB\Builder\Type\Encode;
+use MongoDB\Builder\Type\FieldQueryInterface;
 use MongoDB\Builder\Type\OperatorInterface;
 use MongoDB\Builder\Type\QueryInterface;
 use MongoDB\Builder\Type\QueryObject;
 use MongoDB\Builder\Type\StageInterface;
+use stdClass;
 
 use function is_array;
 
@@ -35,7 +39,9 @@ final class MatchStage implements StageInterface, OperatorInterface
     public function __construct(QueryInterface|array $query)
     {
         if (is_array($query)) {
-            $query = QueryObject::create($query);
+            /** @var array<DateTimeInterface|QueryInterface|FieldQueryInterface|Type|stdClass|array|bool|float|int|string|null> $queryArray */
+            $queryArray = $query;
+            $query = QueryObject::create($queryArray);
         }
 
         $this->query = $query;

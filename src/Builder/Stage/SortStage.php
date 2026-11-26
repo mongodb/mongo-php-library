@@ -32,7 +32,7 @@ final class SortStage implements StageInterface, OperatorInterface
     public const NAME = '$sort';
     public const PROPERTIES = ['sort' => 'sort'];
 
-    /** @var stdClass<DateTimeInterface|ExpressionInterface|Sort|Type|array|bool|float|int|null|stdClass|string> $sort */
+    /** @var stdClass $sort */
     public readonly stdClass $sort;
 
     /** @param DateTimeInterface|ExpressionInterface|Sort|Type|array|bool|float|int|null|stdClass|string ...$sort */

@@ -28,7 +28,7 @@ final class RenameOperator implements UpdateInterface, OperatorInterface
     public const NAME = '$rename';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<string> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param string ...$field */

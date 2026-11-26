@@ -30,7 +30,7 @@ final class PullAllOperator implements UpdateInterface, OperatorInterface
     public const NAME = '$pullAll';
     public const PROPERTIES = ['field' => 'field'];
 
-    /** @var stdClass<BSONArray|PackedArray|array> $field */
+    /** @var stdClass $field */
     public readonly stdClass $field;
 
     /** @param BSONArray|PackedArray|array ...$field */

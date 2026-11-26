@@ -26,6 +26,8 @@ use MongoDB\Driver\WriteConcern;
 use MongoDB\Exception\InvalidArgumentException;
 use MongoDB\Exception\UnsupportedException;
 
+use function MongoDB\is_in_transaction;
+
 /**
  * Operation for the drop command.
  *
@@ -78,7 +80,7 @@ final class DropCollection
      */
     public function execute(Server $server): void
     {
-        $inTransaction = isset($this->options['session']) && $this->options['session']->isInTransaction();
+        $inTransaction = is_in_transaction($this->options);
         if ($inTransaction && isset($this->options['writeConcern'])) {
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }

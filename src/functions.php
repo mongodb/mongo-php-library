@@ -187,7 +187,8 @@ function document_to_array(array|object $document): array
  */
 function get_encrypted_fields_from_driver(string $databaseName, string $collectionName, Manager $manager): array|object|null
 {
-    $encryptedFieldsMap = (array) $manager->getEncryptedFieldsMap();
+    /** @var array<string, array|object> $encryptedFieldsMap */
+    $encryptedFieldsMap = (array) ($manager->getEncryptedFieldsMap() ?? []);
 
     return $encryptedFieldsMap[$databaseName . '.' . $collectionName] ?? null;
 }
@@ -209,6 +210,7 @@ function get_encrypted_fields_from_server(string $databaseName, string $collecti
          * to PHP arrays. This should not be problematic as encryptedFields here
          * is only used by drop helpers to obtain names of supporting encryption
          * collections. */
+        /** @var array|object|null */
         return $collectionInfo['options']['encryptedFields'] ?? null;
     }
 
@@ -314,6 +316,7 @@ function is_pipeline(array|object $pipeline, bool $allowEmpty = false): bool
             return false;
         }
 
+        /** @var array|object $stage */
         if (! is_first_key_operator($stage)) {
             return false;
         }
@@ -327,6 +330,7 @@ function is_pipeline(array|object $pipeline, bool $allowEmpty = false): bool
  * {@see StageInterface} object.
  *
  * @internal
+ * @psalm-assert-if-true list<StageInterface|array<string,mixed>|stdClass> $pipeline
  */
 function is_builder_pipeline(array $pipeline): bool
 {
@@ -493,14 +497,20 @@ function create_field_path_type_map(array $typeMap, string $fieldPath): array
 
     // If a root typemap was set, apply this to the field object
     if (isset($typeMap['root'])) {
-        $typeMap['fieldPaths'][$fieldPath] = $typeMap['root'];
+        /** @var array<string, mixed> $fieldPaths */
+        $fieldPaths = $typeMap['fieldPaths'] ?? [];
+        $fieldPaths[$fieldPath] = $typeMap['root'];
+        $typeMap['fieldPaths'] = $fieldPaths;
     }
 
     /* Special case if we want to convert an array, in which case we need to
      * ensure that the field containing the array is exposed as an array,
      * instead of the type given in the type map's array key. */
     if (str_ends_with($fieldPath, '.$')) {
-        $typeMap['fieldPaths'][substr($fieldPath, 0, -2)] = 'array';
+        /** @var array<string, mixed> $fieldPaths */
+        $fieldPaths = $typeMap['fieldPaths'] ?? [];
+        $fieldPaths[substr($fieldPath, 0, -2)] = 'array';
+        $typeMap['fieldPaths'] = $fieldPaths;
     }
 
     $typeMap['root'] = 'object';

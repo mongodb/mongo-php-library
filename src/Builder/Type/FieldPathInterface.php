@@ -9,7 +9,7 @@ namespace MongoDB\Builder\Type;
  *
  * @see https://www.mongodb.com/docs/manual/meta/aggregation-quick-reference/#field-paths
  *
- * @property-read string $path The field path string, without the leading "$" character.
+ * @property-read string $name The field path string, without the leading "$" character.
  */
 interface FieldPathInterface extends ExpressionInterface
 {

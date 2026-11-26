@@ -24,6 +24,7 @@ use MongoDB\Driver\Session;
 use MongoDB\Driver\WriteConcern;
 use MongoDB\Exception\InvalidArgumentException;
 
+use function assert;
 use function current;
 use function is_array;
 
@@ -91,9 +92,12 @@ final class ModifyCollection
         $cursor = $server->executeWriteCommand($this->databaseName, $this->createCommand(), $this->createOptions());
 
         if (isset($this->options['typeMap'])) {
+            assert(is_array($this->options['typeMap']));
+
             $cursor->setTypeMap($this->options['typeMap']);
         }
 
+        /** @var array|object */
         return current($cursor->toArray());
     }
 

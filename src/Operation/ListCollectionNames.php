@@ -76,7 +76,7 @@ final class ListCollectionNames
         return new CachingIterator(
             new CallbackIterator(
                 $this->listCollections->execute($server),
-                fn (array $collectionInfo): string => (string) $collectionInfo['name'],
+                static fn (array $collectionInfo): string => (string) $collectionInfo['name'],
             ),
         );
     }

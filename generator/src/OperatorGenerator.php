@@ -53,7 +53,7 @@ abstract class OperatorGenerator extends AbstractGenerator
         // Remove unsupported operators
         return array_filter(
             $this->yamlReader->read($definition->configFiles),
-            fn (OperatorDefinition $operator): bool => ! in_array($operator->name, ['$'], true),
+            static fn (OperatorDefinition $operator): bool => ! in_array($operator->name, ['$'], true),
         );
     }
 

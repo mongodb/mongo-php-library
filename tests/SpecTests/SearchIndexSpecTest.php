@@ -107,7 +107,7 @@ class SearchIndexSpecTest extends FunctionalTestCase
 
         $collection->dropSearchIndex($name);
 
-        $indexes = $this->waitForIndexes($collection, fn (array $indexes): bool => count($indexes) === 0);
+        $indexes = $this->waitForIndexes($collection, static fn (array $indexes): bool => count($indexes) === 0);
         $this->assertCount(0, $indexes);
     }
 

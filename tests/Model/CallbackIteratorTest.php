@@ -41,7 +41,7 @@ class CallbackIteratorTest extends TestCase
         yield 'List with closure' => [
             'expected' => [2, 4, 6],
             'source' => $listIterator,
-            'callback' => function ($value, $key) use ($listIterator) {
+            'callback' => static function ($value, $key) use ($listIterator) {
                 self::assertSame($listIterator->key(), $key);
 
                 return $value * 2;
@@ -57,7 +57,7 @@ class CallbackIteratorTest extends TestCase
         yield 'Hash with closure' => [
             'expected' => ['a' => 2, 'b' => 4, 'c' => 6],
             'source' => $hashIterator,
-            'callback' => function ($value, $key) use ($hashIterator) {
+            'callback' => static function ($value, $key) use ($hashIterator) {
                 self::assertSame($hashIterator->key(), $key);
 
                 return $value * 2;
@@ -67,7 +67,7 @@ class CallbackIteratorTest extends TestCase
         yield 'IteratorAggregate with closure' => [
             'expected' => [2, 4, 6],
             'source' => $iteratorAggregate,
-            'callback' => function ($value, $key) use ($listIterator) {
+            'callback' => static function ($value, $key) use ($listIterator) {
                 self::assertSame($listIterator->key(), $key);
 
                 return $value * 2;

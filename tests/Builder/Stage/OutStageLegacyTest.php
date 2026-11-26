@@ -27,7 +27,7 @@ class OutStageLegacyTest extends PipelineTestCase
     public function testDeprecatedOutputToSameDatabaseWithObject(): void
     {
         $pipeline = $this->assertDeprecated(
-            fn () => new Pipeline(
+            static fn () => new Pipeline(
                 Stage::group(
                     _id: Expression::stringFieldPath('author'),
                     books: Accumulator::push(Expression::stringFieldPath('title')),
@@ -42,7 +42,7 @@ class OutStageLegacyTest extends PipelineTestCase
     public function testDeprecatedOutputToADifferentDatabaseWithObject(): void
     {
         $pipeline = $this->assertDeprecated(
-            fn () => new Pipeline(
+            static fn () => new Pipeline(
                 Stage::group(
                     _id: Expression::stringFieldPath('author'),
                     books: Accumulator::push(Expression::stringFieldPath('title')),
@@ -57,7 +57,7 @@ class OutStageLegacyTest extends PipelineTestCase
     public function testDeprecatedOutputToADifferentDatabaseWithSerializable(): void
     {
         $pipeline = $this->assertDeprecated(
-            fn () => new Pipeline(
+            static fn () => new Pipeline(
                 Stage::group(
                     _id: Expression::stringFieldPath('author'),
                     books: Accumulator::push(Expression::stringFieldPath('title')),
@@ -77,7 +77,7 @@ class OutStageLegacyTest extends PipelineTestCase
     public function testDeprecatedOutputWithArray(): void
     {
         $pipeline = $this->assertDeprecated(
-            fn () => new Pipeline(
+            static fn () => new Pipeline(
                 Stage::group(
                     _id: Expression::stringFieldPath('author'),
                     books: Accumulator::push(Expression::stringFieldPath('title')),
@@ -95,7 +95,7 @@ class OutStageLegacyTest extends PipelineTestCase
         $this->expectExceptionMessage('$db and $timeseries arguments must not be passed');
 
         $this->assertDeprecated(
-            fn () => Stage::out(object(coll: 'authors'), db: 'reporting'),
+            static fn () => Stage::out(object(coll: 'authors'), db: 'reporting'),
         );
     }
 
@@ -105,7 +105,7 @@ class OutStageLegacyTest extends PipelineTestCase
         $this->expectExceptionMessage('"coll" string field');
 
         $this->assertDeprecated(
-            fn () => Stage::out(object(db: 'reporting')),
+            static fn () => Stage::out(object(db: 'reporting')),
         );
     }
 

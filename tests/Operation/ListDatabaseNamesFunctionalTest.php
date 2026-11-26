@@ -18,7 +18,7 @@ class ListDatabaseNamesFunctionalTest extends FunctionalTestCase
 
         $databases = null;
         (new CommandObserver())->observe(
-            function () use (&$databases, $server): void {
+            static function () use (&$databases, $server): void {
                 $operation = new ListDatabaseNames();
 
                 $databases = $operation->execute($server);

@@ -20,7 +20,7 @@ class ListDatabasesFunctionalTest extends FunctionalTestCase
 
         $databases = null;
         (new CommandObserver())->observe(
-            function () use (&$databases, $server): void {
+            static function () use (&$databases, $server): void {
                 $operation = new ListDatabases();
 
                 $databases = $operation->execute($server);

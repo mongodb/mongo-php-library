@@ -140,7 +140,7 @@ class WatchFunctionalTest extends FunctionalTestCase
             function () use ($operation, &$changeStream): void {
                 $changeStream = $operation->execute($this->getPrimaryServer());
             },
-            function (array $event) use (&$events): void {
+            static function (array $event) use (&$events): void {
                 $events[] = $event;
             },
         );
@@ -162,7 +162,7 @@ class WatchFunctionalTest extends FunctionalTestCase
             function () use ($changeStream): void {
                 $this->advanceCursorUntilValid($changeStream);
             },
-            function (array $event) use (&$lastEvent): void {
+            static function (array $event) use (&$lastEvent): void {
                 $lastEvent = $event;
             },
         );
@@ -194,10 +194,10 @@ class WatchFunctionalTest extends FunctionalTestCase
         $commands = [];
 
         (new CommandObserver())->observe(
-            function () use ($changeStream): void {
+            static function () use ($changeStream): void {
                 $changeStream->next();
             },
-            function (array $event) use (&$commands): void {
+            static function (array $event) use (&$commands): void {
                 $commands[] = $event['started']->getCommandName();
             },
         );
@@ -234,7 +234,7 @@ class WatchFunctionalTest extends FunctionalTestCase
             function () use ($operation, &$changeStream): void {
                 $changeStream = $operation->execute($this->getPrimaryServer());
             },
-            function (array $event) use (&$events): void {
+            static function (array $event) use (&$events): void {
                 $events[] = $event;
             },
         );
@@ -246,17 +246,17 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->assertFalse($changeStream->valid());
         $this->forceChangeStreamResume();
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
 
         $events = [];
 
         (new CommandObserver())->observe(
-            function () use ($changeStream): void {
+            static function () use ($changeStream): void {
                 $changeStream->next();
             },
-            function (array $event) use (&$events): void {
+            static function (array $event) use (&$events): void {
                 $events[] = $event;
             },
         );
@@ -297,7 +297,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->insertDocument(['x' => 1]);
         $this->insertDocument(['x' => 2]);
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -305,7 +305,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->assertNull($changeStream->current());
 
         // Subsequent rewind does not change iterator state
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -319,7 +319,7 @@ class WatchFunctionalTest extends FunctionalTestCase
 
         /* Rewinding when the iterator is still at its first element is a NOP.
          * Note: PHPLIB-448 may see rewind() throw after any call to next() */
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertTrue($changeStream->valid());
@@ -341,7 +341,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $operation = new Watch($this->manager, $this->getDatabaseName(), $this->getCollectionName(), [], $this->defaultOptions);
         $changeStream = $operation->execute($this->getPrimaryServer());
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -349,7 +349,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->assertNull($changeStream->current());
 
         // Subsequent rewind does not change iterator state
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -363,7 +363,7 @@ class WatchFunctionalTest extends FunctionalTestCase
 
         /* Rewinding when the iterator hasn't advanced to an element is a NOP.
          * Note: PHPLIB-448 may see rewind() throw after any call to next() */
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -383,7 +383,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         );
         $changeStream = $operation->execute($this->getPrimaryServer());
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -418,7 +418,7 @@ class WatchFunctionalTest extends FunctionalTestCase
          * key. */
         $this->forceChangeStreamResume();
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -486,7 +486,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->insertDocument(['_id' => 3]);
         $this->forceChangeStreamResume();
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertTrue($changeStream->valid());
@@ -535,7 +535,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->assertFalse($changeStream->valid());
         $this->assertNull($changeStream->key());
 
-        $this->assertNoCommandExecuted(function () use ($changeStream): void {
+        $this->assertNoCommandExecuted(static function () use ($changeStream): void {
             $changeStream->rewind();
         });
         $this->assertFalse($changeStream->valid());
@@ -1065,7 +1065,7 @@ class WatchFunctionalTest extends FunctionalTestCase
             function () use ($operation, &$changeStream): void {
                 $changeStream = $operation->execute($this->getPrimaryServer());
             },
-            function (array $event) use (&$originalSession): void {
+            static function (array $event) use (&$originalSession): void {
                 $command = $event['started']->getCommand();
                 if (isset($command->aggregate)) {
                     $originalSession = bin2hex((string) $command->lsid->id);
@@ -1077,10 +1077,10 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->forceChangeStreamResume();
 
         (new CommandObserver())->observe(
-            function () use (&$changeStream): void {
+            static function () use (&$changeStream): void {
                 $changeStream->next();
             },
-            function (array $event) use (&$sessionAfterResume, &$commands): void {
+            static function (array $event) use (&$sessionAfterResume, &$commands): void {
                 $commands[] = $event['started']->getCommandName();
                 $sessionAfterResume[] = bin2hex((string) $event['started']->getCommand()->lsid->id);
             },
@@ -1157,7 +1157,7 @@ class WatchFunctionalTest extends FunctionalTestCase
                 $changeStream->next();
                 $changeStream->next();
             },
-            function (array $event) use (&$aggregateCommands): void {
+            static function (array $event) use (&$aggregateCommands): void {
                 $command = $event['started']->getCommand();
                 if ($event['started']->getCommandName() !== 'aggregate') {
                     return;
@@ -1190,7 +1190,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         );
 
         $aggregateCommands = array_map(
-            function (array $aggregateCommand) {
+            static function (array $aggregateCommand) {
                 // Remove resume options from the changestream document
                 if (isset($aggregateCommand['pipeline'][0]->{'$changeStream'})) {
                     $aggregateCommand['pipeline'][0]->{'$changeStream'} = array_diff_key(
@@ -1231,7 +1231,7 @@ class WatchFunctionalTest extends FunctionalTestCase
             function () use ($operation): void {
                 $operation->execute($this->getPrimaryServer());
             },
-            function (array $event) use (&$commandCount): void {
+            static function (array $event) use (&$commandCount): void {
                 $commandCount++;
             },
         );
@@ -1386,10 +1386,10 @@ class WatchFunctionalTest extends FunctionalTestCase
         $aggregateCommand = null;
 
         (new CommandObserver())->observe(
-            function () use ($changeStream): void {
+            static function () use ($changeStream): void {
                 $changeStream->next();
             },
-            function (array $event) use (&$aggregateCommand): void {
+            static function (array $event) use (&$aggregateCommand): void {
                 if ($event['started']->getCommandName() !== 'aggregate') {
                     return;
                 }
@@ -1435,10 +1435,10 @@ class WatchFunctionalTest extends FunctionalTestCase
         $aggregateCommand = null;
 
         (new CommandObserver())->observe(
-            function () use ($changeStream): void {
+            static function () use ($changeStream): void {
                 $changeStream->next();
             },
-            function (array $event) use (&$aggregateCommand): void {
+            static function (array $event) use (&$aggregateCommand): void {
                 if ($event['started']->getCommandName() !== 'aggregate') {
                     return;
                 }

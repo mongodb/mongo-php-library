@@ -80,7 +80,7 @@ final class ListDatabases
 
         return new CallbackIterator(
             new ArrayIterator($databases),
-            fn (array $databaseInfo): DatabaseInfo => new DatabaseInfo($databaseInfo),
+            static fn (array $databaseInfo): DatabaseInfo => new DatabaseInfo($databaseInfo),
         );
     }
 }

@@ -25,7 +25,7 @@ class CodecCursorFunctionalTest extends FunctionalTestCase
 
         $codecCursor = CodecCursor::fromCursor($cursor, $this->createMock(DocumentCodec::class));
 
-        $this->assertError(E_USER_WARNING, fn () => $codecCursor->setTypeMap(['root' => 'array']));
+        $this->assertError(E_USER_WARNING, static fn () => $codecCursor->setTypeMap(['root' => 'array']));
     }
 
     public function testGetIdReturnTypeWithArgument(): void

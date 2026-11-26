@@ -1771,7 +1771,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
         $db = $client->selectDatabase($this->getDatabaseName());
 
         // Start Versioned API Example 5
-        $strtoutc = fn (string $datetime) => new \MongoDB\BSON\UTCDateTime(new \DateTime($datetime));
+        $strtoutc = static fn (string $datetime) => new \MongoDB\BSON\UTCDateTime(new \DateTime($datetime));
 
         $db->sales->insertMany([
             ['_id' => 1, 'item' => 'abc', 'price' => 10, 'quantity' => 2, 'date' => $strtoutc('2021-01-01T08:00:00Z')],
@@ -1858,7 +1858,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
 
         // Step 1: Define the callback that specifies the sequence of operations to perform inside the transactions.
 
-        $callback = function (\MongoDB\Driver\Session $session) use ($client): void {
+        $callback = static function (\MongoDB\Driver\Session $session) use ($client): void {
             $client
                 ->selectCollection('mydb1', 'foo')
                 ->insertOne(['abc' => 1], ['session' => $session]);

@@ -325,7 +325,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         $keyAltName = $providerName . '_altname';
 
         (new CommandObserver())->observe(
-            function () use ($clientEncryption, &$dataKeyId, $keyAltName, $providerName, $masterKey): void {
+            static function () use ($clientEncryption, &$dataKeyId, $keyAltName, $providerName, $masterKey): void {
                 $keyData = ['keyAltNames' => [$keyAltName]];
                 if ($masterKey !== null) {
                     $keyData['masterKey'] = $masterKey;
@@ -333,7 +333,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
                 $dataKeyId = $clientEncryption->createDataKey($providerName, $keyData);
             },
-            function ($command) use (&$insertCommand): void {
+            static function ($command) use (&$insertCommand): void {
                 if ($command['started']->getCommandName() === 'insert') {
                     $insertCommand = $command['started']->getCommand();
                 }
@@ -494,13 +494,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
             static function (self $test, Collection $collection): void {
                 $commands = [];
                 (new CommandObserver())->observe(
-                    function () use ($collection): void {
+                    static function () use ($collection): void {
                         $collection->insertMany([
                             ['_id' => 'over_2mib_1', 'unencrypted' => str_repeat('a', 2_097_152)],
                             ['_id' => 'over_2mib_2', 'unencrypted' => str_repeat('a', 2_097_152)],
                         ]);
                     },
-                    function ($command) use (&$commands): void {
+                    static function ($command) use (&$commands): void {
                         if ($command['started']->getCommandName() !== 'insert') {
                             return;
                         }
@@ -517,7 +517,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
             static function (self $test, Collection $collection, array $document): void {
                 $commands = [];
                 (new CommandObserver())->observe(
-                    function () use ($collection, $document): void {
+                    static function () use ($collection, $document): void {
                         $collection->insertMany([
                             [
                                 '_id' => 'encryption_exceeds_2mib_1',
@@ -529,7 +529,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
                             ] + $document,
                         ]);
                     },
-                    function ($command) use (&$commands): void {
+                    static function ($command) use (&$commands): void {
                         if ($command['started']->getCommandName() !== 'insert') {
                             return;
                         }

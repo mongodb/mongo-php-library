@@ -116,7 +116,7 @@ class ReadableStreamFunctionalTest extends FunctionalTestCase
     {
         return array_filter(
             self::provideFileIdAndExpectedBytes(),
-            fn (array $args) => $args[1] > 0,
+            static fn (array $args) => $args[1] > 0,
         );
     }
 
@@ -214,7 +214,7 @@ class ReadableStreamFunctionalTest extends FunctionalTestCase
                 $stream->seek($offset);
                 $this->assertSame($expectedBytes, $stream->readBytes($length));
             },
-            function (array $event) use (&$commands): void {
+            static function (array $event) use (&$commands): void {
                 $commands[] = $event['started']->getCommandName();
             },
         );
@@ -248,7 +248,7 @@ class ReadableStreamFunctionalTest extends FunctionalTestCase
                 $stream->seek($offset);
                 $this->assertSame($expectedBytes, $stream->readBytes($length));
             },
-            function (array $event) use (&$commands): void {
+            static function (array $event) use (&$commands): void {
                 $commands[] = $event['started']->getCommandName();
             },
         );
@@ -280,7 +280,7 @@ class ReadableStreamFunctionalTest extends FunctionalTestCase
                 $stream->seek($offset);
                 $this->assertSame($expectedBytes, $stream->readBytes($length));
             },
-            function (array $event) use (&$commands): void {
+            static function (array $event) use (&$commands): void {
                 $commands[] = $event['started']->getCommandName();
             },
         );

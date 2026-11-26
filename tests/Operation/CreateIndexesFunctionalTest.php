@@ -128,10 +128,10 @@ class CreateIndexesFunctionalTest extends FunctionalTestCase
         // phpcs:disable Squiz.Functions.MultiLineFunctionDeclaration
         // phpcs:disable Squiz.WhiteSpace.ScopeClosingBrace.ContentBefore
         return [
-            'array' => [fn ($key) => $key],
-            'object' => [fn ($key) => (object) $key],
-            'Serializable' => [fn ($key) => new BSONDocument($key)],
-            'Document' => [fn ($key) => Document::fromPHP($key)],
+            'array' => [static fn ($key) => $key],
+            'object' => [static fn ($key) => (object) $key],
+            'Serializable' => [static fn ($key) => new BSONDocument($key)],
+            'Document' => [static fn ($key) => Document::fromPHP($key)],
         ];
 
         // phpcs:enable

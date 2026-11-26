@@ -79,7 +79,7 @@ class ChangeStreamIteratorTest extends FunctionalTestCase
         $cursor = $this->collection->find([], ['cursorType' => Find::TAILABLE]);
         $iterator = new ChangeStreamIterator($cursor, 2, null, $postBatchResumeToken);
 
-        $this->assertNoCommandExecuted(function () use ($iterator): void {
+        $this->assertNoCommandExecuted(static function () use ($iterator): void {
             $iterator->rewind();
         });
         $this->assertTrue($iterator->valid());
@@ -99,7 +99,7 @@ class ChangeStreamIteratorTest extends FunctionalTestCase
         $cursor = $this->collection->find(['x' => ['$gt' => 1]], ['cursorType' => Find::TAILABLE]);
         $iterator = new ChangeStreamIterator($cursor, 0, null, null);
 
-        $this->assertNoCommandExecuted(function () use ($iterator): void {
+        $this->assertNoCommandExecuted(static function () use ($iterator): void {
             $iterator->rewind();
         });
         $this->assertFalse($iterator->valid());
@@ -121,7 +121,7 @@ class ChangeStreamIteratorTest extends FunctionalTestCase
         $cursor = $this->collection->find([], ['cursorType' => Find::TAILABLE]);
         $iterator = new ChangeStreamIterator($cursor, 1, null, null);
 
-        $this->assertNoCommandExecuted(function () use ($iterator): void {
+        $this->assertNoCommandExecuted(static function () use ($iterator): void {
             $iterator->rewind();
         });
         $this->assertTrue($iterator->valid());

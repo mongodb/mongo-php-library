@@ -147,7 +147,7 @@ final class ParallelMultiFileImportBench
         $workerPool = new ContextWorkerPool(ceil(100 / $params['chunkSize']), new ContextWorkerFactory());
 
         $futures = array_map(
-            fn ($files) => $workerPool->submit(new ImportFileTask($files))->getFuture(),
+            static fn ($files) => $workerPool->submit(new ImportFileTask($files))->getFuture(),
             array_chunk(self::getFileNames(), $params['chunkSize']),
         );
 

@@ -88,7 +88,7 @@ final class ClientBulkWriteCommand
             throw UnsupportedException::writeConcernNotSupportedInTransaction();
         }
 
-        $options = array_filter($this->options, fn ($value) => $value !== null);
+        $options = array_filter($this->options, static fn ($value) => $value !== null);
 
         return $server->executeBulkWriteCommand($this->bulkWriteCommand, $options);
     }

@@ -20,7 +20,7 @@ class CollectionManagementFunctionalTest extends FunctionalTestCase
         $this->assertCollectionExists(
             $basicCollectionName,
             null,
-            function (CollectionInfo $info) use ($that): void {
+            static function (CollectionInfo $info) use ($that): void {
                 $that->assertFalse($info->isCapped());
             },
         );
@@ -36,7 +36,7 @@ class CollectionManagementFunctionalTest extends FunctionalTestCase
         $this->assertCollectionExists(
             $cappedCollectionName,
             null,
-            function (CollectionInfo $info) use ($that): void {
+            static function (CollectionInfo $info) use ($that): void {
                 $that->assertTrue($info->isCapped());
                 $that->assertEquals(100, $info->getCappedMax());
                 $that->assertEquals(1_048_576, $info->getCappedSize());

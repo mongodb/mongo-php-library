@@ -189,10 +189,10 @@ class PrimaryStepDownSpecTest extends FunctionalTestCase
         $events = [];
         $observer = new CommandObserver();
         $observer->observe(
-            function () use ($cursor): void {
+            static function () use ($cursor): void {
                 $cursor->next();
             },
-            function ($event) use (&$events): void {
+            static function ($event) use (&$events): void {
                 $events[] = $event;
             },
         );

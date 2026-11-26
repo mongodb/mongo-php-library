@@ -140,7 +140,7 @@ class DistinctFunctionalTest extends FunctionalTestCase
          * non-scalar values are sorted by running json_encode on them and
          * comparing their string representations.
          */
-        $sort = function ($a, $b) {
+        $sort = static function ($a, $b) {
             if (is_scalar($a) && ! is_scalar($b)) {
                 return -1;
             }

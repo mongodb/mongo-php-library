@@ -20,7 +20,7 @@ class BSONIteratorTest extends TestCase
     public function testValidValues(array|null $typeMap, array $expectedDocuments): void
     {
         $binaryString = implode('', array_map(
-            fn ($input) => (string) Document::fromPHP($input),
+            static fn ($input) => (string) Document::fromPHP($input),
             [
                 ['_id' => 1, 'x' => ['foo' => 'bar']],
                 ['_id' => 3, 'x' => ['foo' => 'bar']],

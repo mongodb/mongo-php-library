@@ -101,7 +101,7 @@ final class ExpectedResult
                 'insertResults' => $result->getInsertResults()?->toPHP(),
                 'updateResults' => $result->getUpdateResults()?->toPHP(),
             ],
-            fn ($value) => $value !== null,
+            static fn ($value) => $value !== null,
         );
 
         return $retval;

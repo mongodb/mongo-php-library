@@ -80,7 +80,7 @@ final class ListCollections
         return new CachingIterator(
             new CallbackIterator(
                 $collections,
-                fn (array $collectionInfo, int $key): CollectionInfo => new CollectionInfo($collectionInfo),
+                static fn (array $collectionInfo, int $key): CollectionInfo => new CollectionInfo($collectionInfo),
             ),
         );
     }

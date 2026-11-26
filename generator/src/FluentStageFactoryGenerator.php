@@ -104,7 +104,7 @@ class FluentStageFactoryGenerator extends OperatorGenerator
         $method->setParameters($factoryMethod->getParameters());
 
         $args = array_map(
-            fn (Parameter $param): string => '$' . $param->getName(),
+            static fn (Parameter $param): string => '$' . $param->getName(),
             $factoryMethod->getParameters(),
         );
 

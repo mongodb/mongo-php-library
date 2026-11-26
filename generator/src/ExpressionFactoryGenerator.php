@@ -27,7 +27,7 @@ final class ExpressionFactoryGenerator extends AbstractGenerator
         $trait->addComment('@internal');
 
         // Pedantry requires methods to be ordered alphabetically
-        usort($expressions, fn (ExpressionDefinition $a, ExpressionDefinition $b) => $a->name <=> $b->name);
+        usort($expressions, static fn (ExpressionDefinition $a, ExpressionDefinition $b) => $a->name <=> $b->name);
 
         foreach ($expressions as $expression) {
             if ($expression->generate !== PhpObject::PhpClass) {

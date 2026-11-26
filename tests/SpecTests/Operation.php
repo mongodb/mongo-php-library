@@ -537,11 +537,11 @@ final class Operation
             case 'withTransaction':
                 /** @var list<self> $callbackOperations */
                 $callbackOperations = array_map(
-                    fn ($operation) => self::fromConvenientTransactions($operation),
+                    static fn ($operation) => self::fromConvenientTransactions($operation),
                     $this->arguments['callback']->operations,
                 );
 
-                $callback = function () use ($callbackOperations, $test, $context): void {
+                $callback = static function () use ($callbackOperations, $test, $context): void {
                     foreach ($callbackOperations as $operation) {
                         $operation->assert($test, $context, true);
                     }

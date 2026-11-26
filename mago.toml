@@ -62,12 +62,8 @@ minimum-fail-level = "Note"
 assertion-style = { enabled = false }
 # Preserve the existing API names and Doctrine naming conventions.
 class-name = { psr = false, exclude = ["tests/SpecTests/*/Prose*"] }
-interface-name = { psr = false }
-trait-name = { psr = false }
 function-name = { either = true }
 method-name = { enabled = true, camel = true, exclude = ["src/GridFS/StreamWrapper", "tests/DocumentationExamplesTest.php", "tests/GridFS/UnusableStream.php", "tests/SpecTests/ClientSideEncryption/Prose*"] }
-property-name = { enabled = true, camel = true }
-variable-name = { enabled = true, camel = true, either = false }
 file-name = { exclude = ["examples"] }
 single-class-per-file = { exclude = ["examples", "tests/PHPUnit/ConstraintTrait.php"] }
 no-fully-qualified-global-class-like = { enabled = true }
@@ -79,8 +75,6 @@ ambiguous-constant-access = { enabled = true }
 strict-types = { enabled = false }
 identity-comparison = { enabled = false }
 strict-behavior = { enabled = false }
-prefer-static-closure = { enabled = false }
-no-unused-closure-capture = { enabled = false }
 prefer-early-continue = { enabled = false }
 no-else-clause = { enabled = false }
 inline-variable-return = { enabled = false }
@@ -99,13 +93,10 @@ halstead = { enabled = false }
 kan-defect = { enabled = false }
 literal-named-argument = { enabled = false }
 no-shorthand-ternary = { enabled = false }
-no-sprintf-concat = { enabled = false }
 no-boolean-flag-parameter = { enabled = false }
 no-isset = { enabled = false }
 no-empty-catch-clause = { enabled = false }
 no-multi-assignments = { enabled = false }
-no-nested-ternary = { enabled = false }
-no-variable-variable = { enabled = false }
 no-global = { enabled = false }
 no-error-control-operator = { enabled = false }
 no-assign-in-condition = { enabled = false }
@@ -120,7 +111,6 @@ too-many-methods = { enabled = false }
 too-many-properties = { enabled = false }
 no-ini-set = { enabled = false }
 strict-assertions = { enabled = false }
-no-redundant-parentheses = { enabled = false }
 
 [analyzer]
 excludes = [

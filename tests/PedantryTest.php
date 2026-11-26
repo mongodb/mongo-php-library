@@ -42,15 +42,20 @@ class PedantryTest extends TestCase
 
         $methods = array_values(array_filter(
             $methods,
-            fn (ReflectionMethod $method) => (
+            static fn (ReflectionMethod $method) => (
                 $method->getDeclaringClass() == $class && // Exclude inherited methods
                 $method->getFileName() === $class->getFileName() && // Exclude methods inherited from traits
                 ! ($method->isConstructor() && ! $method->isPublic())
             ), // Exclude non-public constructors
         ));
 
-        $getSortValue = function (ReflectionMethod $method) {
-            $prefix = $method->isPrivate() ? '2' : ($method->isProtected() ? '1' : '0');
+        $getSortValue = static function (ReflectionMethod $method) {
+            $prefix = match(true) {
+                $method->isPrivate() => '2',
+                $method->isProtected() => '1',
+                default => '0',
+            };
+
             $prefix .= str_contains($method->getDocComment(), '@internal') ? '1' : '0';
 
             return $prefix . $method->getName();
@@ -59,11 +64,11 @@ class PedantryTest extends TestCase
         $sortedMethods = $methods;
         usort(
             $sortedMethods,
-            fn (ReflectionMethod $a, ReflectionMethod $b) => strcasecmp($getSortValue($a), $getSortValue($b)),
+            static fn (ReflectionMethod $a, ReflectionMethod $b) => strcasecmp($getSortValue($a), $getSortValue($b)),
         );
 
-        $methods = array_map(fn (ReflectionMethod $method) => $method->getName(), $methods);
-        $sortedMethods = array_map(fn (ReflectionMethod $method) => $method->getName(), $sortedMethods);
+        $methods = array_map(static fn (ReflectionMethod $method) => $method->getName(), $methods);
+        $sortedMethods = array_map(static fn (ReflectionMethod $method) => $method->getName(), $sortedMethods);
 
         $this->assertEquals($sortedMethods, $methods);
     }

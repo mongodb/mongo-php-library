@@ -134,10 +134,10 @@ class FunctionsTest extends TestCase
         // phpcs:disable Squiz.Functions.MultiLineFunctionDeclaration
         // phpcs:disable Squiz.WhiteSpace.ScopeClosingBrace.ContentBefore
         return [
-            'array' => [fn ($value) => $value],
-            'object' => [fn ($value) => (object) $value],
-            'Serializable' => [fn ($value) => new BSONDocument($value)],
-            'Document' => [fn ($value) => Document::fromPHP($value)],
+            'array' => [static fn ($value) => $value],
+            'object' => [static fn ($value) => (object) $value],
+            'Serializable' => [static fn ($value) => new BSONDocument($value)],
+            'Document' => [static fn ($value) => Document::fromPHP($value)],
         ];
 
         // phpcs:enable

@@ -82,7 +82,7 @@ final class IsBsonType extends Constraint
             return new self(...$types);
         }
 
-        return LogicalOr::fromConstraints(...array_map(fn ($type) => new self($type), $types));
+        return LogicalOr::fromConstraints(...array_map(static fn ($type) => new self($type), $types));
     }
 
     protected function matches($other): bool

@@ -271,7 +271,7 @@ final class Operation
 
             case 'listDatabases':
                 return array_map(
-                    fn (DatabaseInfo $info) => $info->__debugInfo(),
+                    static fn (DatabaseInfo $info) => $info->__debugInfo(),
                     iterator_to_array($client->listDatabases($args)),
                 );
 
@@ -523,7 +523,7 @@ final class Operation
 
             case 'listIndexes':
                 return array_map(
-                    fn (IndexInfo $info) => $info->__debugInfo(),
+                    static fn (IndexInfo $info) => $info->__debugInfo(),
                     iterator_to_array($collection->listIndexes($args)),
                 );
 
@@ -558,7 +558,7 @@ final class Operation
                 assertArrayHasKey('models', $args);
                 assertIsArray($args['models']);
 
-                $indexes = array_map(function ($index) {
+                $indexes = array_map(static function ($index) {
                     $index = (array) $index;
                     assertArrayHasKey('definition', $index);
                     assertInstanceOf(stdClass::class, $index['definition']);
@@ -664,7 +664,7 @@ final class Operation
 
             case 'listCollections':
                 return array_map(
-                    fn (CollectionInfo $info) => $info->__debugInfo(),
+                    static fn (CollectionInfo $info) => $info->__debugInfo(),
                     iterator_to_array($database->listCollections($args)),
                 );
 
@@ -732,7 +732,7 @@ final class Operation
                     return new Operation($o, $this->context);
                 }, $args['callback']);
 
-                $callback = function () use ($operations): void {
+                $callback = static function () use ($operations): void {
                     foreach ($operations as $operation) {
                         $operation->assert(true); // rethrow exceptions
                     }
@@ -947,7 +947,7 @@ final class Operation
     private function getIndexNames(string $databaseName, string $collectionName): array
     {
         return array_map(
-            fn (IndexInfo $indexInfo) => $indexInfo->getName(),
+            static fn (IndexInfo $indexInfo) => $indexInfo->getName(),
             iterator_to_array($this->context->getInternalClient()->selectCollection($databaseName, $collectionName)->listIndexes()),
         );
     }

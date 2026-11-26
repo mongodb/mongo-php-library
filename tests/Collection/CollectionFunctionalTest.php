@@ -223,7 +223,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
          * non-scalar values are sorted by running json_encode on them and
          * comparing their string representations.
          */
-        $sort = function ($a, $b) {
+        $sort = static function ($a, $b) {
             if (is_scalar($a) && ! is_scalar($b)) {
                 return -1;
             }
@@ -466,7 +466,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
     {
         return [
             'read-only aggregate' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->aggregate(
                         [['$match' => ['_id' => ['$lt' => 3]]]],
                         ['session' => $session] + $options,
@@ -490,7 +490,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
              */
 
             'bulkWrite insertOne' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->bulkWrite(
                         [['insertOne' => [['test' => 'foo']]]],
                         ['session' => $session] + $options,
@@ -511,7 +511,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
              */
 
             'countDocuments' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->countDocuments(
                         [],
                         ['session' => $session] + $options,
@@ -532,7 +532,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
              */
 
             'deleteMany' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->deleteMany(
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
@@ -542,7 +542,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'deleteOne' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->deleteOne(
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
@@ -552,7 +552,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'distinct' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->distinct(
                         '_id',
                         [],
@@ -604,7 +604,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
              */
 
             'find' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->find(
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
@@ -614,7 +614,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'findOne' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->findOne(
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
@@ -624,7 +624,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'findOneAndDelete' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->findOneAndDelete(
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
@@ -634,7 +634,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'findOneAndReplace' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->findOneAndReplace(
                         ['test' => 'foo'],
                         [],
@@ -645,7 +645,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'findOneAndUpdate' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->findOneAndUpdate(
                         ['test' => 'foo'],
                         ['$set' => ['updated' => 1]],
@@ -656,7 +656,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'insertMany' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->insertMany(
                         [
                             ['test' => 'foo'],
@@ -669,7 +669,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'insertOne' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->insertOne(
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
@@ -689,7 +689,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
              */
 
             'replaceOne' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->replaceOne(
                         ['test' => 'foo'],
                         [],
@@ -700,7 +700,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'updateMany' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->updateMany(
                         ['test' => 'foo'],
                         ['$set' => ['updated' => 1]],
@@ -711,7 +711,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
             ],
 
             'updateOne' => [
-                function ($collection, $session, $options = []): void {
+                static function ($collection, $session, $options = []): void {
                     $collection->updateOne(
                         ['test' => 'foo'],
                         ['$set' => ['updated' => 1]],
@@ -737,7 +737,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
     {
         return array_filter(
             self::collectionMethodClosures(),
-            fn ($rw) => str_contains($rw[1], 'r'),
+            static fn ($rw) => str_contains($rw[1], 'r'),
         );
     }
 
@@ -745,7 +745,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
     {
         return array_filter(
             self::collectionMethodClosures(),
-            fn ($rw) => str_contains($rw[1], 'w'),
+            static fn ($rw) => str_contains($rw[1], 'w'),
         );
     }
 
@@ -765,7 +765,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
         ]);
 
         (new CommandObserver())->observe(
-            function () use ($method, $collection, $session): void {
+            static function () use ($method, $collection, $session): void {
                 call_user_func($method, $collection, $session);
             },
             function (array $event): void {

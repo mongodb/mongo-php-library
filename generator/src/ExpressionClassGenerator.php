@@ -44,7 +44,7 @@ class ExpressionClassGenerator extends AbstractGenerator
         }
 
         $types = array_map(
-            fn (string $type): string => match ($type) {
+            static fn (string $type): string => match ($type) {
                 'list' => 'array',
                 default => $type,
             },
@@ -85,7 +85,7 @@ class ExpressionClassGenerator extends AbstractGenerator
             $enum = $namespace->addEnum($className);
             $enum->setType('string');
             array_map(
-                fn (string $case) => $enum->addCase(ucfirst($case), $case),
+                static fn (string $case) => $enum->addCase(ucfirst($case), $case),
                 $definition->values,
             );
         } else {

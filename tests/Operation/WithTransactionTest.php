@@ -35,7 +35,7 @@ class WithTransactionTest extends TestCase
     #[DataProvider('provideComputeBackoffMSValues')]
     public function testComputeBackoffMS(int $expected, int $attempt): void
     {
-        $operation = new WithTransaction(fn () => 0);
+        $operation = new WithTransaction(static fn () => 0);
 
         // Set a fixed jitter value instead of a random one
         (new ReflectionProperty($operation, 'jitterGenerator'))
@@ -51,19 +51,19 @@ class WithTransactionTest extends TestCase
 
     public function testComputeBackoffMSUsesRandom(): void
     {
-        $operation = new WithTransaction(fn () => 0);
+        $operation = new WithTransaction(static fn () => 0);
 
         // The same random number can be generated multiple times,
         // but we should get different values across multiple calls
         $method = new ReflectionMethod($operation, 'computeBackoffMs');
-        $results = array_map(fn () => $method->invoke($operation, 13), range(0, 5));
+        $results = array_map(static fn () => $method->invoke($operation, 13), range(0, 5));
 
         $this->assertGreaterThan(1, count(array_unique($results)), sprintf('Expected random values, got %s', implode(', ', $results)));
     }
 
     public function testJitter(): void
     {
-        $operation = new WithTransaction(fn () => 0);
+        $operation = new WithTransaction(static fn () => 0);
 
         $method = new ReflectionMethod($operation, 'getJitter');
 

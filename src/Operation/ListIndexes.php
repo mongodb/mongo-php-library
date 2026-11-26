@@ -108,7 +108,7 @@ final class ListIndexes
         return new CachingIterator(
             new CallbackIterator(
                 $cursor,
-                fn (array $indexInfo): IndexInfo => new IndexInfo($indexInfo),
+                static fn (array $indexInfo): IndexInfo => new IndexInfo($indexInfo),
             ),
         );
     }

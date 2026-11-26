@@ -15,13 +15,13 @@ class MongoDBExtension implements ExtensionInterface
     {
         $container->register(
             EnvironmentProvider::class,
-            fn (Container $container) => new EnvironmentProvider(),
+            static fn (Container $container) => new EnvironmentProvider(),
             [RunnerExtension::TAG_ENV_PROVIDER => ['name' => 'mongodb']],
         );
 
         $container->register(
             EvergreenReport::class,
-            fn (Container $container) => new EvergreenReport(
+            static fn (Container $container) => new EvergreenReport(
                 $container->getParameter(CoreExtension::PARAM_WORKING_DIR),
             ),
             [ReportExtension::TAG_REPORT_GENERATOR => ['name' => 'evergreen']],

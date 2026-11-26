@@ -38,16 +38,16 @@ class VariableTest extends TestCase
 
     public static function provideVariableBuilders(): Generator
     {
-        yield 'now' => [fn () => Variable::now()];
-        yield 'clusterTime' => [fn () => Variable::clusterTime()];
-        yield 'root' => [fn () => Variable::root()];
-        yield 'current' => [fn () => Variable::current()];
-        yield 'remove' => [fn () => Variable::remove()];
-        yield 'descend' => [fn () => Variable::descend()];
-        yield 'prune' => [fn () => Variable::prune()];
-        yield 'keep' => [fn () => Variable::keep()];
-        yield 'searchMeta' => [fn () => Variable::searchMeta()];
-        yield 'userRoles' => [fn () => Variable::userRoles()];
+        yield 'now' => [static fn () => Variable::now()];
+        yield 'clusterTime' => [static fn () => Variable::clusterTime()];
+        yield 'root' => [static fn () => Variable::root()];
+        yield 'current' => [static fn () => Variable::current()];
+        yield 'remove' => [static fn () => Variable::remove()];
+        yield 'descend' => [static fn () => Variable::descend()];
+        yield 'prune' => [static fn () => Variable::prune()];
+        yield 'keep' => [static fn () => Variable::keep()];
+        yield 'searchMeta' => [static fn () => Variable::searchMeta()];
+        yield 'userRoles' => [static fn () => Variable::userRoles()];
     }
 
     public function testCurrent(): void

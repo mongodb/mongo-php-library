@@ -56,7 +56,7 @@ final class SingleDocBench
     public function beforeFindOneById(): void
     {
         $tweet = Data::readJsonFile(Data::TWEET_FILE_PATH);
-        $docs = array_map(fn ($id) => $tweet + ['_id' => $id], range(1, 10_000));
+        $docs = array_map(static fn ($id) => $tweet + ['_id' => $id], range(1, 10_000));
         Utils::getCollection()->insertMany($docs);
     }
 

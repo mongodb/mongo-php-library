@@ -36,7 +36,7 @@ final class OperatorFactoryGenerator extends OperatorGenerator
 
         // Pedantry requires methods to be ordered alphabetically
         $operators = $this->getOperators($definition);
-        usort($operators, fn (OperatorDefinition $a, OperatorDefinition $b) => strcasecmp($a->name, $b->name));
+        usort($operators, static fn (OperatorDefinition $a, OperatorDefinition $b) => strcasecmp($a->name, $b->name));
 
         foreach ($operators as $operator) {
             try {

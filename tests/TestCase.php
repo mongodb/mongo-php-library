@@ -178,7 +178,7 @@ OUTPUT;
     {
         $errors = [];
 
-        set_error_handler(function ($errno, $errstr) use (&$errors): void {
+        set_error_handler(static function ($errno, $errstr) use (&$errors): void {
             $errors[] = $errstr;
         }, $levels);
 
@@ -373,7 +373,7 @@ OUTPUT;
      */
     final protected static function wrapValuesForDataProvider(array $values): array
     {
-        return array_map(fn ($value) => [$value], $values);
+        return array_map(static fn ($value) => [$value], $values);
     }
 
     /**

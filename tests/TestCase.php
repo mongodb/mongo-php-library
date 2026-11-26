@@ -50,6 +50,7 @@ abstract class TestCase extends BaseTestCase
 
     public static function printConfiguration(): void
     {
+        // @mago-format-ignore-next
         $template = <<<'OUTPUT'
 Test configuration:
   URI: %uri%
@@ -362,7 +363,7 @@ OUTPUT;
      */
     protected function getNamespace(): string
     {
-         return sprintf('%s.%s', $this->getDatabaseName(), $this->getCollectionName());
+        return sprintf('%s.%s', $this->getDatabaseName(), $this->getCollectionName());
     }
 
     /**

@@ -123,9 +123,9 @@ final class FindOneAndUpdate implements Explainable
         }
 
         if (
-            isset($options['returnDocument']) &&
-            $options['returnDocument'] !== self::RETURN_DOCUMENT_AFTER &&
-            $options['returnDocument'] !== self::RETURN_DOCUMENT_BEFORE
+            isset($options['returnDocument'])
+            && $options['returnDocument'] !== self::RETURN_DOCUMENT_AFTER
+            && $options['returnDocument'] !== self::RETURN_DOCUMENT_BEFORE
         ) {
             throw new InvalidArgumentException('Invalid value for "returnDocument" option: ' . $options['returnDocument']);
         }

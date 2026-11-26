@@ -17,7 +17,7 @@ use function substr;
 class BSONIteratorTest extends TestCase
 {
     #[DataProvider('provideTypeMapOptionsAndExpectedDocuments')]
-    public function testValidValues(?array $typeMap, array $expectedDocuments): void
+    public function testValidValues(array|null $typeMap, array $expectedDocuments): void
     {
         $binaryString = implode('', array_map(
             fn ($input) => (string) Document::fromPHP($input),

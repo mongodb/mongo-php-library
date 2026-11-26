@@ -24,8 +24,8 @@ jobs:
   # Static analysis findings are surfaced via SARIF upload, which requires Code
   # Security (GitHub Advanced Security). Limit to the public repo to avoid
   # failing GitHub Actions on mirrors.
-  psalm:
-    name: "Psalm"
+  mago:
+    name: "Mago"
     if: github.repository == 'mongodb/mongo-php-library'
     runs-on: "ubuntu-24.04"
 
@@ -45,19 +45,21 @@ jobs:
         with:
           php-version: ${{ env.PHP_VERSION }}
 
-      - name: "Run Psalm"
-        run: "vendor/bin/psalm --show-info=false --stats --output-format=github --threads=$(nproc) --report=psalm.sarif"
+      - name: "Run Mago analyzer"
+        run: "vendor/bin/mago analyze --reporting-format sarif > mago.sarif"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: "Upload SARIF report"
-        if: ${{ github.event_name != 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name != 'workflow_dispatch' }}
         uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
-          sarif_file: psalm.sarif
+          sarif_file: mago.sarif
 
       - name: "Upload SARIF report"
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
         uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
-          sarif_file: psalm.sarif
+          sarif_file: mago.sarif
           ref: ${{ inputs.ref }}
           sha: ${{ env.CHECKED_OUT_SHA }}

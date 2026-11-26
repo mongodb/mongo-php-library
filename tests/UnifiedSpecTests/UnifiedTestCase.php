@@ -24,8 +24,13 @@ use function PHPUnit\Framework\assertIsString;
  */
 final class UnifiedTestCase implements IteratorAggregate
 {
-    private function __construct(private stdClass $test, private string $schemaVersion, private ?array $runOnRequirements = null, private ?array $createEntities = null, private ?array $initialData = null)
-    {
+    private function __construct(
+        private stdClass $test,
+        private string $schemaVersion,
+        private array|null $runOnRequirements = null,
+        private array|null $createEntities = null,
+        private array|null $initialData = null,
+    ) {
     }
 
     /**

@@ -926,9 +926,13 @@ class BucketFunctionalTest extends FunctionalTestCase
         $this->bucket->uploadFromStream('filename', self::createStream('foo'));
 
         $this->assertIndexExists($this->filesCollection->getCollectionName(), 'filename_1_uploadDate_1');
-        $this->assertIndexExists($this->chunksCollection->getCollectionName(), 'files_id_1_n_1', function (IndexInfo $info): void {
-            $this->assertTrue($info->isUnique());
-        });
+        $this->assertIndexExists(
+            $this->chunksCollection->getCollectionName(),
+            'files_id_1_n_1',
+            function (IndexInfo $info): void {
+                $this->assertTrue($info->isUnique());
+            },
+        );
     }
 
     public function testExistingIndexIsReused(): void
@@ -945,9 +949,13 @@ class BucketFunctionalTest extends FunctionalTestCase
         $this->chunksCollection->createIndex(['files_id' => 1.0, 'n' => 1], ['name' => 'test', 'unique' => true]);
 
         $this->assertIndexExists('fs.files', 'test');
-        $this->assertIndexExists('fs.chunks', 'test', function (IndexInfo $info): void {
-            $this->assertTrue($info->isUnique());
-        });
+        $this->assertIndexExists(
+            'fs.chunks',
+            'test',
+            function (IndexInfo $info): void {
+                $this->assertTrue($info->isUnique());
+            },
+        );
 
         $this->bucket->uploadFromStream('filename', self::createStream('foo'));
 
@@ -1109,7 +1117,7 @@ class BucketFunctionalTest extends FunctionalTestCase
      * given name is found, it will be passed to the callback, which may perform
      * additional assertions.
      */
-    private function assertIndexExists(string $collectionName, string $indexName, ?callable $callback = null): void
+    private function assertIndexExists(string $collectionName, string $indexName, callable|null $callback = null): void
     {
         if ($callback !== null && ! is_callable($callback)) {
             throw new InvalidArgumentException('$callback is not a callable');

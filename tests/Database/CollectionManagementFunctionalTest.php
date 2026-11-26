@@ -17,9 +17,13 @@ class CollectionManagementFunctionalTest extends FunctionalTestCase
         $basicCollectionName = $this->getCollectionName() . '.basic';
 
         $this->database->createCollection($basicCollectionName);
-        $this->assertCollectionExists($basicCollectionName, null, function (CollectionInfo $info) use ($that): void {
-            $that->assertFalse($info->isCapped());
-        });
+        $this->assertCollectionExists(
+            $basicCollectionName,
+            null,
+            function (CollectionInfo $info) use ($that): void {
+                $that->assertFalse($info->isCapped());
+            },
+        );
 
         $cappedCollectionName = $this->getCollectionName() . '.capped';
         $cappedCollectionOptions = [
@@ -29,11 +33,15 @@ class CollectionManagementFunctionalTest extends FunctionalTestCase
         ];
 
         $this->database->createCollection($cappedCollectionName, $cappedCollectionOptions);
-        $this->assertCollectionExists($cappedCollectionName, null, function (CollectionInfo $info) use ($that): void {
-            $that->assertTrue($info->isCapped());
-            $that->assertEquals(100, $info->getCappedMax());
-            $that->assertEquals(1_048_576, $info->getCappedSize());
-        });
+        $this->assertCollectionExists(
+            $cappedCollectionName,
+            null,
+            function (CollectionInfo $info) use ($that): void {
+                $that->assertTrue($info->isCapped());
+                $that->assertEquals(100, $info->getCappedMax());
+                $that->assertEquals(1_048_576, $info->getCappedSize());
+            },
+        );
     }
 
     public function testDropCollection(): void

@@ -49,8 +49,8 @@ class Prose5_RetryOnSameMongosTest extends FunctionalTestCase
 
         // Step 4: Enable succeeded and failed command event monitoring
         $subscriber = new class implements CommandSubscriber {
-            public ?string $commandSucceededServer = null;
-            public ?string $commandFailedServer = null;
+            public string|null $commandSucceededServer = null;
+            public string|null $commandFailedServer = null;
 
             public function commandStarted(CommandStartedEvent $event): void
             {

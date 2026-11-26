@@ -8,12 +8,8 @@ phpunit.phar
 phpunit.xml
 .phpunit.result.cache
 
-# phpcs
+# Legacy local coding-standard cache
 .phpcs-cache
-phpcs.xml
-
-# psalm
-psalm.xml
 
 # phpbench
 .phpbench/

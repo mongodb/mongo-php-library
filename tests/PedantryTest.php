@@ -42,9 +42,11 @@ class PedantryTest extends TestCase
 
         $methods = array_values(array_filter(
             $methods,
-            fn (ReflectionMethod $method) => $method->getDeclaringClass() == $class // Exclude inherited methods
-                    && $method->getFileName() === $class->getFileName() // Exclude methods inherited from traits
-                    && ! ($method->isConstructor() && ! $method->isPublic()), // Exclude non-public constructors
+            fn (ReflectionMethod $method) => (
+                $method->getDeclaringClass() == $class && // Exclude inherited methods
+                $method->getFileName() === $class->getFileName() && // Exclude methods inherited from traits
+                ! ($method->isConstructor() && ! $method->isPublic())
+            ), // Exclude non-public constructors
         ));
 
         $getSortValue = function (ReflectionMethod $method) {

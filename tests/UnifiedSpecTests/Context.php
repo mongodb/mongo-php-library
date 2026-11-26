@@ -40,7 +40,7 @@ final class Context
 {
     use ManagesFailPointsTrait;
 
-    private ?string $activeClient = null;
+    private string|null $activeClient = null;
 
     private EntityMap $entityMap;
 
@@ -56,7 +56,7 @@ final class Context
 
     private string $multiMongosUri;
 
-    private ?object $advanceClusterTime = null;
+    private object|null $advanceClusterTime = null;
 
     public function __construct(private Client $internalClient, private string $uri)
     {
@@ -124,7 +124,7 @@ final class Context
         return $this->activeClient === $clientId;
     }
 
-    public function setActiveClient(?string $clientId = null): void
+    public function setActiveClient(string|null $clientId = null): void
     {
         $this->activeClient = $clientId;
     }
@@ -135,7 +135,7 @@ final class Context
      * This is used to ensure causal consistency with initialData collections
      * in sharded environments (see: DRIVERS-2816).
      */
-    public function setAdvanceClusterTime(?object $clusterTime): void
+    public function setAdvanceClusterTime(object|null $clusterTime): void
     {
         $this->advanceClusterTime = $clusterTime;
     }

@@ -200,60 +200,72 @@ $ composer run checks
 
 ### Coding standards
 
-The library's code is checked using [PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer),
-which is installed as a development dependency by Composer. To check the code
-for style errors, run the `phpcs` binary:
+The library uses [Mago](https://mago.carthage.software/) for formatting, linting,
+and static analysis. Composer installs a pinned version as a development
+dependency. The first invocation of `vendor/bin/mago` downloads the matching
+binary from GitHub; subsequent runs reuse it. Set `GITHUB_TOKEN` or `GH_TOKEN`
+if GitHub's anonymous download rate limit is reached.
+
+The shared configuration is in `mago.toml` and targets the minimum supported PHP
+version. Generated Builder code and pipeline fixtures are not formatted; change
+the generator instead. Dependencies and driver type patches are read for type
+information but are not linted or formatted.
 
 ```console
-$ vendor/bin/phpcs
+$ vendor/bin/mago fmt --check
+$ vendor/bin/mago lint
 ```
 
-To automatically fix all fixable errors, use the `phpcbf` binary:
+To format code or apply safe lint fixes:
 
 ```console
-$ vendor/bin/phpcbf
+$ vendor/bin/mago fmt
+$ vendor/bin/mago lint --fix
 ```
+
+Review lint fixes before committing. Do not add native types to existing public
+or protected library methods, since that can break downstream overrides.
+
+The formatter follows the library's established style: nullable types are written
+as `string|null` rather than `?string`, and when a binary expression wraps, the
+operator starts the continuation line.
+
+Mago's linter covers several modernization checks previously handled by Rector,
+but is not a general-purpose refactoring replacement. PHP-version and PHPUnit
+upgrades may still need manual changes.
 
 ### Static analysis
 
-The library uses [psalm](https://psalm.dev) to run static analysis on the code
-and ensure an additional level of type safety. New code is expected to adhere
-to level 1, with a baseline covering existing issues.
-
-Psalm array shape types defined with `@psalm-type` must be suffixed with `Shape`
+The analyzer checks `src`, `examples`, and `tests/Type`. Existing Psalm PHPDoc
+types and the public `@psalm-taint-sink` annotations are retained for compatibility
+with downstream users. Mago does not replace downstream Psalm NoSQL taint analysis.
+Array shape types defined with `@psalm-type` must be suffixed with `Shape`
 (e.g. `SearchIndexShape`, `OperationShape`).
 
-To run static analysis checks, run the `psalm` binary:
-
 ```console
-$ vendor/bin/psalm
+$ vendor/bin/mago analyze
 ```
 
-To remove fixed errors from the baseline, you can use the `update-baseline`
-command-line argument:
+### Baselines
+
+`mago-analysis-baseline.toml` and `mago-lint-baseline.toml` cover existing issues.
+They use count-based baselines so formatting does not invalidate line numbers.
+Fix new issues instead of adding them to the baselines.
+
+To remove fixed issues without adding new ones:
 
 ```console
-$ vendor/bin/psalm --update-baseline
+$ vendor/bin/mago analyze --remove-outdated-baseline-entries
+$ vendor/bin/mago lint --remove-outdated-baseline-entries
 ```
 
-Note that this will not add new errors to the baseline. New errors should be
-fixed instead of being added to the technical debt, but in case this isn't
-possible it can be added to the baseline using `set-baseline`:
+If adding existing technical debt is unavoidable, regenerate the relevant
+baseline explicitly:
 
 ```console
-$ vendor/bin/psalm --set-baseline=psalm-baseline.xml
+$ vendor/bin/mago analyze --generate-baseline
+$ vendor/bin/mago lint --generate-baseline
 ```
-
-### Refactoring
-
-The library uses [rector](https://getrector.com/) to refactor the code for new features.
-To run automatic refactoring, use the `rector` command:
-
-```console
-$ vendor/bin/rector
-```
-
-New rules can be added to the `rector.php` configuration file.
 
 ## Documentation
 

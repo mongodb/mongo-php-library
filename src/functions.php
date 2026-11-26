@@ -544,7 +544,7 @@ function with_transaction(Session $session, callable $callback, array $transacti
  *
  * @internal
  */
-function extract_session_from_options(array $options): ?Session
+function extract_session_from_options(array $options): Session|null
 {
     if (isset($options['session']) && $options['session'] instanceof Session) {
         return $options['session'];
@@ -558,7 +558,7 @@ function extract_session_from_options(array $options): ?Session
  *
  * @internal
  */
-function extract_read_preference_from_options(array $options): ?ReadPreference
+function extract_read_preference_from_options(array $options): ReadPreference|null
 {
     if (isset($options['readPreference']) && $options['readPreference'] instanceof ReadPreference) {
         return $options['readPreference'];

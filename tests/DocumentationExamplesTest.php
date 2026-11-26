@@ -399,35 +399,35 @@ class DocumentationExamplesTest extends FunctionalTestCase
             [
                 'item' => 'journal',
                 'instock' => [
-                    ['warehouse' => 'A',  'qty' => 5],
-                    ['warehouse' => 'C',  'qty' => 15],
+                    ['warehouse' => 'A', 'qty' => 5],
+                    ['warehouse' => 'C', 'qty' => 15],
                 ],
             ],
             [
                 'item' => 'notebook',
                 'instock' => [
-                    ['warehouse' => 'C',  'qty' => 5],
+                    ['warehouse' => 'C', 'qty' => 5],
                 ],
             ],
             [
                 'item' => 'paper',
                 'instock' => [
-                    ['warehouse' => 'A',  'qty' => 60],
-                    ['warehouse' => 'B',  'qty' => 15],
+                    ['warehouse' => 'A', 'qty' => 60],
+                    ['warehouse' => 'B', 'qty' => 15],
                 ],
             ],
             [
                 'item' => 'planner',
                 'instock' => [
-                    ['warehouse' => 'A',  'qty' => 40],
-                    ['warehouse' => 'B',  'qty' => 5],
+                    ['warehouse' => 'A', 'qty' => 40],
+                    ['warehouse' => 'B', 'qty' => 5],
                 ],
             ],
             [
                 'item' => 'postcard',
                 'instock' => [
-                    ['warehouse' => 'B',  'qty' => 15],
-                    ['warehouse' => 'C',  'qty' => 35],
+                    ['warehouse' => 'B', 'qty' => 15],
+                    ['warehouse' => 'C', 'qty' => 35],
                 ],
             ],
         ]);
@@ -1216,8 +1216,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
                         '$match' => [
                             '$expr' => ['$in' => ['$name', '$constituents']],
                         ],
-                    ],
-                    ],
+                    ]],
                     'as' => 'airlines',
                 ],
             ],
@@ -1331,6 +1330,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
             }
         }
     }
+
     // End Transactions Intro Example 1
     // phpcs:enable
 
@@ -1364,7 +1364,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
     {
         while (true) {
             try {
-                $txnFunc($client, $session);  // performs transaction
+                $txnFunc($client, $session); // performs transaction
                 break;
             } catch (\MongoDB\Driver\Exception\CommandException $error) {
                 $resultDoc = $error->getResultDocument();
@@ -1382,6 +1382,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
             }
         }
     }
+
     // End Transactions Retry Example 1
     // phpcs:enable
 
@@ -1414,6 +1415,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
             }
         }
     }
+
     // End Transactions Retry Example 2
     // phpcs:enable
 
@@ -1425,7 +1427,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
     {
         while (true) {
             try {
-                $txnFunc($client, $session);  // performs transaction
+                $txnFunc($client, $session); // performs transaction
                 break;
             } catch (\MongoDB\Driver\Exception\CommandException $error) {
                 $resultDoc = $error->getResultDocument();
@@ -1507,6 +1509,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
             // Do something with error
         }
     }
+
     // End Transactions Retry Example 3
     // phpcs:enable
 
@@ -1630,7 +1633,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
 
         $dogsCollection = $this->dropCollection('pets', 'dogs');
         $dogsCollection->insertMany([
-            ['name' => 'Toto', 'color' => 'black',  'adoptable' => true],
+            ['name' => 'Toto', 'color' => 'black', 'adoptable' => true],
             ['name' => 'Milo', 'color' => 'black', 'adoptable' => false],
             ['name' => 'Brian', 'color' => 'white', 'adoptable' => true],
         ]);
@@ -1653,21 +1656,25 @@ class DocumentationExamplesTest extends FunctionalTestCase
 
         $session = $client->startSession(['snapshot' => true]);
 
-        $adoptablePetsCount = $catsCollection->aggregate(
-            [
-                ['$match' => ['adoptable' => true]],
-                ['$count' => 'adoptableCatsCount'],
-            ],
-            ['session' => $session],
-        )->toArray()[0]->adoptableCatsCount;
+        $adoptablePetsCount = $catsCollection
+            ->aggregate(
+                [
+                    ['$match' => ['adoptable' => true]],
+                    ['$count' => 'adoptableCatsCount'],
+                ],
+                ['session' => $session],
+            )
+            ->toArray()[0]->adoptableCatsCount;
 
-        $adoptablePetsCount += $dogsCollection->aggregate(
-            [
-                ['$match' => ['adoptable' => true]],
-                ['$count' => 'adoptableDogsCount'],
-            ],
-            ['session' => $session],
-        )->toArray()[0]->adoptableDogsCount;
+        $adoptablePetsCount += $dogsCollection
+            ->aggregate(
+                [
+                    ['$match' => ['adoptable' => true]],
+                    ['$count' => 'adoptableDogsCount'],
+                ],
+                ['session' => $session],
+            )
+            ->toArray()[0]->adoptableDogsCount;
 
         var_dump($adoptablePetsCount);
         // End Snapshot Query Example 1
@@ -1692,26 +1699,30 @@ class DocumentationExamplesTest extends FunctionalTestCase
 
         $session = $client->startSession(['snapshot' => true]);
 
-        $totalDailySales = $salesCollection->aggregate(
-            [
+        $totalDailySales = $salesCollection
+            ->aggregate(
                 [
-                    '$match' => [
-                        '$expr' => [
-                            '$gt' => ['$saleDate', [
-                                '$dateSubtract' => [
-                                    'startDate' => '$$NOW',
-                                    'unit' => 'day',
-                                    'amount' => 1,
+                    [
+                        '$match' => [
+                            '$expr' => [
+                                '$gt' => [
+                                    '$saleDate',
+                                    [
+                                        '$dateSubtract' => [
+                                            'startDate' => '$$NOW',
+                                            'unit' => 'day',
+                                            'amount' => 1,
+                                        ],
+                                    ],
                                 ],
-                            ],
                             ],
                         ],
                     ],
+                    ['$count' => 'totalDailySales'],
                 ],
-                ['$count' => 'totalDailySales'],
-            ],
-            ['session' => $session],
-        )->toArray()[0]->totalDailySales;
+                ['session' => $session],
+            )
+            ->toArray()[0]->totalDailySales;
         // End Snapshot Query Example 2
 
         $this->assertSame(1, $totalDailySales);
@@ -1741,6 +1752,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
         // Start Versioned API Example 4
         $serverApi = new \MongoDB\Driver\ServerApi('1', false, true);
         $client = new \MongoDB\Client($uriString, [], ['serverApi' => $serverApi]);
+
         // End Versioned API Example 4
         // phpcs:enable
     }
@@ -1780,6 +1792,7 @@ class DocumentationExamplesTest extends FunctionalTestCase
             $count = $db->sales->count();
         } catch (\MongoDB\Driver\Exception\CommandException $e) {
             echo json_encode($e->getResultDocument());
+
             // { "ok": 0, "errmsg": "Provided apiStrict:true, but the command count is not in API Version 1", "code": 323, "codeName": "APIStrictError" }
         }
 
@@ -1823,21 +1836,25 @@ class DocumentationExamplesTest extends FunctionalTestCase
         $client = new \MongoDB\Client($uriString);
 
         // Prerequisite: Create collections.
-        $client->selectCollection(
-            'mydb1',
-            'foo',
-            [
-                'writeConcern' => new \MongoDB\Driver\WriteConcern(\MongoDB\Driver\WriteConcern::MAJORITY, 1000),
-            ],
-        )->insertOne(['abc' => 0]);
+        $client
+            ->selectCollection(
+                'mydb1',
+                'foo',
+                [
+                    'writeConcern' => new \MongoDB\Driver\WriteConcern(\MongoDB\Driver\WriteConcern::MAJORITY, 1000),
+                ],
+            )
+            ->insertOne(['abc' => 0]);
 
-        $client->selectCollection(
-            'mydb2',
-            'bar',
-            [
-                'writeConcern' => new \MongoDB\Driver\WriteConcern(\MongoDB\Driver\WriteConcern::MAJORITY, 1000),
-            ],
-        )->insertOne(['xyz' => 0]);
+        $client
+            ->selectCollection(
+                'mydb2',
+                'bar',
+                [
+                    'writeConcern' => new \MongoDB\Driver\WriteConcern(\MongoDB\Driver\WriteConcern::MAJORITY, 1000),
+                ],
+            )
+            ->insertOne(['xyz' => 0]);
 
         // Step 1: Define the callback that specifies the sequence of operations to perform inside the transactions.
 

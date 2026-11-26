@@ -71,7 +71,7 @@ final class OperatorDefinition
         assert(array_is_list($this->type), 'Type must be a list of string');
         foreach ($this->type as &$t) {
             if (is_object($t)) {
-                $t =  $t->name ?? throw new InvalidArgumentException('Type array must have a "name" key');
+                $t = $t->name ?? throw new InvalidArgumentException('Type array must have a "name" key');
             }
 
             assert(is_string($t), sprintf('Type must be a list of strings. Got %s', get_debug_type($t)));

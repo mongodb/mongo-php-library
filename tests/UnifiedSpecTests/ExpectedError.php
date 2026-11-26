@@ -50,27 +50,27 @@ final class ExpectedError
 
     private bool $isError = false;
 
-    private ?bool $isClientError = null;
+    private bool|null $isClientError = null;
 
-    private ?string $messageContains = null;
+    private string|null $messageContains = null;
 
-    private ?int $code = null;
+    private int|null $code = null;
 
-    private ?string $codeName = null;
+    private string|null $codeName = null;
 
-    private ?Matches $matchesErrorResponse = null;
+    private Matches|null $matchesErrorResponse = null;
 
     private array $includedLabels = [];
 
     private array $excludedLabels = [];
 
-    private ?ExpectedResult $expectedResult = null;
+    private ExpectedResult|null $expectedResult = null;
 
-    private ?array $writeErrors = null;
+    private array|null $writeErrors = null;
 
-    private ?array $writeConcernErrors = null;
+    private array|null $writeConcernErrors = null;
 
-    public function __construct(?stdClass $o, EntityMap $entityMap)
+    public function __construct(stdClass|null $o, EntityMap $entityMap)
     {
         if ($o === null) {
             return;
@@ -151,7 +151,7 @@ final class ExpectedError
      *
      * @param Throwable|null $e Exception (if any) from executing an operation
      */
-    public function assert(?Throwable $e = null): void
+    public function assert(Throwable|null $e = null): void
     {
         if (! $this->isError && $e !== null) {
             Assert::fail(sprintf("Operation threw unexpected %s: %s\n%s", $e::class, $e->getMessage(), $e->getTraceAsString()));

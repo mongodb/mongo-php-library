@@ -143,10 +143,10 @@ class OperatorTestGenerator extends OperatorGenerator
                     // Generate method name from operator name (remove $ prefix and convert to camelCase)
                     $methodName = lcfirst(str_replace('$', '', $operator->name));
                     $testMethod->setBody(<<<PHP
-                    \$update = Update::{$methodName}(/* TODO: Add arguments based on test data */);
+                        \$update = Update::{$methodName}(/* TODO: Add arguments based on test data */);
 
-                    \$this->assertSameUpdate({$caseName}, \$update);
-                    PHP);
+                        \$this->assertSameUpdate({$caseName}, \$update);
+                        PHP);
                 }
 
                 $testMethod->setPublic();
@@ -173,10 +173,10 @@ class OperatorTestGenerator extends OperatorGenerator
                 } else {
                     $testMethod = $class->addMethod($testName);
                     $testMethod->setBody(<<<PHP
-                    \$pipeline = new Pipeline();
+                        \$pipeline = new Pipeline();
 
-                    \$this->assertSamePipeline({$caseName}, \$pipeline);
-                    PHP);
+                        \$this->assertSamePipeline({$caseName}, \$pipeline);
+                        PHP);
                 }
 
                 $testMethod->setPublic();

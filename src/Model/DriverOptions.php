@@ -52,7 +52,7 @@ final class DriverOptions
 
     private const HANDSHAKE_SEPARATOR = '/';
 
-    private static ?string $version = null;
+    private static string|null $version = null;
 
     /** @var array{name: string, version: string, platform?: string} */
     public readonly array $driver;
@@ -64,7 +64,7 @@ final class DriverOptions
     private function __construct(
         public readonly array $typeMap,
         public readonly Encoder $builderEncoder,
-        public readonly ?array $autoEncryption,
+        public readonly array|null $autoEncryption,
         private readonly array $miscOptions,
         array $driver,
     ) {

@@ -38,7 +38,4 @@ php --ri mongodb
 
 install_composer
 
-# Remove psalm as it's not used and it conflicts with the PHP version in use
-php composer.phar remove --no-update --dev vimeo/psalm
-
 php composer.phar update $COMPOSER_FLAGS

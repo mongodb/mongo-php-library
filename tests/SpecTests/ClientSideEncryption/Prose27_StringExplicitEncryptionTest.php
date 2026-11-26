@@ -56,24 +56,32 @@ class Prose27_StringExplicitEncryptionTest extends FunctionalTestCase
             'kmsProviders' => ['local' => ['key' => new Binary(base64_decode(self::LOCAL_MASTERKEY))]],
         ]);
 
-        $this->explicitEncryptedClient = self::createTestClient(null, [], [
-            'autoEncryption' => [
-                'keyVaultNamespace' => 'keyvault.datakeys',
-                'kmsProviders' => ['local' => ['key' => new Binary(base64_decode(self::LOCAL_MASTERKEY))]],
-                'bypassQueryAnalysis' => true,
+        $this->explicitEncryptedClient = self::createTestClient(
+            null,
+            [],
+            [
+                'autoEncryption' => [
+                    'keyVaultNamespace' => 'keyvault.datakeys',
+                    'kmsProviders' => ['local' => ['key' => new Binary(base64_decode(self::LOCAL_MASTERKEY))]],
+                    'bypassQueryAnalysis' => true,
+                ],
+                /* libmongocrypt caches results from listCollections. Use a new
+                 * client in each test to ensure its encryptedFields is applied. */
+                'disableClientPersistence' => true,
             ],
-            /* libmongocrypt caches results from listCollections. Use a new
-             * client in each test to ensure its encryptedFields is applied. */
-            'disableClientPersistence' => true,
-        ]);
+        );
 
-        $this->autoEncryptedClient = self::createTestClient(null, [], [
-            'autoEncryption' => [
-                'keyVaultNamespace' => 'keyvault.datakeys',
-                'kmsProviders' => ['local' => ['key' => new Binary(base64_decode(self::LOCAL_MASTERKEY))]],
+        $this->autoEncryptedClient = self::createTestClient(
+            null,
+            [],
+            [
+                'autoEncryption' => [
+                    'keyVaultNamespace' => 'keyvault.datakeys',
+                    'kmsProviders' => ['local' => ['key' => new Binary(base64_decode(self::LOCAL_MASTERKEY))]],
+                ],
+                'disableClientPersistence' => true,
             ],
-            'disableClientPersistence' => true,
-        ]);
+        );
 
         $database = $this->explicitEncryptedClient->getDatabase($this->getDatabaseName(), ['writeConcern' => $this->majorityWriteConcern]);
         $this->resetCollections($database, true);
@@ -444,8 +452,7 @@ class Prose27_StringExplicitEncryptionTest extends FunctionalTestCase
                 'suffix' => ['strMaxQueryLength' => 10, 'strMinQueryLength' => 2],
             ],
         ]);
-        $database->getCollection('prefix-suffix')
-            ->insertOne(['_id' => 0, 'encryptedText' => $encryptedFoobarBaz]);
+        $database->getCollection('prefix-suffix')->insertOne(['_id' => 0, 'encryptedText' => $encryptedFoobarBaz]);
 
         $encryptedFoobarBaz = $this->clientEncryption->encrypt('foobarbaz', [
             'keyId' => $this->key1Id,
@@ -457,7 +464,6 @@ class Prose27_StringExplicitEncryptionTest extends FunctionalTestCase
                 'substring' => ['strMaxLength' => 10, 'strMaxQueryLength' => 6, 'strMinQueryLength' => 2],
             ],
         ]);
-        $database->getCollection('substring')
-            ->insertOne(['_id' => 0, 'encryptedText' => $encryptedFoobarBaz]);
+        $database->getCollection('substring')->insertOne(['_id' => 0, 'encryptedText' => $encryptedFoobarBaz]);
     }
 }

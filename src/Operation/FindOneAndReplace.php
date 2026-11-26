@@ -121,9 +121,9 @@ final class FindOneAndReplace implements Explainable
         }
 
         if (
-            isset($options['returnDocument']) &&
-            $options['returnDocument'] !== self::RETURN_DOCUMENT_AFTER &&
-            $options['returnDocument'] !== self::RETURN_DOCUMENT_BEFORE
+            isset($options['returnDocument'])
+            && $options['returnDocument'] !== self::RETURN_DOCUMENT_AFTER
+            && $options['returnDocument'] !== self::RETURN_DOCUMENT_BEFORE
         ) {
             throw new InvalidArgumentException('Invalid value for "returnDocument" option: ' . $options['returnDocument']);
         }
@@ -168,7 +168,7 @@ final class FindOneAndReplace implements Explainable
         return $this->findAndModify->getCommandDocument();
     }
 
-    private function validateReplacement(array|object $replacement, ?DocumentCodec $codec): array|object
+    private function validateReplacement(array|object $replacement, DocumentCodec|null $codec): array|object
     {
         if (isset($codec)) {
             $replacement = $codec->encode($replacement);

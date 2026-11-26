@@ -28,7 +28,7 @@ class Prose4_BulkWriteSplitsOnMaxMessageSizeBytesTest extends FunctionalTestCase
         self::assertIsInt($maxBsonObjectSize = $hello['maxBsonObjectSize'] ?? null);
         self::assertIsInt($maxMessageSizeBytes = $hello['maxMessageSizeBytes'] ?? null);
 
-        $numModels = (int) ($maxMessageSizeBytes / $maxBsonObjectSize + 1);
+        $numModels = (int) (($maxMessageSizeBytes / $maxBsonObjectSize) + 1);
         $document = ['a' => str_repeat('b', $maxBsonObjectSize - 500)];
 
         $this->dropCollection($this->getDatabaseName(), $this->getCollectionName());

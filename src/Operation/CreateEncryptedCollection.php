@@ -103,7 +103,7 @@ final class CreateEncryptedCollection
      * @see https://www.php.net/manual/en/mongodb-driver-clientencryption.createdatakey.php
      * @throws DriverRuntimeException for errors creating a data key
      */
-    public function createDataKeys(ClientEncryption $clientEncryption, string $kmsProvider, ?array $masterKey): array
+    public function createDataKeys(ClientEncryption $clientEncryption, string $kmsProvider, array|null $masterKey): array
     {
         /** @psalm-var array{fields: list<array{keyId: ?Binary}|object{keyId: ?Binary}>|Serializable|PackedArray} */
         $encryptedFields = document_to_array($this->options['encryptedFields']);

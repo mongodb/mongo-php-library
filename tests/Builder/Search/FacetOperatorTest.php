@@ -32,7 +32,7 @@ class FacetOperatorTest extends PipelineTestCase
                             path: 'genres',
                         ),
                     ),
-                    operator:  Search::near(
+                    operator: Search::near(
                         path: 'released',
                         origin: new UTCDateTime(new DateTimeImmutable('1999-07-01T00:00:00', new DateTimeZone('UTC'))),
                         pivot: 7776000000,

@@ -77,7 +77,7 @@ class Bucket
 
     private const STREAM_WRAPPER_PROTOCOL = 'gridfs';
 
-    private ?DocumentCodec $codec = null;
+    private DocumentCodec|null $codec = null;
 
     private CollectionWrapper $collectionWrapper;
 
@@ -803,9 +803,10 @@ class Bucket
             return [
                 'collectionWrapper' => $this->collectionWrapper,
                 'filename' => $filename,
-                'options' => $context + [
-                    'chunkSizeBytes' => $this->chunkSizeBytes,
-                ],
+                'options' => $context
+                    + [
+                        'chunkSizeBytes' => $this->chunkSizeBytes,
+                    ],
             ];
         }
 

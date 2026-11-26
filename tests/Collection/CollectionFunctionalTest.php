@@ -379,10 +379,10 @@ class CollectionFunctionalTest extends FunctionalTestCase
         $toDatabase = new Database($this->manager, $toDatabaseName);
 
         /* When renaming an unsharded collection, mongos requires the source
-        * and target database to both exist on the primary shard. In practice,
-        * this means we need to create the target database explicitly.
-        * See: https://mongodb.com/docs/manual/reference/command/renameCollection/#unsharded-collections
-        */
+         * and target database to both exist on the primary shard. In practice,
+         * this means we need to create the target database explicitly.
+         * See: https://mongodb.com/docs/manual/reference/command/renameCollection/#unsharded-collections
+         */
         if ($this->isShardedCluster()) {
             $toDatabase->foo->insertOne(['_id' => 1]);
         }
@@ -471,22 +471,23 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         [['$match' => ['_id' => ['$lt' => 3]]]],
                         ['session' => $session] + $options,
                     );
-                }, 'r',
+                },
+                'r',
             ],
 
             /* Disabled, as write aggregations are not supported in transactions
-            'read-write aggregate' => [
-                function ($collection, $session, $options = []): void {
-                    $collection->aggregate(
-                        [
-                            ['$match' => ['_id' => ['$lt' => 3]]],
-                            ['$merge' => $collection . '_out'],
-                        ],
-                        ['session' => $session] + $options
-                    );
-                }, 'rw',
-            ],
-            */
+             * 'read-write aggregate' => [
+             *     function ($collection, $session, $options = []): void {
+             *         $collection->aggregate(
+             *             [
+             *                 ['$match' => ['_id' => ['$lt' => 3]]],
+             *                 ['$merge' => $collection . '_out'],
+             *             ],
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'rw',
+             * ],
+             */
 
             'bulkWrite insertOne' => [
                 function ($collection, $session, $options = []): void {
@@ -494,19 +495,20 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         [['insertOne' => [['test' => 'foo']]]],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             /* Disabled, as count command can't be used in transactions
-            'count' => [
-                function($collection, $session, $options = []) {
-                    $collection->count(
-                        [],
-                        ['session' => $session] + $options
-                    );
-                }, 'r'
-            ],
-            */
+             * 'count' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->count(
+             *             [],
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'r'
+             * ],
+             */
 
             'countDocuments' => [
                 function ($collection, $session, $options = []): void {
@@ -514,19 +516,20 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         [],
                         ['session' => $session] + $options,
                     );
-                }, 'r',
+                },
+                'r',
             ],
 
             /* Disabled, as it's illegal to use createIndex command in transactions
-            'createIndex' => [
-                function($collection, $session, $options = []) {
-                    $collection->createIndex(
-                        ['test' => 1],
-                        ['session' => $session] + $options
-                    );
-                }, 'w'
-            ],
-            */
+             * 'createIndex' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->createIndex(
+             *             ['test' => 1],
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'w'
+             * ],
+             */
 
             'deleteMany' => [
                 function ($collection, $session, $options = []): void {
@@ -534,7 +537,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'deleteOne' => [
@@ -543,7 +547,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'distinct' => [
@@ -553,48 +558,50 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         [],
                         ['session' => $session] + $options,
                     );
-                }, 'r',
+                },
+                'r',
             ],
 
             /* Disabled, as it's illegal to use drop command in transactions
-            'drop' => [
-                function($collection, $session, $options = []) {
-                    $collection->drop(
-                        ['session' => $session] + $options
-                    );
-                }, 'w'
-            ],
-            */
+             * 'drop' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->drop(
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'w'
+             * ],
+             */
 
             /* Disabled, as it's illegal to use dropIndexes command in transactions
-            'dropIndex' => [
-                function($collection, $session, $options = []) {
-                    $collection->dropIndex(
-                        '_id_1',
-                        ['session' => $session] + $options
-                    );
-                }, 'w'
-            ], */
+             * 'dropIndex' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->dropIndex(
+             *             '_id_1',
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'w'
+             * ],
+             */
 
             /* Disabled, as it's illegal to use dropIndexes command in transactions
-            'dropIndexes' => [
-                function($collection, $session, $options = []) {
-                    $collection->dropIndexes(
-                        ['session' => $session] + $options
-                    );
-                }, 'w'
-            ],
-            */
+             * 'dropIndexes' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->dropIndexes(
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'w'
+             * ],
+             */
 
             /* Disabled, as count command can't be used in transactions
-            'estimatedDocumentCount' => [
-                function($collection, $session, $options = []) {
-                    $collection->estimatedDocumentCount(
-                        ['session' => $session] + $options
-                    );
-                }, 'r'
-            ],
-            */
+             * 'estimatedDocumentCount' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->estimatedDocumentCount(
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'r'
+             * ],
+             */
 
             'find' => [
                 function ($collection, $session, $options = []): void {
@@ -602,7 +609,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
                     );
-                }, 'r',
+                },
+                'r',
             ],
 
             'findOne' => [
@@ -611,7 +619,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
                     );
-                }, 'r',
+                },
+                'r',
             ],
 
             'findOneAndDelete' => [
@@ -620,7 +629,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'findOneAndReplace' => [
@@ -630,7 +640,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         [],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'findOneAndUpdate' => [
@@ -640,7 +651,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['$set' => ['updated' => 1]],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'insertMany' => [
@@ -652,7 +664,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'insertOne' => [
@@ -661,18 +674,19 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['test' => 'foo'],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             /* Disabled, as it's illegal to use listIndexes command in transactions
-            'listIndexes' => [
-                function($collection, $session, $options = []) {
-                    $collection->listIndexes(
-                        ['session' => $session] + $options
-                    );
-                }, 'r'
-            ],
-            */
+             * 'listIndexes' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->listIndexes(
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'r'
+             * ],
+             */
 
             'replaceOne' => [
                 function ($collection, $session, $options = []): void {
@@ -681,7 +695,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         [],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'updateMany' => [
@@ -691,7 +706,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['$set' => ['updated' => 1]],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
 
             'updateOne' => [
@@ -701,19 +717,19 @@ class CollectionFunctionalTest extends FunctionalTestCase
                         ['$set' => ['updated' => 1]],
                         ['session' => $session] + $options,
                     );
-                }, 'w',
+                },
+                'w',
             ],
-
             /* Disabled, as it's illegal to use change streams in transactions
-            'watch' => [
-                function($collection, $session, $options = []) {
-                    $collection->watch(
-                        [],
-                        ['session' => $session] + $options
-                    );
-                }, 'r'
-            ],
-            */
+             * 'watch' => [
+             *     function($collection, $session, $options = []) {
+             *         $collection->watch(
+             *             [],
+             *             ['session' => $session] + $options
+             *         );
+             *     }, 'r'
+             * ],
+             */
         ];
     }
 

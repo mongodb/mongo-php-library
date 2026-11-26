@@ -25,8 +25,8 @@ class Prose21_AutomaticDataEncryptionKeysTest extends FunctionalTestCase
 {
     public const SERVER_ERROR_TYPEMISMATCH = 14;
 
-    private ?ClientEncryption $clientEncryption = null;
-    private ?Database $database = null;
+    private ClientEncryption|null $clientEncryption = null;
+    private Database|null $database = null;
 
     public function setUp(): void
     {
@@ -66,7 +66,7 @@ class Prose21_AutomaticDataEncryptionKeysTest extends FunctionalTestCase
 
     /** @see https://github.com/mongodb/specifications/blob/bc37892f360cab9df4082922384e0f4d4233f6d3/source/client-side-encryption/tests/README.rst#case-1-simple-creation-and-validation */
     #[DataProvider('provideKmsProviderAndMasterKey')]
-    public function testCase1_SimpleCreationAndValidation(string $kmsProvider, ?array $masterKey): void
+    public function testCase1_SimpleCreationAndValidation(string $kmsProvider, array|null $masterKey): void
     {
         $encryptedFields = $this->database->createEncryptedCollection(
             $this->getCollectionName(),
@@ -98,7 +98,7 @@ class Prose21_AutomaticDataEncryptionKeysTest extends FunctionalTestCase
 
     /** @see https://github.com/mongodb/specifications/blob/bc37892f360cab9df4082922384e0f4d4233f6d3/source/client-side-encryption/tests/README.rst#case-2-missing-encryptedfields */
     #[DataProvider('provideKmsProviderAndMasterKey')]
-    public function testCase2_MissingEncryptedFields(string $kmsProvider, ?array $masterKey): void
+    public function testCase2_MissingEncryptedFields(string $kmsProvider, array|null $masterKey): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('"encryptedFields" option');
@@ -113,7 +113,7 @@ class Prose21_AutomaticDataEncryptionKeysTest extends FunctionalTestCase
 
     /** @see https://github.com/mongodb/specifications/blob/bc37892f360cab9df4082922384e0f4d4233f6d3/source/client-side-encryption/tests/README.rst#case-3-invalid-keyid */
     #[DataProvider('provideKmsProviderAndMasterKey')]
-    public function testCase3_InvalidKeyId(string $kmsProvider, ?array $masterKey): void
+    public function testCase3_InvalidKeyId(string $kmsProvider, array|null $masterKey): void
     {
         try {
             $this->database->createEncryptedCollection(
@@ -136,7 +136,7 @@ class Prose21_AutomaticDataEncryptionKeysTest extends FunctionalTestCase
 
     /** @see https://github.com/mongodb/specifications/blob/bc37892f360cab9df4082922384e0f4d4233f6d3/source/client-side-encryption/tests/README.rst#case-4-insert-encrypted-value */
     #[DataProvider('provideKmsProviderAndMasterKey')]
-    public function testCase4_InsertEncryptedValue(string $kmsProvider, ?array $masterKey): void
+    public function testCase4_InsertEncryptedValue(string $kmsProvider, array|null $masterKey): void
     {
         $encryptedFields = $this->database->createEncryptedCollection(
             $this->getCollectionName(),

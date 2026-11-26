@@ -25,7 +25,7 @@ final class TestFile
     public $id;
     public int $length;
     public int $chunkSize;
-    public ?DateTimeImmutable $uploadDate = null;
+    public DateTimeImmutable|null $uploadDate = null;
     public string $filename;
-    public ?stdClass $metadata = null;
+    public stdClass|null $metadata = null;
 }

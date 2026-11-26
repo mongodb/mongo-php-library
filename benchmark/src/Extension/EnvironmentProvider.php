@@ -59,11 +59,13 @@ class EnvironmentProvider implements ProviderInterface
 
     private function getBuildInfo(Manager $manager): array
     {
-        $buildInfo = $manager->executeCommand(
-            Utils::getDatabaseName(),
-            new Command(['buildInfo' => 1]),
-            ['readPreference' => new ReadPreference(ReadPreference::PRIMARY)],
-        )->toArray()[0];
+        $buildInfo = $manager
+            ->executeCommand(
+                Utils::getDatabaseName(),
+                new Command(['buildInfo' => 1]),
+                ['readPreference' => new ReadPreference(ReadPreference::PRIMARY)],
+            )
+            ->toArray()[0];
 
         return [
             'version' => $buildInfo->version ?? 'unknown server version',

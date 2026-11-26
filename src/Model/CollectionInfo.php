@@ -53,7 +53,7 @@ class CollectionInfo implements ArrayAccess
     /**
      * Return the maximum number of documents to keep in the capped collection.
      */
-    public function getCappedMax(): ?int
+    public function getCappedMax(): int|null
     {
         /* The MongoDB server might return this number as an integer or float */
         return isset($this->info['options']['max']) ? (int) $this->info['options']['max'] : null;
@@ -62,7 +62,7 @@ class CollectionInfo implements ArrayAccess
     /**
      * Return the maximum size (in bytes) of the capped collection.
      */
-    public function getCappedSize(): ?int
+    public function getCappedSize(): int|null
     {
         /* The MongoDB server might return this number as an integer or float */
         return isset($this->info['options']['size']) ? (int) $this->info['options']['size'] : null;

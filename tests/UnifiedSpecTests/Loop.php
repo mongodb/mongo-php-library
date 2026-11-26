@@ -26,9 +26,9 @@ final class Loop
 
     private static int $sleepUsecBetweenIterations = 0;
 
-    private ?BSONArray $errorList = null;
+    private BSONArray|null $errorList = null;
 
-    private ?BSONArray $failureList = null;
+    private BSONArray|null $failureList = null;
 
     private string $numSuccessfulOperationsEntityId;
 
@@ -44,8 +44,8 @@ final class Loop
             }
         }
 
-        $errorListEntityId = $options['storeErrorsAsEntity'] ?? ($options['storeFailuresAsEntity'] ?? null);
-        $failureListEntityId = $options['storeFailuresAsEntity'] ?? ($options['storeErrorsAsEntity'] ?? null);
+        $errorListEntityId = $options['storeErrorsAsEntity'] ?? $options['storeFailuresAsEntity'] ?? null;
+        $failureListEntityId = $options['storeFailuresAsEntity'] ?? $options['storeErrorsAsEntity'] ?? null;
 
         if (isset($errorListEntityId)) {
             $this->errorList = $this->initializeListEntity($errorListEntityId);

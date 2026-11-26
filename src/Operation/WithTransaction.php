@@ -35,7 +35,7 @@ final class WithTransaction
      *
      * @var (Closure():float)|null
      */
-    private ?Closure $jitterGenerator = null;
+    private Closure|null $jitterGenerator = null;
 
     /**
      * @see Session::startTransaction for supported transaction options
@@ -138,9 +138,9 @@ final class WithTransaction
         }
 
         if (
-            $e instanceof RuntimeException &&
-            $e->hasErrorLabel('TransientTransactionError') &&
-            ! $this->isTransactionTimeLimitExceeded($startTime)
+            $e instanceof RuntimeException
+            && $e->hasErrorLabel('TransientTransactionError')
+            && ! $this->isTransactionTimeLimitExceeded($startTime)
         ) {
             // Before retrying the transaction, back off according to the backpressure spec. This will throw if we're
             // unable to back off.
@@ -172,17 +172,17 @@ final class WithTransaction
                 $session->commitTransaction();
             } catch (RuntimeException $e) {
                 if (
-                    $e->getCode() !== 50 /* MaxTimeMSExpired */ &&
-                    $e->hasErrorLabel('UnknownTransactionCommitResult') &&
-                    ! $this->isTransactionTimeLimitExceeded($startTime)
+                    $e->getCode() !== 50 /* MaxTimeMSExpired */
+                    && $e->hasErrorLabel('UnknownTransactionCommitResult')
+                    && ! $this->isTransactionTimeLimitExceeded($startTime)
                 ) {
                     // Retry committing the transaction
                     continue;
                 }
 
                 if (
-                    $e->hasErrorLabel('TransientTransactionError') &&
-                    ! $this->isTransactionTimeLimitExceeded($startTime)
+                    $e->hasErrorLabel('TransientTransactionError')
+                    && ! $this->isTransactionTimeLimitExceeded($startTime)
                 ) {
                     // Before restarting the transaction, attempt to back off. This will throw if we're unable to back
                     // off.
@@ -202,7 +202,7 @@ final class WithTransaction
 
     private function computeBackoffMs(int $transactionAttempt): int
     {
-        return (int) floor($this->getJitter() * min(self::BACKOFF_INITIAL * (1.5 ** (float) $transactionAttempt), self::BACKOFF_MAX));
+        return (int) floor($this->getJitter() * min(self::BACKOFF_INITIAL * (1.5 ** ((float) $transactionAttempt)), self::BACKOFF_MAX));
     }
 
     private function getJitter(): float
@@ -213,7 +213,7 @@ final class WithTransaction
 
         // Jitter is a random float from [0, 1]
         // 2 ** 53 is the largest integer that can be represented in a float without losing precision
-        return random_int(0, 2 ** 53) / 2 ** 53;
+        return random_int(0, 2 ** 53) / (2 ** 53);
     }
 
     /**

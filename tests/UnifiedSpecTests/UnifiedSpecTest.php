@@ -388,7 +388,7 @@ class UnifiedSpecTest extends FunctionalTestCase
              * IncompleteTest is intentionally omitted as it is thrown for an
              * incompatible schema. This differs from PHPUnit's internal logic.
              */
-            $failed = ! ($e instanceof Warning);
+            $failed = ! $e instanceof Warning;
         }
 
         // phpcs:enable

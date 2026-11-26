@@ -81,130 +81,131 @@ $expressions['resolvesToDecimal']['implements'] = [ResolvesToDouble::class];
 $expressions['resolvesToDouble']['implements'] = [ResolvesToNumber::class];
 $expressions['resolvesToAny']['implements'] = $resolvesToInterfaces;
 
-return $expressions + [
-    'expression' => [
-        'returnType' => Type\ExpressionInterface::class,
-        'acceptedTypes' => [Type\ExpressionInterface::class, ...$bsonTypes['any']],
-    ],
-    'expressionMap' => [
-        // @todo Allow only maps of ExpressionInterface
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
-    'fieldQuery' => [
-        'returnType' => Type\FieldQueryInterface::class,
-        'acceptedTypes' => [Type\FieldQueryInterface::class, ...$bsonTypes['any']],
-    ],
-    'query' => [
-        'returnType' => Type\QueryInterface::class,
-        'acceptedTypes' => [Type\QueryInterface::class, 'array'],
-    ],
-    'accumulator' => [
-        'returnType' => Type\AccumulatorInterface::class,
-        'acceptedTypes' => [Type\AccumulatorInterface::class, ...$bsonTypes['object']],
-    ],
-    'window' => [
-        'returnType' => Type\WindowInterface::class,
-        'acceptedTypes' => [Type\WindowInterface::class, ...$bsonTypes['object']],
-    ],
-    'stage' => [
-        'returnType' => Type\StageInterface::class,
-        'acceptedTypes' => [Type\StageInterface::class, ...$bsonTypes['object']],
-    ],
-    'inputStage' => [
-        'returnType' => Type\InputStageInterface::class,
-        'acceptedTypes' => [Type\InputStageInterface::class, ...$bsonTypes['object']],
-    ],
-    'outputStage' => [
-        'returnType' => Type\OutputStageInterface::class,
-        'acceptedTypes' => [Type\OutputStageInterface::class, ...$bsonTypes['object']],
-    ],
-    'updateStage' => [
-        'returnType' => Type\UpdateStageInterface::class,
-        'acceptedTypes' => [Type\UpdateStageInterface::class, ...$bsonTypes['object']],
-    ],
-    'pipeline' => [
-        'acceptedTypes' => [Pipeline::class, ...$bsonTypes['array']],
-    ],
-    // @todo create specific model classes factories
-    'updatePipeline' => [
-        'acceptedTypes' => [Pipeline::class, ...$bsonTypes['array']],
-    ],
-    'variable' => [
-        'generate' => PhpObject::PhpClass,
-        'implements' => [ResolvesToAny::class],
-        'acceptedTypes' => ['string'],
-    ],
-    'searchOperator' => [
-        'returnType' => Type\SearchOperatorInterface::class,
-        'acceptedTypes' => [Type\SearchOperatorInterface::class, ...$bsonTypes['object']],
-    ],
-    'geometry' => [
-        'returnType' => Type\GeometryInterface::class,
-        'acceptedTypes' => [Type\GeometryInterface::class, ...$bsonTypes['object']],
-    ],
-    'switchBranch' => [
-        'returnType' => Type\SwitchBranchInterface::class,
-        'acceptedTypes' => [Type\SwitchBranchInterface::class, ...$bsonTypes['object']],
-    ],
-    'timeUnit' => [
-        'returnType' => Type\TimeUnit::class,
-        'acceptedTypes' => [Type\TimeUnit::class, ResolvesToString::class, ...$bsonTypes['string']],
-    ],
-    'sortSpec' => [
-        'returnType' => Type\Sort::class,
-        'acceptedTypes' => [Type\Sort::class],
-    ],
-    'update' => [
-        'returnType' => Type\UpdateInterface::class,
-        'acceptedTypes' => [Type\UpdateInterface::class, ...$bsonTypes['object']],
-    ],
+return $expressions
+    + [
+        'expression' => [
+            'returnType' => Type\ExpressionInterface::class,
+            'acceptedTypes' => [Type\ExpressionInterface::class, ...$bsonTypes['any']],
+        ],
+        'expressionMap' => [
+            // @todo Allow only maps of ExpressionInterface
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
+        'fieldQuery' => [
+            'returnType' => Type\FieldQueryInterface::class,
+            'acceptedTypes' => [Type\FieldQueryInterface::class, ...$bsonTypes['any']],
+        ],
+        'query' => [
+            'returnType' => Type\QueryInterface::class,
+            'acceptedTypes' => [Type\QueryInterface::class, 'array'],
+        ],
+        'accumulator' => [
+            'returnType' => Type\AccumulatorInterface::class,
+            'acceptedTypes' => [Type\AccumulatorInterface::class, ...$bsonTypes['object']],
+        ],
+        'window' => [
+            'returnType' => Type\WindowInterface::class,
+            'acceptedTypes' => [Type\WindowInterface::class, ...$bsonTypes['object']],
+        ],
+        'stage' => [
+            'returnType' => Type\StageInterface::class,
+            'acceptedTypes' => [Type\StageInterface::class, ...$bsonTypes['object']],
+        ],
+        'inputStage' => [
+            'returnType' => Type\InputStageInterface::class,
+            'acceptedTypes' => [Type\InputStageInterface::class, ...$bsonTypes['object']],
+        ],
+        'outputStage' => [
+            'returnType' => Type\OutputStageInterface::class,
+            'acceptedTypes' => [Type\OutputStageInterface::class, ...$bsonTypes['object']],
+        ],
+        'updateStage' => [
+            'returnType' => Type\UpdateStageInterface::class,
+            'acceptedTypes' => [Type\UpdateStageInterface::class, ...$bsonTypes['object']],
+        ],
+        'pipeline' => [
+            'acceptedTypes' => [Pipeline::class, ...$bsonTypes['array']],
+        ],
+        // @todo create specific model classes factories
+        'updatePipeline' => [
+            'acceptedTypes' => [Pipeline::class, ...$bsonTypes['array']],
+        ],
+        'variable' => [
+            'generate' => PhpObject::PhpClass,
+            'implements' => [ResolvesToAny::class],
+            'acceptedTypes' => ['string'],
+        ],
+        'searchOperator' => [
+            'returnType' => Type\SearchOperatorInterface::class,
+            'acceptedTypes' => [Type\SearchOperatorInterface::class, ...$bsonTypes['object']],
+        ],
+        'geometry' => [
+            'returnType' => Type\GeometryInterface::class,
+            'acceptedTypes' => [Type\GeometryInterface::class, ...$bsonTypes['object']],
+        ],
+        'switchBranch' => [
+            'returnType' => Type\SwitchBranchInterface::class,
+            'acceptedTypes' => [Type\SwitchBranchInterface::class, ...$bsonTypes['object']],
+        ],
+        'timeUnit' => [
+            'returnType' => Type\TimeUnit::class,
+            'acceptedTypes' => [Type\TimeUnit::class, ResolvesToString::class, ...$bsonTypes['string']],
+        ],
+        'sortSpec' => [
+            'returnType' => Type\Sort::class,
+            'acceptedTypes' => [Type\Sort::class],
+        ],
+        'update' => [
+            'returnType' => Type\UpdateInterface::class,
+            'acceptedTypes' => [Type\UpdateInterface::class, ...$bsonTypes['object']],
+        ],
 
-    // @todo add enum values
-    'granularity' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
-    'fullDocument' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
-    'fullDocumentBeforeChange' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
-    'accumulatorPercentile' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
-    'whenMatched' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
-    'whenNotMatched' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
-    'scoreNormalization' => [
-        'acceptedTypes' => [...$bsonTypes['string']],
-    ],
+        // @todo add enum values
+        'granularity' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
+        'fullDocument' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
+        'fullDocumentBeforeChange' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
+        'accumulatorPercentile' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
+        'whenMatched' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
+        'whenNotMatched' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
+        'scoreNormalization' => [
+            'acceptedTypes' => [...$bsonTypes['string']],
+        ],
 
-    // @todo create specific model classes factories
-    'outCollection' => [
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
-    'range' => [
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
-    'sortBy' => [
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
-    'geoPoint' => [
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
-    'bitwiseOperation' => [
-        // {and|or|xor: [<expression>, <expression>, ...]}
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
+        // @todo create specific model classes factories
+        'outCollection' => [
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
+        'range' => [
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
+        'sortBy' => [
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
+        'geoPoint' => [
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
+        'bitwiseOperation' => [
+            // {and|or|xor: [<expression>, <expression>, ...]}
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
 
-    // Search
-    'searchPath' => [
-        'acceptedTypes' => ['string', 'array'],
-    ],
-    'searchScore' => [
-        'acceptedTypes' => [...$bsonTypes['object']],
-    ],
-];
+        // Search
+        'searchPath' => [
+            'acceptedTypes' => ['string', 'array'],
+        ],
+        'searchScore' => [
+            'acceptedTypes' => [...$bsonTypes['object']],
+        ],
+    ];

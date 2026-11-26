@@ -42,7 +42,7 @@ class Prose3_ReturnOriginalErrorTest extends FunctionalTestCase
             ],
         ]);
 
-        $subscriber = new class ($this) implements CommandSubscriber {
+        $subscriber = new class($this) implements CommandSubscriber {
             public function __construct(private FunctionalTestCase $testCase)
             {
             }

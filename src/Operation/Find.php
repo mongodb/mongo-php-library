@@ -167,9 +167,9 @@ final class Find implements Explainable
             }
 
             if (
-                $this->options['cursorType'] !== self::NON_TAILABLE &&
-                $this->options['cursorType'] !== self::TAILABLE &&
-                $this->options['cursorType'] !== self::TAILABLE_AWAIT
+                $this->options['cursorType'] !== self::NON_TAILABLE
+                && $this->options['cursorType'] !== self::TAILABLE
+                && $this->options['cursorType'] !== self::TAILABLE_AWAIT
             ) {
                 throw new InvalidArgumentException('Invalid value for "cursorType" option: ' . $this->options['cursorType']);
             }
@@ -340,7 +340,23 @@ final class Find implements Explainable
             }
         }
 
-        foreach (['allowDiskUse', 'allowPartialResults', 'batchSize', 'comment', 'hint', 'limit', 'maxAwaitTimeMS', 'maxTimeMS', 'noCursorTimeout', 'projection', 'readConcern', 'returnKey', 'showRecordId', 'skip', 'sort'] as $option) {
+        foreach ([
+            'allowDiskUse',
+            'allowPartialResults',
+            'batchSize',
+            'comment',
+            'hint',
+            'limit',
+            'maxAwaitTimeMS',
+            'maxTimeMS',
+            'noCursorTimeout',
+            'projection',
+            'readConcern',
+            'returnKey',
+            'showRecordId',
+            'skip',
+            'sort',
+        ] as $option) {
             if (isset($this->options[$option])) {
                 $options[$option] = $this->options[$option];
             }

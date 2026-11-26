@@ -22,12 +22,12 @@ class FluentPipelineFactoryTest extends PipelineTestCase
             ->getPipeline();
 
         $expected = <<<'json'
-        [
-            {"$match": {"x": {"$eq": {"$numberInt":  "1"}}}},
-            {"$project": {"_id": false, "x": true}},
-            {"$sort": {"x": {"$numberInt":  "1"}}}
-        ]
-        json;
+            [
+                {"$match": {"x": {"$eq": {"$numberInt":  "1"}}}},
+                {"$project": {"_id": false, "x": true}},
+                {"$sort": {"x": {"$numberInt":  "1"}}}
+            ]
+            json;
 
         $this->assertSamePipeline($expected, $pipeline);
     }

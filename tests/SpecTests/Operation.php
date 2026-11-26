@@ -42,17 +42,17 @@ final class Operation
     public const OBJECT_SESSION1 = 'session1';
     public const OBJECT_TEST_RUNNER = 'testRunner';
 
-    public ?ErrorExpectation $errorExpectation = null;
+    public ErrorExpectation|null $errorExpectation = null;
 
-    public ?ResultExpectation $resultExpectation = null;
+    public ResultExpectation|null $resultExpectation = null;
 
     private array $arguments = [];
 
-    private ?string $collectionName = null;
+    private string|null $collectionName = null;
 
     private array $collectionOptions = [];
 
-    private ?string $databaseName = null;
+    private string|null $databaseName = null;
 
     private array $databaseOptions = [];
 
@@ -331,7 +331,7 @@ final class Operation
             case 'find':
                 return $collection->{$this->name}(
                     $args['filter'] ?? [],
-                    array_diff_key($args, ['filter' => 1])
+                    array_diff_key($args, ['filter' => 1]),
                 );
 
             case 'estimatedDocumentCount':
@@ -342,7 +342,7 @@ final class Operation
             case 'findOneAndDelete':
                 return $collection->{$this->name}(
                     $args['filter'],
-                    array_diff_key($args, ['filter' => 1])
+                    array_diff_key($args, ['filter' => 1]),
                 );
 
             case 'distinct':
@@ -369,7 +369,7 @@ final class Operation
                 return $collection->{$this->name}(
                     $args['filter'],
                     $args['replacement'],
-                    array_diff_key($args, ['filter' => 1, 'replacement' => 1])
+                    array_diff_key($args, ['filter' => 1, 'replacement' => 1]),
                 );
 
             case 'findOneAndUpdate':
@@ -384,7 +384,7 @@ final class Operation
                 return $collection->{$this->name}(
                     $args['filter'],
                     $args['update'],
-                    array_diff_key($args, ['filter' => 1, 'update' => 1])
+                    array_diff_key($args, ['filter' => 1, 'update' => 1]),
                 );
 
             case 'insertMany':
@@ -457,10 +457,12 @@ final class Operation
                 return $database->listCollections($args);
 
             case 'runCommand':
-                return $database->command(
-                    $args['command'],
-                    array_diff_key($args, ['command' => 1]),
-                )->toArray()[0];
+                return $database
+                    ->command(
+                        $args['command'],
+                        array_diff_key($args, ['command' => 1]),
+                    )
+                    ->toArray()[0];
 
             case 'watch':
                 return $database->watch(

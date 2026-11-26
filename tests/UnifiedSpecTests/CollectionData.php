@@ -53,7 +53,7 @@ class CollectionData
         }
     }
 
-    public function prepareInitialData(Client $client, ?Session $session = null): void
+    public function prepareInitialData(Client $client, Session|null $session = null): void
     {
         $database = $client->selectDatabase(
             $this->databaseName,

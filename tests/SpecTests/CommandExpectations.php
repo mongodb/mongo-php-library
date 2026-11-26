@@ -230,8 +230,10 @@ class CommandExpectations implements CommandSubscriber
          * CSFLE metadata (DRIVERS-1459). Since the tests do not expect this
          * command, we must ignore it. */
         if (
-            $this->ignoreKeyVaultListCollections && $event instanceof CommandStartedEvent &&
-            $event->getCommandName() === 'listCollections' && $event->getDatabaseName() === 'keyvault'
+            $this->ignoreKeyVaultListCollections
+            && $event instanceof CommandStartedEvent
+            && $event->getCommandName() === 'listCollections'
+            && $event->getDatabaseName() === 'keyvault'
         ) {
             return true;
         }

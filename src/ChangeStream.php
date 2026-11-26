@@ -110,7 +110,7 @@ class ChangeStream implements Iterator
     }
 
     /** @see https://php.net/iterator.key */
-    public function key(): ?int
+    public function key(): int|null
     {
         if ($this->valid()) {
             return $this->key;
@@ -161,7 +161,7 @@ class ChangeStream implements Iterator
      *
      * @param ResumeCallable $resumeCallable
      */
-    public function __construct(private ChangeStreamIterator $iterator, callable $resumeCallable, private ?DocumentCodec $codec = null)
+    public function __construct(private ChangeStreamIterator $iterator, callable $resumeCallable, private DocumentCodec|null $codec = null)
     {
         $this->resumeCallable = $resumeCallable;
 

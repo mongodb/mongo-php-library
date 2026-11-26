@@ -128,7 +128,7 @@ class Collection implements Stringable
     /** @psalm-var Encoder<array|stdClass|Document|PackedArray, mixed> */
     private readonly Encoder $builderEncoder;
 
-    private ?DocumentCodec $codec = null;
+    private DocumentCodec|null $codec = null;
 
     private ReadConcern $readConcern;
 
@@ -814,7 +814,7 @@ class Collection implements Stringable
         return $this->builderEncoder;
     }
 
-    public function getCodec(): ?DocumentCodec
+    public function getCodec(): DocumentCodec|null
     {
         return $this->codec;
     }
@@ -975,7 +975,7 @@ class Collection implements Stringable
      * @throws InvalidArgumentException for parameter/option parsing errors
      * @throws DriverRuntimeException for other driver errors (e.g. connection errors)
      */
-    public function rename(string $toCollectionName, ?string $toDatabaseName = null, array $options = []): void
+    public function rename(string $toCollectionName, string|null $toDatabaseName = null, array $options = []): void
     {
         $toDatabaseName ??= $this->databaseName;
 

@@ -109,7 +109,7 @@ final class ChangeStreamIterator extends IteratorIterator implements CommandSubs
     }
 
     /** @see https://php.net/iteratoriterator.key */
-    public function key(): ?int
+    public function key(): int|null
     {
         return $this->valid() ? parent::key() : null;
     }
@@ -164,7 +164,7 @@ final class ChangeStreamIterator extends IteratorIterator implements CommandSubs
      * @internal
      * @psalm-param CursorInterface<TValue> $cursor
      */
-    public function __construct(CursorInterface $cursor, int $firstBatchSize, array|object|null $initialResumeToken, private ?object $postBatchResumeToken = null)
+    public function __construct(CursorInterface $cursor, int $firstBatchSize, array|object|null $initialResumeToken, private object|null $postBatchResumeToken = null)
     {
         if (isset($initialResumeToken) && ! is_document($initialResumeToken)) {
             throw InvalidArgumentException::expectedDocumentType('$initialResumeToken', $initialResumeToken);
@@ -173,7 +173,7 @@ final class ChangeStreamIterator extends IteratorIterator implements CommandSubs
         parent::__construct($cursor);
 
         $this->batchSize = $firstBatchSize;
-        $this->isRewindNop = ($firstBatchSize === 0);
+        $this->isRewindNop = $firstBatchSize === 0;
         $this->resumeToken = $initialResumeToken;
         $this->server = $cursor->getServer();
     }
@@ -240,8 +240,8 @@ final class ChangeStreamIterator extends IteratorIterator implements CommandSubs
             }
         } else {
             $resumeToken = is_array($document)
-                ? ($document['_id'] ?? null)
-                : ($document->_id ?? null);
+                ? $document['_id'] ?? null
+                : $document->_id ?? null;
         }
 
         if (! isset($resumeToken)) {

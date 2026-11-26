@@ -194,7 +194,7 @@ class CreateEncryptedCollectionFunctionalTest extends FunctionalTestCase
         ];
     }
 
-    public static function createTestClient(?string $uri = null, array $options = [], array $driverOptions = []): Client
+    public static function createTestClient(string|null $uri = null, array $options = [], array $driverOptions = []): Client
     {
         if (isset($driverOptions['autoEncryption']) && getenv('CRYPT_SHARED_LIB_PATH')) {
             $driverOptions['autoEncryption']['extraOptions']['cryptSharedLibPath'] = getenv('CRYPT_SHARED_LIB_PATH');

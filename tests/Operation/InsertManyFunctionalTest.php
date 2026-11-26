@@ -111,7 +111,6 @@ class InsertManyFunctionalTest extends FunctionalTestCase
             ['_id' => $insertedIds[5], 'x' => 2],
             ['_id' => $insertedIds[6], 'x' => 3],
             ['_id' => $insertedIds[7], 'x' => 4],
-
         ];
 
         $this->assertSameDocuments($expected, $this->collection->find());

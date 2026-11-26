@@ -122,7 +122,8 @@ abstract class OperatorGenerator extends AbstractGenerator
         }
 
         // If an array is expected, but not an object, we can check for a list
-        $listCheck = in_array('\\' . PackedArray::class, $nativeTypes, true)
+        $listCheck =
+            in_array('\\' . PackedArray::class, $nativeTypes, true)
             && ! in_array('\\' . Document::class, $nativeTypes, true);
 
         // If the argument is a query, we need to convert it to a QueryObject

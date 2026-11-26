@@ -123,7 +123,7 @@ final class StreamWrapper
      *
      * @param Closure(string, string, array):ContextOptions|null $resolver
      */
-    public static function setContextResolver(string $name, ?Closure $resolver): void
+    public static function setContextResolver(string $name, Closure|null $resolver): void
     {
         if ($resolver === null) {
             unset(self::$contextResolvers[$name]);
@@ -182,7 +182,7 @@ final class StreamWrapper
      * @param integer     $options    Additional flags set by the streams API
      * @param string|null $openedPath Not used
      */
-    public function stream_open(string $path, string $mode, int $options, ?string &$openedPath): bool
+    public function stream_open(string $path, string $mode, int $options, string|null &$openedPath): bool
     {
         if ($mode === 'r' || $mode === 'rb') {
             return $this->initReadableStream($this->getContext($path, $mode));
@@ -260,9 +260,10 @@ final class StreamWrapper
 
         $stat = $this->getStatTemplate();
 
-        $stat[2] = $stat['mode'] = $this->stream instanceof ReadableStream
-            ? 0100444  // S_IFREG & S_IRUSR & S_IRGRP & S_IROTH
-            : 0100222; // S_IFREG & S_IWUSR & S_IWGRP & S_IWOTH
+        $stat[2] =
+            $stat['mode'] = $this->stream instanceof ReadableStream
+                ? 0100444 // S_IFREG & S_IRUSR & S_IRGRP & S_IROTH
+                : 0100222; // S_IFREG & S_IWUSR & S_IWGRP & S_IWOTH
         $stat[7] = $stat['size'] = $this->stream->getSize();
 
         $file = $this->stream->getFile();
@@ -387,19 +388,32 @@ final class StreamWrapper
     {
         return [
             // phpcs:disable Squiz.Arrays.ArrayDeclaration.IndexNoNewline
-            0  => 0,  'dev'     => 0,
-            1  => 0,  'ino'     => 0,
-            2  => 0,  'mode'    => 0,
-            3  => 0,  'nlink'   => 0,
-            4  => 0,  'uid'     => 0,
-            5  => 0,  'gid'     => 0,
-            6  => -1, 'rdev'    => -1,
-            7  => 0,  'size'    => 0,
-            8  => 0,  'atime'   => 0,
-            9  => 0,  'mtime'   => 0,
-            10 => 0,  'ctime'   => 0,
-            11 => -1, 'blksize' => -1,
-            12 => -1, 'blocks'  => -1,
+            0 => 0,
+            'dev' => 0,
+            1 => 0,
+            'ino' => 0,
+            2 => 0,
+            'mode' => 0,
+            3 => 0,
+            'nlink' => 0,
+            4 => 0,
+            'uid' => 0,
+            5 => 0,
+            'gid' => 0,
+            6 => -1,
+            'rdev' => -1,
+            7 => 0,
+            'size' => 0,
+            8 => 0,
+            'atime' => 0,
+            9 => 0,
+            'mtime' => 0,
+            10 => 0,
+            'ctime' => 0,
+            11 => -1,
+            'blksize' => -1,
+            12 => -1,
+            'blocks' => -1,
             // phpcs:enable
         ];
     }

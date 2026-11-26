@@ -96,7 +96,7 @@ class ClientFunctionalTest extends FunctionalTestCase
      * the given name is found, it will be passed to the callback, which may
      * perform additional assertions.
      */
-    private function assertDatabaseExists(string $databaseName, ?callable $callback = null): void
+    private function assertDatabaseExists(string $databaseName, callable|null $callback = null): void
     {
         if ($callback !== null && ! is_callable($callback)) {
             throw new InvalidArgumentException('$callback is not a callable');

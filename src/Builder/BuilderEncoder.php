@@ -58,7 +58,8 @@ final class BuilderEncoder implements Encoder
             $encoders = iterator_to_array($encoders);
         }
 
-        $this->encoders = $encoders + [
+        $this->encoders = $encoders
+        + [
             Pipeline::class => new PipelineEncoder($self),
             UpdatePipeline::class => new PipelineEncoder($self),
             Update::class => new UpdateEncoder($self),

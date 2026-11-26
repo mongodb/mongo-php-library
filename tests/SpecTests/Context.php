@@ -26,21 +26,21 @@ use function sprintf;
  */
 final class Context
 {
-    public ?string $bucketName = null;
+    public string|null $bucketName = null;
 
-    private ?Client $client = null;
+    private Client|null $client = null;
 
     public array $defaultWriteOptions = [];
 
     public array $outcomeReadOptions = [];
 
-    public ?string $outcomeCollectionName = null;
+    public string|null $outcomeCollectionName = null;
 
-    public ?Session $session0 = null;
+    public Session|null $session0 = null;
 
     public object $session0Lsid;
 
-    public ?Session $session1 = null;
+    public Session|null $session1 = null;
 
     public object $session1Lsid;
 
@@ -48,9 +48,9 @@ final class Context
 
     private Client $internalClient;
 
-    private ?Client $encryptedClient = null;
+    private Client|null $encryptedClient = null;
 
-    private function __construct(public string $databaseName, public ?string $collectionName = null)
+    private function __construct(public string $databaseName, public string|null $collectionName = null)
     {
         $this->outcomeCollectionName = $collectionName;
         $this->internalClient = FunctionalTestCase::createTestClient();
@@ -69,9 +69,9 @@ final class Context
             unset($clientOptions['autoEncryptOpts']);
 
             // Ensure test doesn't specify conflicting options for AWS
-            $countAws = (isset($autoEncryptionOptions['kmsProviders']->aws) ? 1 : 0);
-            $countAws += (isset($autoEncryptionOptions['kmsProviders']->awsTemporary) ? 1 : 0);
-            $countAws += (isset($autoEncryptionOptions['kmsProviders']->awsTemporaryNoSessionToken) ? 1 : 0);
+            $countAws = isset($autoEncryptionOptions['kmsProviders']->aws) ? 1 : 0;
+            $countAws += isset($autoEncryptionOptions['kmsProviders']->awsTemporary) ? 1 : 0;
+            $countAws += isset($autoEncryptionOptions['kmsProviders']->awsTemporaryNoSessionToken) ? 1 : 0;
             assertLessThanOrEqual(1, $countAws, 'aws, awsTemporary, and awsTemporaryNoSessionToken are mutually exclusive');
 
             if (isset($autoEncryptionOptions['kmsProviders']->aws)) {
@@ -293,7 +293,7 @@ final class Context
      */
     public function prepareOptions(array $options): array
     {
-        if (isset($options['readConcern']) && ! ($options['readConcern'] instanceof ReadConcern)) {
+        if (isset($options['readConcern']) && ! $options['readConcern'] instanceof ReadConcern) {
             $readConcern = (array) $options['readConcern'];
             $diff = array_diff_key($readConcern, ['level' => 1]);
 
@@ -304,7 +304,7 @@ final class Context
             $options['readConcern'] = new ReadConcern($readConcern['level']);
         }
 
-        if (isset($options['readPreference']) && ! ($options['readPreference'] instanceof ReadPreference)) {
+        if (isset($options['readPreference']) && ! $options['readPreference'] instanceof ReadPreference) {
             $readPreference = (array) $options['readPreference'];
             $diff = array_diff_key($readPreference, ['mode' => 1]);
 
@@ -315,7 +315,7 @@ final class Context
             $options['readPreference'] = new ReadPreference($readPreference['mode']);
         }
 
-        if (isset($options['writeConcern']) && ! ($options['writeConcern'] instanceof WriteConcern)) {
+        if (isset($options['writeConcern']) && ! $options['writeConcern'] instanceof WriteConcern) {
             $writeConcern = (array) $options['writeConcern'];
             $diff = array_diff_key($writeConcern, ['w' => 1, 'wtimeout' => 1, 'j' => 1]);
 
@@ -401,7 +401,7 @@ final class Context
         return $this->selectDatabase($databaseName)->getGridFSBucket($this->prepareGridFSBucketOptions($bucketOptions, $bucketName));
     }
 
-    private static function createTestClient(?string $uri = null, array $options = [], array $driverOptions = []): Client
+    private static function createTestClient(string|null $uri = null, array $options = [], array $driverOptions = []): Client
     {
         /* Default to using a dedicated client. This was already necessary for
          * CSFLE and Transaction spec tests, but is generally useful for any

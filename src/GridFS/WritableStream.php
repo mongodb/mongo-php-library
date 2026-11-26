@@ -89,13 +89,14 @@ final class WritableStream
         }
 
         $this->chunkSize = $options['chunkSizeBytes'];
-        $this->file = [
-            '_id' => $options['_id'],
-            'chunkSize' => $this->chunkSize,
-            'filename' => $filename,
-            'length' => null,
-            'uploadDate' => null,
-        ] + array_intersect_key($options, ['metadata' => 1]);
+        $this->file =
+            [
+                '_id' => $options['_id'],
+                'chunkSize' => $this->chunkSize,
+                'filename' => $filename,
+                'length' => null,
+                'uploadDate' => null,
+            ] + array_intersect_key($options, ['metadata' => 1]);
     }
 
     /**

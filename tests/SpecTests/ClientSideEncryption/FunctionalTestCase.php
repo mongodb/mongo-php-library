@@ -35,7 +35,7 @@ abstract class FunctionalTestCase extends BaseFunctionalTestCase
         ];
     }
 
-    protected static function insertKeyVaultData(Client $client, ?array $keyVaultData = null): void
+    protected static function insertKeyVaultData(Client $client, array|null $keyVaultData = null): void
     {
         $collection = $client->selectCollection('keyvault', 'datakeys', ['writeConcern' => new WriteConcern(WriteConcern::MAJORITY)]);
         $collection->drop();
@@ -47,7 +47,7 @@ abstract class FunctionalTestCase extends BaseFunctionalTestCase
         $collection->insertMany($keyVaultData);
     }
 
-    private function createTestCollection(?stdClass $encryptedFields = null, ?stdClass $jsonSchema = null): void
+    private function createTestCollection(stdClass|null $encryptedFields = null, stdClass|null $jsonSchema = null): void
     {
         $context = $this->getContext();
         $options = $context->defaultWriteOptions;

@@ -27,8 +27,7 @@ class CallbackIteratorTest extends TestCase
         $listIterator = new ArrayIterator([1, 2, 3]);
         $hashIterator = new ArrayIterator(['a' => 1, 'b' => 2, 'c' => 3]);
 
-        $iteratorAggregate = new class ($listIterator) implements IteratorAggregate
-        {
+        $iteratorAggregate = new class($listIterator) implements IteratorAggregate {
             public function __construct(private Iterator $iterator)
             {
             }

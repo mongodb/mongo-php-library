@@ -153,8 +153,16 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
      * @param string      $collectionName Name of collection under test
      */
     #[DataProvider('provideTests')]
-    public function testClientSideEncryption(stdClass $test, ?array $runOn, array $data, ?stdClass $encryptedFields = null, ?array $keyVaultData = null, ?stdClass $jsonSchema = null, ?string $databaseName = null, ?string $collectionName = null): void
-    {
+    public function testClientSideEncryption(
+        stdClass $test,
+        array|null $runOn,
+        array $data,
+        stdClass|null $encryptedFields = null,
+        array|null $keyVaultData = null,
+        stdClass|null $jsonSchema = null,
+        string|null $databaseName = null,
+        string|null $collectionName = null,
+    ): void {
         if (isset(self::$incompleteTests[$this->dataDescription()])) {
             $this->markTestIncomplete(self::$incompleteTests[$this->dataDescription()]);
         }
@@ -289,7 +297,8 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
             ],
         ];
 
-        $autoEncryptionOpts = $encryptionOpts + [
+        $autoEncryptionOpts = $encryptionOpts
+        + [
             'schemaMap' => [
                 'db.coll' => [
                     'bsonType' => 'object',
@@ -427,7 +436,8 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
             $encryptionOpts['keyVaultClient'] = static::createTestClient(null, ['username' => 'fake-user', 'password' => 'fake-pwd']);
         }
 
-        $autoEncryptionOpts = $encryptionOpts + [
+        $autoEncryptionOpts = $encryptionOpts
+        + [
             'schemaMap' => [
                 'db.coll' => $this->decodeJson(file_get_contents(self::$specDir . '/external/external-schema.json')),
             ],
@@ -694,7 +704,11 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         $this->assertDocumentsMatch($corpus, $corpusDecrypted);
 
         $corpusEncryptedExpected = (array) $this->decodeJson(file_get_contents(self::$specDir . '/corpus/corpus-encrypted.json'));
-        $corpusEncryptedActual = $client->getCollection('db', 'coll')->findOne(['_id' => 'client_side_encryption_corpus'], ['typeMap' => ['root' => 'array', 'document' => stdClass::class, 'array' => 'array']]);
+        $corpusEncryptedActual = $client->getCollection('db', 'coll')->findOne(['_id' => 'client_side_encryption_corpus'], ['typeMap' => [
+            'root' => 'array',
+            'document' => stdClass::class,
+            'array' => 'array',
+        ]]);
 
         foreach ($corpusEncryptedExpected as $fieldName => $expectedData) {
             if (in_array($fieldName, $unpreparedFieldNames, true)) {
@@ -792,7 +806,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         yield 'Test 3' => [
             static function (self $test, ClientEncryption $clientEncryption, ClientEncryption $clientEncryptionInvalid) use ($awsMasterKey): void {
-                $keyId = $clientEncryption->createDataKey('aws', ['masterKey' => $awsMasterKey + [ 'endpoint' => 'kms.us-east-1.amazonaws.com:443']]);
+                $keyId = $clientEncryption->createDataKey('aws', ['masterKey' => $awsMasterKey + ['endpoint' => 'kms.us-east-1.amazonaws.com:443']]);
                 $encrypted = $clientEncryption->encrypt('test', ['algorithm' => ClientEncryption::AEAD_AES_256_CBC_HMAC_SHA_512_DETERMINISTIC, 'keyId' => $keyId]);
                 $test->assertSame('test', $clientEncryption->decrypt($encrypted));
             },
@@ -1182,7 +1196,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/blob/master/source/client-side-encryption/tests/README.md#case-1-aws
         yield 'AWS: client_encryption_no_client_cert' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($awsMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($awsMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 // Avoid asserting exception message for failed TLS handshake since it may be inconsistent
                 $clientEncryptionNoClientCert->createDataKey('aws', ['masterKey' => $awsMasterKey + ['endpoint' => self::getEnv('KMS_ENDPOINT_REQUIRE_CLIENT_CERT')]]);
@@ -1190,7 +1210,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'AWS: client_encryption_with_tls' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($awsMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($awsMasterKey): void {
                 $test->expectException(EncryptionException::class);
                 $test->expectExceptionMessageMatches('#parse error#');
                 $clientEncryptionWithTls->createDataKey('aws', ['masterKey' => $awsMasterKey + ['endpoint' => self::getEnv('KMS_ENDPOINT_REQUIRE_CLIENT_CERT')]]);
@@ -1198,7 +1224,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'AWS: client_encryption_expired' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($awsMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($awsMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#certificate has expired#');
                 $clientEncryptionExpired->createDataKey('aws', ['masterKey' => $awsMasterKey + ['endpoint' => self::getEnv('KMS_ENDPOINT_EXPIRED')]]);
@@ -1206,7 +1238,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'AWS: client_encryption_invalid_hostname' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($awsMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($awsMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#IP address mismatch#');
                 $clientEncryptionInvalidHostname->createDataKey('aws', ['masterKey' => $awsMasterKey + ['endpoint' => self::getEnv('KMS_ENDPOINT_WRONG_HOST')]]);
@@ -1215,7 +1253,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/blob/master/source/client-side-encryption/tests/README.md#case-2-azure
         yield 'Azure: client_encryption_no_client_cert' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($azureMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($azureMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 // Avoid asserting exception message for failed TLS handshake since it may be inconsistent
                 $clientEncryptionNoClientCert->createDataKey('azure', ['masterKey' => $azureMasterKey]);
@@ -1223,7 +1267,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'Azure: client_encryption_with_tls' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($azureMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($azureMasterKey): void {
                 $test->expectException(EncryptionException::class);
                 $test->expectExceptionMessageMatches('#HTTP status=404#');
                 $clientEncryptionWithTls->createDataKey('azure', ['masterKey' => $azureMasterKey]);
@@ -1231,7 +1281,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'Azure: client_encryption_expired' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($azureMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($azureMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#certificate has expired#');
                 $clientEncryptionExpired->createDataKey('azure', ['masterKey' => $azureMasterKey]);
@@ -1239,7 +1295,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'Azure: client_encryption_invalid_hostname' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($azureMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($azureMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#IP address mismatch#');
                 $clientEncryptionInvalidHostname->createDataKey('azure', ['masterKey' => $azureMasterKey]);
@@ -1248,7 +1310,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/blob/master/source/client-side-encryption/tests/README.md#case-3-gcp
         yield 'GCP: client_encryption_no_client_cert' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($gcpMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($gcpMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 // Avoid asserting exception message for failed TLS handshake since it may be inconsistent
                 $clientEncryptionNoClientCert->createDataKey('gcp', ['masterKey' => $gcpMasterKey]);
@@ -1256,7 +1324,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'GCP: client_encryption_with_tls' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($gcpMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($gcpMasterKey): void {
                 $test->expectException(EncryptionException::class);
                 $test->expectExceptionMessageMatches('#HTTP status=404#');
                 $clientEncryptionWithTls->createDataKey('gcp', ['masterKey' => $gcpMasterKey]);
@@ -1264,7 +1338,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'GCP: client_encryption_expired' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($gcpMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($gcpMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#certificate has expired#');
                 $clientEncryptionExpired->createDataKey('gcp', ['masterKey' => $gcpMasterKey]);
@@ -1272,7 +1352,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'GCP: client_encryption_invalid_hostname' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($gcpMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($gcpMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#IP address mismatch#');
                 $clientEncryptionInvalidHostname->createDataKey('gcp', ['masterKey' => $gcpMasterKey]);
@@ -1281,7 +1367,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/blob/master/source/client-side-encryption/tests/README.md#case-4-kmip
         yield 'KMIP: client_encryption_no_client_cert' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($kmipMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($kmipMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 // Avoid asserting exception message for failed TLS handshake since it may be inconsistent
                 $clientEncryptionNoClientCert->createDataKey('kmip', ['masterKey' => $kmipMasterKey]);
@@ -1289,14 +1381,26 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'KMIP: client_encryption_with_tls' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($kmipMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($kmipMasterKey): void {
                 $keyId = $clientEncryptionWithTls->createDataKey('kmip', ['masterKey' => $kmipMasterKey]);
                 $test->assertInstanceOf(Binary::class, $keyId);
             },
         ];
 
         yield 'KMIP: client_encryption_expired' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($kmipMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($kmipMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#certificate has expired#');
                 $clientEncryptionExpired->createDataKey('kmip', ['masterKey' => $kmipMasterKey]);
@@ -1304,7 +1408,13 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         ];
 
         yield 'KMIP: client_encryption_invalid_hostname' => [
-            static function (self $test, ClientEncryption $clientEncryptionNoClientCert, ClientEncryption $clientEncryptionWithTls, ClientEncryption $clientEncryptionExpired, ClientEncryption $clientEncryptionInvalidHostname) use ($kmipMasterKey): void {
+            static function (
+                self $test,
+                ClientEncryption $clientEncryptionNoClientCert,
+                ClientEncryption $clientEncryptionWithTls,
+                ClientEncryption $clientEncryptionExpired,
+                ClientEncryption $clientEncryptionInvalidHostname,
+            ) use ($kmipMasterKey): void {
                 $test->expectException(ConnectionException::class);
                 $test->expectExceptionMessageMatches('#IP address mismatch#');
                 $clientEncryptionInvalidHostname->createDataKey('kmip', ['masterKey' => $kmipMasterKey]);
@@ -1638,15 +1748,25 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
     {
         // See: https://github.com/mongodb/specifications/tree/master/source/client-side-encryption/tests#case-1-command-error
         yield 'Case 1: Command Error' => [
-            static function (self $test, Client $setupClient, ClientEncryption $clientEncryption, Client $encryptedClient, CommandSubscriber $subscriber, Binary $cipherText, Binary $malformedCipherText): void {
-                $setupClient->getDatabase('admin')->command([
-                    'configureFailPoint' => 'failCommand',
-                    'mode' => ['times' => 1],
-                    'data' => [
-                        'errorCode' => 123,
-                        'failCommands' => ['aggregate'],
-                    ],
-                ]);
+            static function (
+                self $test,
+                Client $setupClient,
+                ClientEncryption $clientEncryption,
+                Client $encryptedClient,
+                CommandSubscriber $subscriber,
+                Binary $cipherText,
+                Binary $malformedCipherText,
+            ): void {
+                $setupClient
+                    ->getDatabase('admin')
+                    ->command([
+                        'configureFailPoint' => 'failCommand',
+                        'mode' => ['times' => 1],
+                        'data' => [
+                            'errorCode' => 123,
+                            'failCommands' => ['aggregate'],
+                        ],
+                    ]);
 
                 try {
                     $encryptedClient->getCollection('db', 'decryption_events')->aggregate([]);
@@ -1661,15 +1781,25 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/tree/master/source/client-side-encryption/tests#case-2-network-error
         yield 'Case 2: Network Error' => [
-            static function (self $test, Client $setupClient, ClientEncryption $clientEncryption, Client $encryptedClient, CommandSubscriber $subscriber, Binary $cipherText, Binary $malformedCipherText): void {
-                $setupClient->getDatabase('admin')->command([
-                    'configureFailPoint' => 'failCommand',
-                    'mode' => ['times' => 1],
-                    'data' => [
-                        'closeConnection' => true,
-                        'failCommands' => ['aggregate'],
-                    ],
-                ]);
+            static function (
+                self $test,
+                Client $setupClient,
+                ClientEncryption $clientEncryption,
+                Client $encryptedClient,
+                CommandSubscriber $subscriber,
+                Binary $cipherText,
+                Binary $malformedCipherText,
+            ): void {
+                $setupClient
+                    ->getDatabase('admin')
+                    ->command([
+                        'configureFailPoint' => 'failCommand',
+                        'mode' => ['times' => 1],
+                        'data' => [
+                            'closeConnection' => true,
+                            'failCommands' => ['aggregate'],
+                        ],
+                    ]);
 
                 try {
                     $encryptedClient->getCollection('db', 'decryption_events')->aggregate([]);
@@ -1684,7 +1814,15 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/tree/master/source/client-side-encryption/tests#case-3-decrypt-error
         yield 'Case 3: Decrypt Error' => [
-            static function (self $test, Client $setupClient, ClientEncryption $clientEncryption, Client $encryptedClient, CommandSubscriber $subscriber, Binary $cipherText, Binary $malformedCipherText): void {
+            static function (
+                self $test,
+                Client $setupClient,
+                ClientEncryption $clientEncryption,
+                Client $encryptedClient,
+                CommandSubscriber $subscriber,
+                Binary $cipherText,
+                Binary $malformedCipherText,
+            ): void {
                 $collection = $encryptedClient->getCollection('db', 'decryption_events');
 
                 $collection->insertOne(['encrypted' => $malformedCipherText]);
@@ -1703,7 +1841,15 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
 
         // See: https://github.com/mongodb/specifications/tree/master/source/client-side-encryption/tests#case-4-decrypt-success
         yield 'Case 4: Decrypt Success' => [
-            static function (self $test, Client $setupClient, ClientEncryption $clientEncryption, Client $encryptedClient, CommandSubscriber $subscriber, Binary $cipherText, Binary $malformedCipherText): void {
+            static function (
+                self $test,
+                Client $setupClient,
+                ClientEncryption $clientEncryption,
+                Client $encryptedClient,
+                CommandSubscriber $subscriber,
+                Binary $cipherText,
+                Binary $malformedCipherText,
+            ): void {
                 $collection = $encryptedClient->getCollection('db', 'decryption_events');
 
                 $collection->insertOne(['encrypted' => $cipherText]);
@@ -1725,7 +1871,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
     #[Group('csfle-without-aws-creds')]
     public function testOnDemandAwsCredentials(bool $shouldSucceed): void
     {
-        $hasCredentials = (getenv('AWS_ACCESS_KEY_ID') && getenv('AWS_SECRET_ACCESS_KEY'));
+        $hasCredentials = getenv('AWS_ACCESS_KEY_ID') && getenv('AWS_SECRET_ACCESS_KEY');
 
         if ($hasCredentials !== $shouldSucceed) {
             Assert::markTestSkipped(sprintf('AWS credentials %s available', $hasCredentials ? 'are' : 'are not'));
@@ -1836,7 +1982,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         }
     }
 
-    private function createTestCollection(?stdClass $encryptedFields = null, ?stdClass $jsonSchema = null): void
+    private function createTestCollection(stdClass|null $encryptedFields = null, stdClass|null $jsonSchema = null): void
     {
         $context = $this->getContext();
         $options = $context->defaultWriteOptions;
@@ -1935,7 +2081,7 @@ class ClientSideEncryptionSpecTest extends FunctionalTestCase
         return $value;
     }
 
-    private static function insertKeyVaultData(Client $client, ?array $keyVaultData = null): void
+    private static function insertKeyVaultData(Client $client, array|null $keyVaultData = null): void
     {
         $collection = $client->getCollection('keyvault', 'datakeys', ['writeConcern' => new WriteConcern(WriteConcern::MAJORITY)]);
         $collection->drop();

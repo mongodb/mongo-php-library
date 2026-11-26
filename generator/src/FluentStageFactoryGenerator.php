@@ -51,11 +51,13 @@ class FluentStageFactoryGenerator extends OperatorGenerator
         $namespace->addUse(Pipeline::class);
         $namespace->addUse(stdClass::class);
 
-        $trait->addProperty('pipeline')
+        $trait
+            ->addProperty('pipeline')
             ->setType('array')
             ->setComment('@var list<StageInterface|array<string,mixed>|stdClass>')
             ->setValue([]);
-        $trait->addMethod('getPipeline')
+        $trait
+            ->addMethod('getPipeline')
             ->setReturnType(Pipeline::class)
             ->setBody(<<<'PHP'
                 return new Pipeline(...$this->pipeline);
@@ -114,10 +116,10 @@ class FluentStageFactoryGenerator extends OperatorGenerator
         $method->setReturnType('static');
         $method->setBody(sprintf(
             <<<'PHP'
-            $this->pipeline[] = %s::%s(%s);
+                $this->pipeline[] = %s::%s(%s);
 
-            return $this;
-            PHP,
+                return $this;
+                PHP,
             (new ReflectionClass(self::FACTORY_CLASS))->getShortName(),
             $factoryMethod->getName(),
             implode(', ', $args),

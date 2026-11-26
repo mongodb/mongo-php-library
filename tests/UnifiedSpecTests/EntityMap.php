@@ -85,7 +85,7 @@ class EntityMap implements ArrayAccess
         Assert::fail('Entities cannot be removed from the map');
     }
 
-    public function set(string $id, $value, ?string $parentId = null): void
+    public function set(string $id, $value, string|null $parentId = null): void
     {
         assertArrayNotHasKey($id, $this->map, sprintf('Entity already exists for "%s" and cannot be replaced', $id));
         assertThat($value, self::isSupportedType());
@@ -96,10 +96,10 @@ class EntityMap implements ArrayAccess
 
         $parent = $parentId === null ? null : $this->map[$parentId];
 
-        $this->map[$id] = new class ($id, $value, $parent) {
+        $this->map[$id] = new class($id, $value, $parent) {
             public mixed $value;
 
-            public function __construct(public string $id, $value, public ?self $parent = null)
+            public function __construct(public string $id, $value, public self|null $parent = null)
             {
                 $this->value = $value;
             }

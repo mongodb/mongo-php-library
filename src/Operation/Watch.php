@@ -78,11 +78,11 @@ final class Watch implements /* @internal */ CommandSubscriber
 
     private bool $hasResumed = false;
 
-    private ?TimestampInterface $operationTime = null;
+    private TimestampInterface|null $operationTime = null;
 
-    private ?object $postBatchResumeToken = null;
+    private object|null $postBatchResumeToken = null;
 
-    private ?DocumentCodec $codec;
+    private DocumentCodec|null $codec;
 
     /**
      * Constructs an aggregate command for creating a change stream.
@@ -185,7 +185,7 @@ final class Watch implements /* @internal */ CommandSubscriber
      * @param array       $options        Command options
      * @throws InvalidArgumentException for parameter/option parsing errors
      */
-    public function __construct(private Manager $manager, ?string $databaseName, private ?string $collectionName, private array $pipeline, array $options = [])
+    public function __construct(private Manager $manager, string|null $databaseName, private string|null $collectionName, private array $pipeline, array $options = [])
     {
         if (isset($collectionName) && ! isset($databaseName)) {
             throw new InvalidArgumentException('$collectionName should also be null if $databaseName is null');
@@ -245,8 +245,24 @@ final class Watch implements /* @internal */ CommandSubscriber
             }
         }
 
-        $this->aggregateOptions = array_intersect_key($options, ['batchSize' => 1, 'collation' => 1, 'comment' => 1, 'maxAwaitTimeMS' => 1, 'readConcern' => 1, 'readPreference' => 1, 'session' => 1, 'typeMap' => 1]);
-        $this->changeStreamOptions = array_intersect_key($options, ['fullDocument' => 1, 'fullDocumentBeforeChange' => 1, 'resumeAfter' => 1, 'showExpandedEvents' => 1, 'startAfter' => 1, 'startAtOperationTime' => 1]);
+        $this->aggregateOptions = array_intersect_key($options, [
+            'batchSize' => 1,
+            'collation' => 1,
+            'comment' => 1,
+            'maxAwaitTimeMS' => 1,
+            'readConcern' => 1,
+            'readPreference' => 1,
+            'session' => 1,
+            'typeMap' => 1,
+        ]);
+        $this->changeStreamOptions = array_intersect_key($options, [
+            'fullDocument' => 1,
+            'fullDocumentBeforeChange' => 1,
+            'resumeAfter' => 1,
+            'showExpandedEvents' => 1,
+            'startAfter' => 1,
+            'startAtOperationTime' => 1,
+        ]);
 
         // Null database name implies a cluster-wide change stream
         if ($databaseName === null) {
@@ -311,8 +327,9 @@ final class Watch implements /* @internal */ CommandSubscriber
         }
 
         if (
-            $this->shouldCaptureOperationTime() &&
-            isset($reply->operationTime) && $reply->operationTime instanceof TimestampInterface
+            $this->shouldCaptureOperationTime()
+            && isset($reply->operationTime)
+            && $reply->operationTime instanceof TimestampInterface
         ) {
             $this->operationTime = $reply->operationTime;
         }
@@ -431,9 +448,9 @@ final class Watch implements /* @internal */ CommandSubscriber
         }
 
         if (
-            isset($this->changeStreamOptions['resumeAfter']) ||
-            isset($this->changeStreamOptions['startAfter']) ||
-            isset($this->changeStreamOptions['startAtOperationTime'])
+            isset($this->changeStreamOptions['resumeAfter'])
+            || isset($this->changeStreamOptions['startAfter'])
+            || isset($this->changeStreamOptions['startAtOperationTime'])
         ) {
             return false;
         }

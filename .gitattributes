@@ -10,12 +10,11 @@ stubs export-ignore
 tools export-ignore
 Makefile export-ignore
 phpbench.json.dist export-ignore
-phpcs.xml.dist export-ignore
+mago.toml export-ignore
+mago-analysis-baseline.toml export-ignore
+mago-lint-baseline.toml export-ignore
 phpunit.evergreen.xml export-ignore
 phpunit.xml.dist export-ignore
-psalm.xml.dist export-ignore
-psalm-baseline.xml export-ignore
-rector.php export-ignore
 
 # Prevent generated build files from showing diffs in pull requests
 .evergreen/config/generated/** linguist-generated=true

@@ -91,7 +91,7 @@ class FindOneAndUpdateTest extends TestCase
             'query' => (object) ['y' => 2],
             'sort' => (object) ['x' => 1],
             'update' => (object) ['$set' => ['x' => 2]],
-            'arrayFilters' =>  [['x' => 1]],
+            'arrayFilters' => [['x' => 1]],
             'bypassDocumentValidation' => true,
             'comment' => 'explain me',
             'hint' => '_id_',

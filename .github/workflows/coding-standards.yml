@@ -15,8 +15,8 @@ env:
   PHP_VERSION: "8.2"
 
 jobs:
-  phpcs:
-    name: "phpcs"
+  mago:
+    name: "Mago"
     runs-on: "ubuntu-24.04"
 
     steps:
@@ -28,22 +28,10 @@ jobs:
         with:
           php-version: ${{ env.PHP_VERSION }}
 
-      # The -q option is required until phpcs v4 is released
-      - name: "Run PHP_CodeSniffer"
-        run: "vendor/bin/phpcs -q --no-colors --report=checkstyle | cs2pr"
+      - name: "Check formatting"
+        run: "vendor/bin/mago fmt --check"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  rector:
-    name: "Rector"
-    runs-on: "ubuntu-24.04"
-
-    steps:
-      - name: "Checkout"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-
-      - name: "Setup"
-        uses: ./.github/actions/setup
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-
-      - name: "Run Rector"
-        run: "vendor/bin/rector --ansi --dry-run"
+      - name: "Run Mago linter"
+        run: "vendor/bin/mago lint --reporting-format github"

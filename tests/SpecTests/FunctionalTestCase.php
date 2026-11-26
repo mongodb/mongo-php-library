@@ -36,7 +36,7 @@ class FunctionalTestCase extends BaseFunctionalTestCase
     public const SERVERLESS_FORBID = 'forbid';
     public const SERVERLESS_REQUIRE = 'require';
 
-    private ?Context $context = null;
+    private Context|null $context = null;
 
     public function setUp(): void
     {
@@ -226,7 +226,7 @@ class FunctionalTestCase extends BaseFunctionalTestCase
     /**
      * Insert data fixtures into the test collection.
      */
-    protected function insertDataFixtures(array $documents, ?string $collectionName = null): void
+    protected function insertDataFixtures(array $documents, string|null $collectionName = null): void
     {
         if (empty($documents)) {
             return;
@@ -271,7 +271,7 @@ class FunctionalTestCase extends BaseFunctionalTestCase
         throw new UnexpectedValueException(sprintf('Cannot find topology for primary of type "%d".', $primaryType));
     }
 
-    private function isServerlessRequirementSatisfied(?string $serverlessMode): bool
+    private function isServerlessRequirementSatisfied(string|null $serverlessMode): bool
     {
         if ($serverlessMode === null) {
             return true;
@@ -283,7 +283,7 @@ class FunctionalTestCase extends BaseFunctionalTestCase
     /**
      * Checks if server version and topology requirements are satifised.
      */
-    private function isServerRequirementSatisifed(?string $minServerVersion, ?string $maxServerVersion, ?array $topologies = null, ?string $serverlessMode = null): bool
+    private function isServerRequirementSatisifed(string|null $minServerVersion, string|null $maxServerVersion, array|null $topologies = null, string|null $serverlessMode = null): bool
     {
         $serverVersion = $this->getServerVersion();
 

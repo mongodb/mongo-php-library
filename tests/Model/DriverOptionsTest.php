@@ -59,7 +59,7 @@ class DriverOptionsTest extends TestCase
     }
 
     #[DataProvider('provideDriverInfo')]
-    public function testDriverInfo(array $options, string $name, string $versionRegex, ?string $platform): void
+    public function testDriverInfo(array $options, string $name, string $versionRegex, string|null $platform): void
     {
         $options = DriverOptions::fromArray(['driver' => $options]);
 

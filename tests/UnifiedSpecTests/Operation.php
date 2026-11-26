@@ -72,7 +72,7 @@ final class Operation
 
     private string $name;
 
-    private ?string $object = null;
+    private string|null $object = null;
 
     private array $arguments = [];
 
@@ -84,7 +84,7 @@ final class Operation
 
     private bool $ignoreResultAndError;
 
-    private ?string $saveResultAsEntity = null;
+    private string|null $saveResultAsEntity = null;
 
     private static array $unsupportedOperations = [
         self::OBJECT_TEST_RUNNER => ['assertNumberConnectionsCheckedOut' => 'PHP does not implement CMAP'],
@@ -408,7 +408,7 @@ final class Operation
 
                 return $collection->{$this->name}(
                     $args['filter'],
-                    array_diff_key($args, ['filter' => 1])
+                    array_diff_key($args, ['filter' => 1]),
                 );
 
             case 'estimatedDocumentCount':
@@ -422,7 +422,7 @@ final class Operation
 
                 return $collection->{$this->name}(
                     $args['filter'],
-                    array_diff_key($args, ['filter' => 1])
+                    array_diff_key($args, ['filter' => 1]),
                 );
 
             case 'distinct':
@@ -477,7 +477,7 @@ final class Operation
                 return $collection->{$this->name}(
                     $args['filter'],
                     $args['replacement'],
-                    array_diff_key($args, ['filter' => 1, 'replacement' => 1])
+                    array_diff_key($args, ['filter' => 1, 'replacement' => 1]),
                 );
 
             case 'findOneAndUpdate':
@@ -500,7 +500,7 @@ final class Operation
                 return $collection->{$this->name}(
                     $args['filter'],
                     $args['update'],
-                    array_diff_key($args, ['filter' => 1, 'update' => 1])
+                    array_diff_key($args, ['filter' => 1, 'update' => 1]),
                 );
 
             case 'insertMany':
@@ -537,8 +537,8 @@ final class Operation
 
                 return $collection->rename(
                     $args['to'],
-                    null, /* $toDatabaseName */
-                    array_diff_key($args, ['to' => 1]),
+                    null,
+                    /* $toDatabaseName */ array_diff_key($args, ['to' => 1]),
                 );
 
             case 'createSearchIndex':

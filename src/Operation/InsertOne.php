@@ -159,7 +159,7 @@ final class InsertOne
         return $options;
     }
 
-    private function validateDocument(array|object $document, ?DocumentCodec $codec): array|object
+    private function validateDocument(array|object $document, DocumentCodec|null $codec): array|object
     {
         if ($codec) {
             $document = $codec->encode($document);

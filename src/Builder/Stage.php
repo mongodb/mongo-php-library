@@ -60,7 +60,10 @@ final class Stage
         Optional|Document|Serializable|stdClass|array $timeseries = Optional::Undefined,
     ): OutStage {
         if (! is_string($coll)) {
-            trigger_error(sprintf('Since mongodb/mongodb 2.4: %s::%s() first argument must be the collection name. Passing "%s" is deprecated', self::class, __FUNCTION__, get_debug_type($coll)), E_USER_DEPRECATED);
+            trigger_error(
+                sprintf('Since mongodb/mongodb 2.4: %s::%s() first argument must be the collection name. Passing "%s" is deprecated', self::class, __FUNCTION__, get_debug_type($coll)),
+                E_USER_DEPRECATED,
+            );
 
             if ($db !== Optional::Undefined || $timeseries !== Optional::Undefined) {
                 throw new InvalidArgumentException('When passing a non-string first argument, the $db and $timeseries arguments must not be passed.');

@@ -83,7 +83,6 @@ runs:
         coverage: xdebug
         extensions: "${{ steps.driver.outputs.ext-spec }}"
         php-version: "${{ inputs.php-version }}"
-        tools: cs2pr
         ini-values: "${{ inputs.php-ini-values }}"
 
     - name: Show driver information

@@ -139,6 +139,7 @@ class FunctionsTest extends TestCase
             'Serializable' => [fn ($value) => new BSONDocument($value)],
             'Document' => [fn ($value) => Document::fromPHP($value)],
         ];
+
         // phpcs:enable
     }
 

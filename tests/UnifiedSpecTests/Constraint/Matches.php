@@ -65,13 +65,13 @@ class Matches extends Constraint
 
     private bool $allowOperators;
 
-    private ?ComparisonFailure $lastFailure = null;
+    private ComparisonFailure|null $lastFailure = null;
 
     private Factory $comparatorFactory;
 
     private StrictNumericComparator $strictNumericComparator;
 
-    public function __construct($value, private ?EntityMap $entityMap = null, $allowExtraRootKeys = true, $allowOperators = true)
+    public function __construct($value, private EntityMap|null $entityMap = null, $allowExtraRootKeys = true, $allowOperators = true)
     {
         $this->value = self::prepare($value);
         $this->allowExtraRootKeys = $allowExtraRootKeys;
@@ -80,7 +80,7 @@ class Matches extends Constraint
         $this->strictNumericComparator = new StrictNumericComparator();
     }
 
-    public function evaluate($other, $description = '', $returnResult = false): ?bool
+    public function evaluate($other, $description = '', $returnResult = false): bool|null
     {
         $other = self::prepare($other);
         $success = false;
@@ -176,7 +176,7 @@ class Matches extends Constraint
             $this->assertMatches(
                 $expectedValue,
                 $actual[$key],
-                (empty($keyPath) ? $key : $keyPath . '.' . $key),
+                empty($keyPath) ? $key : $keyPath . '.' . $key,
             );
         }
     }
@@ -230,7 +230,7 @@ class Matches extends Constraint
             $this->assertMatches(
                 $expectedValue,
                 $actual[$key],
-                (empty($keyPath) ? $key : $keyPath . '.' . $key),
+                empty($keyPath) ? $key : $keyPath . '.' . $key,
             );
         }
 

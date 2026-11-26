@@ -39,10 +39,10 @@ class CodecCursor implements CursorInterface
     private const TYPEMAP = ['root' => 'bson'];
 
     /** @var TValue|null */
-    private ?object $current = null;
+    private object|null $current = null;
 
     /** @return TValue */
-    public function current(): ?object
+    public function current(): object|null
     {
         if (! $this->current && $this->valid()) {
             $value = $this->cursor->current();

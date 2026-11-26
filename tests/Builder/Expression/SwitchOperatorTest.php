@@ -31,7 +31,7 @@ class SwitchOperatorTest extends PipelineTestCase
                             then: 'Doing great!',
                         ),
                         Expression::case(
-                            case:Expression::and(
+                            case: Expression::and(
                                 Expression::gte(
                                     Expression::avg(
                                         Expression::intFieldPath('scores'),

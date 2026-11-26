@@ -10,9 +10,9 @@ use function getenv;
 
 final class Utils
 {
-    private static ?Client $client;
-    private static ?Database $database;
-    private static ?Collection $collection;
+    private static Client|null $client;
+    private static Database|null $database;
+    private static Collection|null $collection;
 
     public static function getClient(): Client
     {

@@ -164,7 +164,7 @@ class AggregateFunctionalTest extends FunctionalTestCase
     }
 
     #[DataProvider('provideTypeMapOptionsAndExpectedDocuments')]
-    public function testTypeMapOption(?array $typeMap, array $expectedDocuments): void
+    public function testTypeMapOption(array|null $typeMap, array $expectedDocuments): void
     {
         $this->createFixtures(3);
 

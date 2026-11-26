@@ -78,10 +78,14 @@ final class ParallelMultiFileExportBench
     public function benchSequential(array $params): void
     {
         foreach (array_chunk(self::getFileNames(), $params['chunkSize']) as $i => $files) {
-            self::exportFile($files, [], [
-                'limit' => 5_000 * $params['chunkSize'],
-                'skip' => 5_000 * $params['chunkSize'] * $i,
-            ]);
+            self::exportFile(
+                $files,
+                [],
+                [
+                    'limit' => 5_000 * $params['chunkSize'],
+                    'skip' => 5_000 * $params['chunkSize'] * $i,
+                ],
+            );
         }
     }
 
@@ -104,10 +108,14 @@ final class ParallelMultiFileExportBench
         foreach (array_chunk(self::getFileNames(), $params['chunkSize']) as $i => $files) {
             $pid = pcntl_fork();
             if ($pid === 0) {
-                self::exportFile($files, [], [
-                    'limit' => 5_000 * $params['chunkSize'],
-                    'skip' => 5_000 * $params['chunkSize'] * $i,
-                ]);
+                self::exportFile(
+                    $files,
+                    [],
+                    [
+                        'limit' => 5_000 * $params['chunkSize'],
+                        'skip' => 5_000 * $params['chunkSize'] * $i,
+                    ],
+                );
 
                 // Exit the child process
                 exit(0);

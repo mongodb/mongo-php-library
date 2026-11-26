@@ -117,7 +117,7 @@ final class ReplaceOne
         return $this->update->execute($server);
     }
 
-    private function validateReplacement(array|object $replacement, ?DocumentCodec $codec): array|object
+    private function validateReplacement(array|object $replacement, DocumentCodec|null $codec): array|object
     {
         if ($codec) {
             $replacement = $codec->encode($replacement);

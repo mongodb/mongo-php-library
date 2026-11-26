@@ -220,7 +220,7 @@ final class EventObserver implements CommandSubscriber
             CommandStartedEvent::class => $this->assertCommandStartedEvent($actual, $expected, $message),
             CommandSucceededEvent::class => $this->assertCommandSucceededEvent($actual, $expected, $message),
             CommandFailedEvent::class => $this->assertCommandFailedEvent($actual, $expected, $message),
-            default => Assert::fail($message . ': Unsupported event type: ' . $actual::class)
+            default => Assert::fail($message . ': Unsupported event type: ' . $actual::class),
         };
     }
 

@@ -626,7 +626,7 @@ class WatchFunctionalTest extends FunctionalTestCase
     {
         $this->skipIfServerVersion('>=', '4.1.8', 'Server rejects change streams that modify resume token (SERVER-37786)');
 
-        $pipeline =  [['$project' => ['_id' => 0]]];
+        $pipeline = [['$project' => ['_id' => 0]]];
 
         $operation = new Watch($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $pipeline, $this->defaultOptions);
         $changeStream = $operation->execute($this->getPrimaryServer());
@@ -652,7 +652,7 @@ class WatchFunctionalTest extends FunctionalTestCase
     {
         $this->skipIfServerVersion('<', '4.1.8', 'Server does not reject change streams that modify resume token');
 
-        $pipeline =  [['$project' => ['_id' => 0]]];
+        $pipeline = [['$project' => ['_id' => 0]]];
 
         $operation = new Watch($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $pipeline, $this->defaultOptions);
         $changeStream = $operation->execute($this->getPrimaryServer());
@@ -673,7 +673,7 @@ class WatchFunctionalTest extends FunctionalTestCase
     {
         $this->skipIfServerVersion('>=', '4.1.8', 'Server rejects change streams that modify resume token (SERVER-37786)');
 
-        $pipeline =  [['$project' => ['_id' => ['$literal' => 'foo']]]];
+        $pipeline = [['$project' => ['_id' => ['$literal' => 'foo']]]];
 
         $operation = new Watch($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $pipeline, $this->defaultOptions);
         $changeStream = $operation->execute($this->getPrimaryServer());
@@ -699,7 +699,7 @@ class WatchFunctionalTest extends FunctionalTestCase
     {
         $this->skipIfServerVersion('<', '4.1.8', 'Server does not reject change streams that modify resume token');
 
-        $pipeline =  [['$project' => ['_id' => ['$literal' => 'foo']]]];
+        $pipeline = [['$project' => ['_id' => ['$literal' => 'foo']]]];
 
         $operation = new Watch($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $pipeline, $this->defaultOptions);
         $changeStream = $operation->execute($this->getPrimaryServer());
@@ -1012,7 +1012,7 @@ class WatchFunctionalTest extends FunctionalTestCase
 
     public function testResumeTokenNotFoundDoesNotAdvanceKey(): void
     {
-        $pipeline =  [['$project' => ['_id' => 0]]];
+        $pipeline = [['$project' => ['_id' => 0]]];
 
         $operation = new Watch($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $pipeline, $this->defaultOptions);
         $changeStream = $operation->execute($this->getPrimaryServer());
@@ -1040,7 +1040,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         try {
             $changeStream->next();
             $this->fail('Exception for missing resume token was not thrown');
-        } catch (ResumeTokenException | ServerException) {
+        } catch (ResumeTokenException|ServerException) {
         }
 
         $this->assertFalse($changeStream->valid());
@@ -1466,7 +1466,7 @@ class WatchFunctionalTest extends FunctionalTestCase
         $this->assertEmpty($commands);
     }
 
-    private function forceChangeStreamResume(?Server $server = null): void
+    private function forceChangeStreamResume(Server|null $server = null): void
     {
         $this->configureFailPoint(
             [

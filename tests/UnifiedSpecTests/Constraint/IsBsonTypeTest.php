@@ -190,4 +190,5 @@ class SerializableObject implements Serializable
         return ['x' => 1];
     }
 }
+
 // phpcs:enable

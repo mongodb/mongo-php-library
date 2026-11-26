@@ -24,7 +24,7 @@ class RankAccumulatorTest extends PipelineTestCase
             Stage::setWindowFields(
                 partitionBy: Expression::stringFieldPath('state'),
                 sortBy: object(
-                    orderDate:Sort::Asc,
+                    orderDate: Sort::Asc,
                 ),
                 output: object(
                     rankOrderDateForState: Accumulator::rank(),

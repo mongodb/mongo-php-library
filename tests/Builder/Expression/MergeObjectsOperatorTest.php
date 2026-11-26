@@ -19,7 +19,7 @@ class MergeObjectsOperatorTest extends PipelineTestCase
         $pipeline = new Pipeline(
             Stage::lookup(
                 as: 'fromItems',
-                from: 'items',   // field in the orders collection
+                from: 'items', // field in the orders collection
                 localField: 'item', // field in the items collection
                 foreignField: 'item',
             ),

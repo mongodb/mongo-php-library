@@ -134,7 +134,7 @@ if ($released === []) {
 }
 
 echo <<<EOL
-EXTENSION_VERSION={$version}
-EXTENSION_BRANCH={$branch}
+    EXTENSION_VERSION={$version}
+    EXTENSION_BRANCH={$branch}
 
-EOL;
+    EOL;

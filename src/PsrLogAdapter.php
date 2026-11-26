@@ -47,7 +47,7 @@ final class PsrLogAdapter implements LogSubscriber
     public const DEBUG = 7;
     public const TRACE = 8;
 
-    private static ?self $instance = null;
+    private static self|null $instance = null;
 
     /** @psalm-var SplObjectStorage<LoggerInterface, null> */
     private SplObjectStorage $loggers;

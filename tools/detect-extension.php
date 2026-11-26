@@ -37,7 +37,7 @@ $version = phpversion($extension);
 
 if ($version !== false) {
     printf("Extension \"%s\" is loaded. Version: %s\n", $extension, $version);
-    exit;
+    exit();
 }
 
 printf("Extension \"%s\" is not loaded. Will attempt to scan INI files.\n", $extension);

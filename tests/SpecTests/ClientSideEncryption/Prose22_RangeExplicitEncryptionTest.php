@@ -32,9 +32,9 @@ use function is_int;
 #[Group('csfle')]
 class Prose22_RangeExplicitEncryptionTest extends FunctionalTestCase
 {
-    private ?ClientEncryption $clientEncryption = null;
-    private ?Collection $collection = null;
-    private ?Client $encryptedClient = null;
+    private ClientEncryption|null $clientEncryption = null;
+    private Collection|null $collection = null;
+    private Client|null $encryptedClient = null;
     private $key1Id;
 
     private static string $specDir = __DIR__ . '/../../specifications/source/client-side-encryption';
@@ -68,12 +68,16 @@ class Prose22_RangeExplicitEncryptionTest extends FunctionalTestCase
             'bypassQueryAnalysis' => true,
         ];
 
-        $this->encryptedClient = self::createTestClient(null, [], [
-            'autoEncryption' => $autoEncryptionOpts,
-            /* libmongocrypt caches results from listCollections. Use a new
-             * client in each test to ensure its encryptedFields is applied. */
-            'disableClientPersistence' => true,
-        ]);
+        $this->encryptedClient = self::createTestClient(
+            null,
+            [],
+            [
+                'autoEncryption' => $autoEncryptionOpts,
+                /* libmongocrypt caches results from listCollections. Use a new
+                 * client in each test to ensure its encryptedFields is applied. */
+                'disableClientPersistence' => true,
+            ],
+        );
     }
 
     public function setUpWithTypeAndRangeOpts(string $type, array $rangeOpts): void

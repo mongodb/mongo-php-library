@@ -19,15 +19,15 @@ use function property_exists;
 
 final class ExpectedResult
 {
-    private ?Matches $constraint = null;
+    private Matches|null $constraint = null;
 
     /**
      * ID of the entity yielding the result. This is mainly used to associate
      * entities with a root client for collation of observed events.
      */
-    private ?string $yieldingEntityId = null;
+    private string|null $yieldingEntityId = null;
 
-    public function __construct(stdClass $o, private EntityMap $entityMap, ?string $yieldingEntityId = null)
+    public function __construct(stdClass $o, private EntityMap $entityMap, string|null $yieldingEntityId = null)
     {
         if (property_exists($o, 'expectResult')) {
             $this->constraint = new Matches($o->expectResult, $entityMap);
@@ -36,7 +36,7 @@ final class ExpectedResult
         $this->yieldingEntityId = $yieldingEntityId;
     }
 
-    public function assert($actual, ?string $saveResultAsEntity = null): void
+    public function assert($actual, string|null $saveResultAsEntity = null): void
     {
         if ($this->constraint === null && $saveResultAsEntity === null) {
             return;
@@ -64,12 +64,12 @@ final class ExpectedResult
         }
 
         if (
-            $value instanceof BulkWriteResult ||
-            $value instanceof WriteResult ||
-            $value instanceof DeleteResult ||
-            $value instanceof InsertOneResult ||
-            $value instanceof InsertManyResult ||
-            $value instanceof UpdateResult
+            $value instanceof BulkWriteResult
+            || $value instanceof WriteResult
+            || $value instanceof DeleteResult
+            || $value instanceof InsertOneResult
+            || $value instanceof InsertManyResult
+            || $value instanceof UpdateResult
         ) {
             return self::prepareWriteResult($value);
         }

@@ -150,7 +150,7 @@ class DropIndexesFunctionalTest extends FunctionalTestCase
      * given name is found, it will be passed to the callback, which may perform
      * additional assertions.
      */
-    private function assertIndexExists($indexName, ?callable $callback = null): void
+    private function assertIndexExists($indexName, callable|null $callback = null): void
     {
         if ($callback !== null && ! is_callable($callback)) {
             throw new InvalidArgumentException('$callback is not a callable');

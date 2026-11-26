@@ -37,23 +37,23 @@ final class Cursor implements CursorInterface
     }
 
     /** @return array<TValue> */
-    public function toArray(): array
+    final public function toArray(): array
     {
     }
 
-    public function getId(): Int64
+    final public function getId(): Int64
     {
     }
 
-    public function getServer(): Server
+    final public function getServer(): Server
     {
     }
 
-    public function isDead(): bool
+    final public function isDead(): bool
     {
     }
 
-    public function setTypeMap(array $typemap): void
+    final public function setTypeMap(array $typemap): void
     {
     }
 }

@@ -15,8 +15,10 @@ class Int64Comparator extends Comparator
     public function accepts($expected, $actual): bool
     {
         // Only compare if either value is an Int64 and the other value is numeric
-        return ($expected instanceof Int64 && $this->isComparable($actual))
-            || ($actual instanceof Int64 && $this->isComparable($expected));
+        return (
+            ($expected instanceof Int64 && $this->isComparable($actual))
+                || ($actual instanceof Int64 && $this->isComparable($expected))
+        );
     }
 
     public function assertEquals($expected, $actual, $delta = 0.0, $canonicalize = false, $ignoreCase = false): void

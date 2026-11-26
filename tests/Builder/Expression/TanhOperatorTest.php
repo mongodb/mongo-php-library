@@ -18,8 +18,7 @@ class TanhOperatorTest extends PipelineTestCase
     {
         $pipeline = new Pipeline(
             Stage::addFields(
-                tanh_output:
-                Expression::tanh(
+                tanh_output: Expression::tanh(
                     Expression::degreesToRadians(
                         Expression::numberFieldPath('angle'),
                     ),

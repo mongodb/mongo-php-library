@@ -85,11 +85,11 @@ class OperatorClassGenerator extends OperatorGenerator
                 if ($argument->variadicMin > 0) {
                     $namespace->addUse(InvalidArgumentException::class);
                     $constructor->addBody(<<<PHP
-                    if (\count(\${$argument->propertyName}) < {$argument->variadicMin}) {
-                        throw new InvalidArgumentException(\sprintf('Expected at least %d values for \${$argument->propertyName}, got %d.', {$argument->variadicMin}, \count(\${$argument->propertyName})));
-                    }
+                        if (\count(\${$argument->propertyName}) < {$argument->variadicMin}) {
+                            throw new InvalidArgumentException(\sprintf('Expected at least %d values for \${$argument->propertyName}, got %d.', {$argument->variadicMin}, \count(\${$argument->propertyName})));
+                        }
 
-                    PHP);
+                        PHP);
                 }
 
                 if ($argument->variadic === VariadicType::Array) {
@@ -101,11 +101,11 @@ class OperatorClassGenerator extends OperatorGenerator
                     $namespace->addUseFunction('array_is_list');
                     $namespace->addUse(InvalidArgumentException::class);
                     $constructor->addBody(<<<PHP
-                    if (! array_is_list(\${$argument->propertyName})) {
-                        throw new InvalidArgumentException('Expected \${$argument->propertyName} arguments to be a list (array), named arguments are not supported');
-                    }
+                        if (! array_is_list(\${$argument->propertyName})) {
+                            throw new InvalidArgumentException('Expected \${$argument->propertyName} arguments to be a list (array), named arguments are not supported');
+                        }
 
-                    PHP);
+                        PHP);
                 } elseif ($argument->variadic === VariadicType::Object) {
                     $namespace->addUse(stdClass::class);
                     $property->setType(stdClass::class);
@@ -113,14 +113,14 @@ class OperatorClassGenerator extends OperatorGenerator
                     $namespace->addUseFunction('is_string');
                     $namespace->addUse(InvalidArgumentException::class);
                     $constructor->addBody(<<<PHP
-                    foreach(\${$argument->propertyName} as \$key => \$value) {
-                        if (! is_string(\$key)) {
-                            throw new InvalidArgumentException('Expected \${$argument->propertyName} arguments to be a map (object), named arguments (<name>:<value>) or array unpacking ...[\'<name>\' => <value>] must be used');
+                        foreach(\${$argument->propertyName} as \$key => \$value) {
+                            if (! is_string(\$key)) {
+                                throw new InvalidArgumentException('Expected \${$argument->propertyName} arguments to be a map (object), named arguments (<name>:<value>) or array unpacking ...[\'<name>\' => <value>] must be used');
+                            }
                         }
-                    }
 
-                    \${$argument->propertyName} = (object) \${$argument->propertyName};
-                    PHP);
+                        \${$argument->propertyName} = (object) \${$argument->propertyName};
+                        PHP);
                 }
             } else {
                 // Non-variadic arguments
@@ -140,11 +140,11 @@ class OperatorClassGenerator extends OperatorGenerator
                     $namespace->addUseFunction('str_starts_with');
                     $namespace->addUse(InvalidArgumentException::class);
                     $constructor->addBody(<<<PHP
-                    if (is_string(\${$argument->propertyName}) && ! str_starts_with(\${$argument->propertyName}, '$')) {
-                        throw new InvalidArgumentException('Argument \${$argument->propertyName} can be an expression, field paths and variable names must be prefixed by "$" or "$$".');
-                    }
+                        if (is_string(\${$argument->propertyName}) && ! str_starts_with(\${$argument->propertyName}, '$')) {
+                            throw new InvalidArgumentException('Argument \${$argument->propertyName} can be an expression, field paths and variable names must be prefixed by "$" or "$$".');
+                        }
 
-                    PHP);
+                        PHP);
                 }
 
                 // List type must be validated with array_is_list()
@@ -153,11 +153,11 @@ class OperatorClassGenerator extends OperatorGenerator
                     $namespace->addUseFunction('array_is_list');
                     $namespace->addUse(InvalidArgumentException::class);
                     $constructor->addBody(<<<PHP
-                    if (is_array(\${$argument->propertyName}) && ! array_is_list(\${$argument->propertyName})) {
-                        throw new InvalidArgumentException('Expected \${$argument->propertyName} argument to be a list, got an associative array.');
-                    }
+                        if (is_array(\${$argument->propertyName}) && ! array_is_list(\${$argument->propertyName})) {
+                            throw new InvalidArgumentException('Expected \${$argument->propertyName} argument to be a list, got an associative array.');
+                        }
 
-                    PHP);
+                        PHP);
                 }
 
                 if ($argument->minItems !== null || $argument->maxItems !== null) {
@@ -167,31 +167,31 @@ class OperatorClassGenerator extends OperatorGenerator
                     $namespace->addUse(InvalidArgumentException::class);
                     if ($argument->minItems !== null && $argument->minItems === $argument->maxItems) {
                         $constructor->addBody(<<<PHP
-                        /** @psalm-suppress RedundantCondition */
-                        if (is_countable(\${$argument->propertyName}) && count(\${$argument->propertyName}) !== {$argument->minItems}) {
-                            throw new InvalidArgumentException(sprintf('Expected exactly %d items for \${$argument->propertyName}, got %d.', {$argument->minItems}, count(\${$argument->propertyName})));
-                        }
-
-                        PHP);
-                    } else {
-                        if ($argument->minItems !== null) {
-                            $constructor->addBody(<<<PHP
                             /** @psalm-suppress RedundantCondition */
-                            if (is_countable(\${$argument->propertyName}) && count(\${$argument->propertyName}) < {$argument->minItems}) {
-                                throw new InvalidArgumentException(sprintf('Expected at least %d items for \${$argument->propertyName}, got %d.', {$argument->minItems}, count(\${$argument->propertyName})));
+                            if (is_countable(\${$argument->propertyName}) && count(\${$argument->propertyName}) !== {$argument->minItems}) {
+                                throw new InvalidArgumentException(sprintf('Expected exactly %d items for \${$argument->propertyName}, got %d.', {$argument->minItems}, count(\${$argument->propertyName})));
                             }
 
                             PHP);
+                    } else {
+                        if ($argument->minItems !== null) {
+                            $constructor->addBody(<<<PHP
+                                /** @psalm-suppress RedundantCondition */
+                                if (is_countable(\${$argument->propertyName}) && count(\${$argument->propertyName}) < {$argument->minItems}) {
+                                    throw new InvalidArgumentException(sprintf('Expected at least %d items for \${$argument->propertyName}, got %d.', {$argument->minItems}, count(\${$argument->propertyName})));
+                                }
+
+                                PHP);
                         }
 
                         if ($argument->maxItems !== null) {
                             $constructor->addBody(<<<PHP
-                            /** @psalm-suppress RedundantCondition */
-                            if (is_countable(\${$argument->propertyName}) && count(\${$argument->propertyName}) > {$argument->maxItems}) {
-                                throw new InvalidArgumentException(sprintf('Expected at most %d items for \${$argument->propertyName}, got %d.', {$argument->maxItems}, count(\${$argument->propertyName})));
-                            }
+                                /** @psalm-suppress RedundantCondition */
+                                if (is_countable(\${$argument->propertyName}) && count(\${$argument->propertyName}) > {$argument->maxItems}) {
+                                    throw new InvalidArgumentException(sprintf('Expected at most %d items for \${$argument->propertyName}, got %d.', {$argument->maxItems}, count(\${$argument->propertyName})));
+                                }
 
-                            PHP);
+                                PHP);
                         }
                     }
                 }
@@ -200,22 +200,22 @@ class OperatorClassGenerator extends OperatorGenerator
                     $namespace->addUseFunction('is_array');
                     $namespace->addUse(QueryObject::class);
                     $constructor->addBody(<<<PHP
-                    if (is_array(\${$argument->propertyName})) {
-                        \${$argument->propertyName} = QueryObject::create(\${$argument->propertyName});
-                    }
+                        if (is_array(\${$argument->propertyName})) {
+                            \${$argument->propertyName} = QueryObject::create(\${$argument->propertyName});
+                        }
 
-                    PHP);
+                        PHP);
                 }
 
                 if ($type->javascript) {
                     $namespace->addUseFunction('is_string');
                     $namespace->addUse(Javascript::class);
                     $constructor->addBody(<<<PHP
-                    if (is_string(\${$argument->propertyName})) {
-                        \${$argument->propertyName} = new Javascript(\${$argument->propertyName});
-                    }
+                        if (is_string(\${$argument->propertyName})) {
+                            \${$argument->propertyName} = new Javascript(\${$argument->propertyName});
+                        }
 
-                    PHP);
+                        PHP);
                 }
             }
 

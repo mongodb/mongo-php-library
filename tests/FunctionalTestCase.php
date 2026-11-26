@@ -78,7 +78,7 @@ abstract class FunctionalTestCase extends TestCase
         parent::tearDown();
     }
 
-    public static function createTestClient(?string $uri = null, array $options = [], array $driverOptions = []): Client
+    public static function createTestClient(string|null $uri = null, array $options = [], array $driverOptions = []): Client
     {
         return new Client(
             $uri ?? static::getUri(),
@@ -87,7 +87,7 @@ abstract class FunctionalTestCase extends TestCase
         );
     }
 
-    public static function createTestManager(?string $uri = null, array $options = [], array $driverOptions = []): Manager
+    public static function createTestManager(string|null $uri = null, array $options = [], array $driverOptions = []): Manager
     {
         return new Manager(
             $uri ?? static::getUri(),
@@ -128,7 +128,7 @@ abstract class FunctionalTestCase extends TestCase
      *
      * $databaseName defaults to TestCase::getDatabaseName() if unspecified.
      */
-    protected function assertCollectionDoesNotExist(string $collectionName, ?string $databaseName = null): void
+    protected function assertCollectionDoesNotExist(string $collectionName, string|null $databaseName = null): void
     {
         $databaseName ??= $this->getDatabaseName();
 
@@ -156,7 +156,7 @@ abstract class FunctionalTestCase extends TestCase
      * the given name is found, it will be passed to the callback, which may
      * perform additional assertions.
      */
-    protected function assertCollectionExists(string $collectionName, ?string $databaseName = null, ?callable $callback = null): void
+    protected function assertCollectionExists(string $collectionName, string|null $databaseName = null, callable|null $callback = null): void
     {
         $databaseName ??= $this->getDatabaseName();
 
@@ -207,7 +207,7 @@ abstract class FunctionalTestCase extends TestCase
      * @param array|stdClass $command configureFailPoint command document
      * @throws InvalidArgumentException if $command is not a configureFailPoint command
      */
-    public function configureFailPoint(array|stdClass $command, ?Server $server = null): void
+    public function configureFailPoint(array|stdClass $command, Server|null $server = null): void
     {
         if (! $this->isFailCommandEnabled()) {
             $this->markTestSkipped('The enableTestCommands parameter is not enabled.');
@@ -234,7 +234,7 @@ abstract class FunctionalTestCase extends TestCase
         $this->configuredFailPoints[] = [$command->configureFailPoint, $failPointServer];
     }
 
-    public static function getModuleInfo(string $row): ?string
+    public static function getModuleInfo(string $row): string|null
     {
         ob_start();
         phpinfo(INFO_MODULES);
@@ -308,7 +308,7 @@ abstract class FunctionalTestCase extends TestCase
         $this->collectionsToCleanup = [];
     }
 
-    protected function getFeatureCompatibilityVersion(?ReadPreference $readPreference = null)
+    protected function getFeatureCompatibilityVersion(ReadPreference|null $readPreference = null)
     {
         if ($this->isShardedCluster()) {
             return $this->getServerVersion($readPreference);
@@ -335,13 +335,15 @@ abstract class FunctionalTestCase extends TestCase
         return $this->manager->selectServer();
     }
 
-    protected function getServerVersion(?ReadPreference $readPreference = null)
+    protected function getServerVersion(ReadPreference|null $readPreference = null)
     {
-        $buildInfo = $this->manager->executeCommand(
-            $this->getDatabaseName(),
-            new Command(['buildInfo' => 1]),
-            ['readPreference' => $readPreference ?: new ReadPreference(ReadPreference::PRIMARY)],
-        )->toArray()[0];
+        $buildInfo = $this->manager
+            ->executeCommand(
+                $this->getDatabaseName(),
+                new Command(['buildInfo' => 1]),
+                ['readPreference' => $readPreference ?: new ReadPreference(ReadPreference::PRIMARY)],
+            )
+            ->toArray()[0];
 
         if (isset($buildInfo->version) && is_string($buildInfo->version)) {
             return preg_replace('#^(\d+\.\d+\.\d+).*$#', '\1', $buildInfo->version);
@@ -350,7 +352,7 @@ abstract class FunctionalTestCase extends TestCase
         throw new UnexpectedValueException('Could not determine server version');
     }
 
-    protected function getServerStorageEngine(?ReadPreference $readPreference = null)
+    protected function getServerStorageEngine(ReadPreference|null $readPreference = null)
     {
         $cursor = $this->manager->executeCommand(
             $this->getDatabaseName(),
@@ -423,7 +425,7 @@ abstract class FunctionalTestCase extends TestCase
         return false;
     }
 
-    protected function skipIfServerVersion(string $operator, string $version, ?string $message = null): void
+    protected function skipIfServerVersion(string $operator, string $version, string|null $message = null): void
     {
         if (version_compare($this->getServerVersion(), $version, $operator)) {
             $this->markTestSkipped($message ?? sprintf('Server version is %s %s', $operator, $version));
@@ -509,10 +511,13 @@ abstract class FunctionalTestCase extends TestCase
 
     protected function isEnterprise(): bool
     {
-        $buildInfo = $this->getPrimaryServer()->executeCommand(
-            $this->getDatabaseName(),
-            new Command(['buildInfo' => 1]),
-        )->toArray()[0];
+        $buildInfo = $this
+            ->getPrimaryServer()
+            ->executeCommand(
+                $this->getDatabaseName(),
+                new Command(['buildInfo' => 1]),
+            )
+            ->toArray()[0];
 
         if (isset($buildInfo->modules) && is_array($buildInfo->modules)) {
             return in_array('enterprise', $buildInfo->modules);

@@ -217,7 +217,7 @@ class FindAndModifyFunctionalTest extends FunctionalTestCase
     }
 
     #[DataProvider('provideTypeMapOptionsAndExpectedDocument')]
-    public function testTypeMapOption(?array $typeMap, $expectedDocument): void
+    public function testTypeMapOption(array|null $typeMap, $expectedDocument): void
     {
         $this->createFixtures(1);
 

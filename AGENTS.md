@@ -28,9 +28,8 @@ top priorities.
 
 - PHP library distributed via Composer, with `declare(strict_types=1)` and full type declarations throughout.
 - Testing: PHPUnit (`phpunit/phpunit`), installed as a direct dev dependency — there is no Symfony PHPUnit Bridge.
-- Static analysis: Psalm, level 1, with `psalm-baseline.xml` covering pre-existing issues. Fix new errors rather than baselining them.
-- Coding standards: PHP_CodeSniffer (`phpcs.xml.dist`).
-- Refactoring: Rector (`rector.php`).
+- Static analysis, linting, and formatting: Mago (`mago.toml`), installed as a Composer dev dependency and pinned to a tested version.
+- `mago-analysis-baseline.toml` and `mago-lint-baseline.toml` cover pre-existing issues. Fix new errors rather than baselining them.
 
 ## Project Structure
 
@@ -46,11 +45,11 @@ top priorities.
 composer update              # install dependencies and initialize the submodules
 
 vendor/bin/phpunit           # run the test suite
-vendor/bin/phpcs             # coding standards
-vendor/bin/phpcbf            # auto-fix coding-standard violations
-vendor/bin/psalm             # static analysis
-vendor/bin/rector --dry-run  # preview refactors
-vendor/bin/rector            # apply refactors
+vendor/bin/mago fmt --check  # check formatting
+vendor/bin/mago fmt          # format code
+vendor/bin/mago lint         # lint code
+vendor/bin/mago lint --fix   # apply safe lint fixes
+vendor/bin/mago analyze      # static analysis
 ```
 
 Call the `vendor/bin/` binaries directly rather than the `composer run` aliases, so
@@ -90,10 +89,15 @@ you can pass each tool's own options. Run a single test file or filter with, e.g
 - Don't add native parameter or return types to **existing** public or protected
   methods in `src/` — those signatures are covered by the BC promise, and adding a
   type breaks downstream overrides that omit it (e.g. `Client::getManager()`).
-  `phpcs.xml.dist` exempts `src/` from the mandatory-native-return-type rule for this
-  reason; new code and `tests/` do require native types.
+  Keep existing signatures intact when addressing Mago diagnostics; new code and
+  `tests/` do require native types.
 - Prefer `$array['key'] ?? $default` over `isset()` for default values.
-- Run `vendor/bin/phpcbf` before committing, then verify with `vendor/bin/phpcs`.
+- Match the project's formatting conventions: nullable types are written as
+  `string|null` rather than `?string`, and wrapped binary expressions start the
+  continuation line with the operator.
+- Run `vendor/bin/mago fmt` before committing, then verify with `composer run checks`.
+- Generated Builder code and pipeline fixtures are excluded from formatting. Edit
+  their generator instead of formatting generated files.
 - `.github/copilot-instructions.md` documents the review expectations for PHP
   version, typing, and BSON handling.
 

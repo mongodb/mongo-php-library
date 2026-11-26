@@ -74,7 +74,7 @@ final class UnifiedTestRunner
 
     private bool $allowKillAllSessions = true;
 
-    private ?EntityMap $entityMap = null;
+    private EntityMap|null $entityMap = null;
 
     /** @var callable(EntityMap):void */
     private $entityMapObserver;
@@ -165,7 +165,7 @@ final class UnifiedTestRunner
         gc_collect_cycles();
     }
 
-    private function doTestCase(stdClass $test, string $schemaVersion, ?array $runOnRequirements = null, ?array $createEntities = null, ?array $initialData = null): void
+    private function doTestCase(stdClass $test, string $schemaVersion, array|null $runOnRequirements = null, array|null $createEntities = null, array|null $initialData = null): void
     {
         if (! $this->isSchemaVersionSupported($schemaVersion)) {
             Assert::markTestIncomplete(sprintf('Test format schema version "%s" is not supported', $schemaVersion));
@@ -445,14 +445,16 @@ final class UnifiedTestRunner
      * @param list<stdClass>      $operations
      * @param list<stdClass>|null $createEntities
      */
-    private function isAdvanceClusterTimeNeeded(array $operations, ?array $createEntities = null): bool
+    private function isAdvanceClusterTimeNeeded(array $operations, array|null $createEntities = null): bool
     {
         if (! in_array($this->getPrimaryServer()->getType(), [Server::TYPE_MONGOS, Server::TYPE_LOAD_BALANCER], true)) {
             return false;
         }
 
-        return $this->isAdvanceClusterTimeNeededForOperations($operations)
-            || $this->isAdvanceClusterTimeNeededForEntities($createEntities ?? []);
+        return (
+            $this->isAdvanceClusterTimeNeededForOperations($operations)
+                || $this->isAdvanceClusterTimeNeededForEntities($createEntities ?? [])
+        );
     }
 
     /** @param list<stdClass> $operations */
@@ -464,8 +466,8 @@ final class UnifiedTestRunner
                 case 'withTransaction':
                     return true;
 
-                /* Entities may also be created by a testRunner.createEntities
-                 * operation, so they must be inspected here as well. */
+                    /* Entities may also be created by a testRunner.createEntities
+                     * operation, so they must be inspected here as well. */
                 case 'createEntities':
                     if ($this->isAdvanceClusterTimeNeededForEntities($operation->arguments->entities ?? [])) {
                         return true;
@@ -493,11 +495,12 @@ final class UnifiedTestRunner
                 return true;
             }
 
-            $readConcernLevel = $entity->collection->collectionOptions->readConcern->level
-                ?? $entity->database->databaseOptions->readConcern->level
-                ?? $entity->bucket->bucketOptions->readConcern->level
-                ?? $entity->client->uriOptions->readConcernLevel
-                ?? null;
+            $readConcernLevel =
+                $entity->collection->collectionOptions->readConcern->level
+                    ?? $entity->database->databaseOptions->readConcern->level
+                    ?? $entity->bucket->bucketOptions->readConcern->level
+                    ?? $entity->client->uriOptions->readConcernLevel
+                    ?? null;
 
             if ($readConcernLevel === ReadConcern::SNAPSHOT) {
                 return true;

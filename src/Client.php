@@ -139,7 +139,7 @@ class Client implements Stringable
      * @throws DriverInvalidArgumentException for parameter/option parsing errors in the driver
      * @throws DriverRuntimeException for other driver errors (e.g. connection errors)
      */
-    public function __construct(?string $uri = null, array $uriOptions = [], array $driverOptions = [])
+    public function __construct(string|null $uri = null, array $uriOptions = [], array $driverOptions = [])
     {
         $this->driverOptions = DriverOptions::fromArray($driverOptions);
 

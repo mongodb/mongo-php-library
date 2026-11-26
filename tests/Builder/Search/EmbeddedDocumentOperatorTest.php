@@ -24,21 +24,20 @@ class EmbeddedDocumentOperatorTest extends PipelineTestCase
             Stage::search(
                 Search::embeddedDocument(
                     path: 'items',
-                    operator:
-                        Search::compound(
-                            must: [
-                                Search::text(
-                                    path: 'items.tags',
-                                    query: 'school',
-                                ),
-                            ],
-                            should: [
-                                Search::text(
-                                    path: 'items.name',
-                                    query: 'backpack',
-                                ),
-                            ],
-                        ),
+                    operator: Search::compound(
+                        must: [
+                            Search::text(
+                                path: 'items.tags',
+                                query: 'school',
+                            ),
+                        ],
+                        should: [
+                            Search::text(
+                                path: 'items.name',
+                                query: 'backpack',
+                            ),
+                        ],
+                    ),
                     score: object(
                         embedded: object(
                             aggregate: 'mean',
@@ -101,11 +100,10 @@ class EmbeddedDocumentOperatorTest extends PipelineTestCase
             Stage::search(
                 Search::embeddedDocument(
                     path: 'items',
-                    operator:
-                        Search::text(
-                            path: 'items.name',
-                            query: 'laptop',
-                        ),
+                    operator: Search::text(
+                        path: 'items.name',
+                        query: 'laptop',
+                    ),
                 ),
                 sort: ['items.tags' => Sort::Asc],
             ),
@@ -129,22 +127,21 @@ class EmbeddedDocumentOperatorTest extends PipelineTestCase
             Stage::search(
                 Search::embeddedDocument(
                     path: 'items',
-                    operator:
-                        Search::compound(
-                            must: [
-                                Search::range(
-                                    path: 'items.quantity',
-                                    gt: 2,
-                                ),
-                                Search::exists(
-                                    path: 'items.price',
-                                ),
-                                Search::text(
-                                    path: 'items.tags',
-                                    query: 'school',
-                                ),
-                            ],
-                        ),
+                    operator: Search::compound(
+                        must: [
+                            Search::range(
+                                path: 'items.quantity',
+                                gt: 2,
+                            ),
+                            Search::exists(
+                                path: 'items.price',
+                            ),
+                            Search::text(
+                                path: 'items.tags',
+                                query: 'school',
+                            ),
+                        ],
+                    ),
                 ),
             ),
             Stage::limit(2),

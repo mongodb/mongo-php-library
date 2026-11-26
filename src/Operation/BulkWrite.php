@@ -53,11 +53,11 @@ use function sprintf;
 final class BulkWrite
 {
     public const DELETE_MANY = 'deleteMany';
-    public const DELETE_ONE  = 'deleteOne';
-    public const INSERT_ONE  = 'insertOne';
+    public const DELETE_ONE = 'deleteOne';
+    public const INSERT_ONE = 'insertOne';
     public const REPLACE_ONE = 'replaceOne';
     public const UPDATE_MANY = 'updateMany';
-    public const UPDATE_ONE  = 'updateOne';
+    public const UPDATE_ONE = 'updateOne';
 
     /** @psalm-var list<OperationShape> */
     private array $operations;
@@ -288,7 +288,7 @@ final class BulkWrite
      * @psalm-param list<OperationShape> $operations
      * @psalm-return list<OperationShape>
      */
-    private function validateOperations(array $operations, ?DocumentCodec $codec, Encoder $builderEncoder): array
+    private function validateOperations(array $operations, DocumentCodec|null $codec, Encoder $builderEncoder): array
     {
         foreach ($operations as $i => &$operation) {
             if (! is_array($operation)) {
@@ -330,7 +330,7 @@ final class BulkWrite
                         throw InvalidArgumentException::invalidType(sprintf('$operations[%d]["%s"][1]', $i, $type), $args[1], 'array');
                     }
 
-                    $args[1]['limit'] = ($type === self::DELETE_ONE ? 1 : 0);
+                    $args[1]['limit'] = $type === self::DELETE_ONE ? 1 : 0;
 
                     if (isset($args[1]['collation']) && ! is_document($args[1]['collation'])) {
                         throw InvalidArgumentException::expectedDocumentType(sprintf('$operations[%d]["%s"][1]["collation"]', $i, $type), $args[1]['collation']);
@@ -413,7 +413,7 @@ final class BulkWrite
                         throw InvalidArgumentException::invalidType(sprintf('$operations[%d]["%s"][2]', $i, $type), $args[2], 'array');
                     }
 
-                    $args[2]['multi'] = ($type === self::UPDATE_MANY);
+                    $args[2]['multi'] = $type === self::UPDATE_MANY;
                     $args[2] += ['upsert' => false];
 
                     if (isset($args[2]['arrayFilters']) && ! is_array($args[2]['arrayFilters'])) {

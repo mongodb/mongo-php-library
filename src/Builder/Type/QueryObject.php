@@ -46,11 +46,14 @@ final class QueryObject implements QueryInterface
         // If the first element is an array and not an operator, we assume variadic arguments were not used.
         // An empty array is unwrapped as well, so that it results in an empty query instead of a "0" field.
         if (
-            ! $isFieldMap &&
-            count($queriesOrArrayOfQueries) === 1 &&
-            isset($queriesOrArrayOfQueries[0]) &&
-            is_array($queriesOrArrayOfQueries[0]) &&
-            (count($queriesOrArrayOfQueries[0]) === 0 || ! str_starts_with((string) array_key_first($queriesOrArrayOfQueries[0]), '$'))
+            ! $isFieldMap
+            && count($queriesOrArrayOfQueries) === 1
+            && isset($queriesOrArrayOfQueries[0])
+            && is_array($queriesOrArrayOfQueries[0])
+            && (
+                count($queriesOrArrayOfQueries[0]) === 0
+                || ! str_starts_with((string) array_key_first($queriesOrArrayOfQueries[0]), '$')
+            )
         ) {
             $queriesOrArrayOfQueries = $queriesOrArrayOfQueries[0];
             $isFieldMap = true;

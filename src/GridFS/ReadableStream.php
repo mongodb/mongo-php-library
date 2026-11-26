@@ -39,7 +39,7 @@ use function substr;
  */
 final class ReadableStream
 {
-    private ?string $buffer = null;
+    private string|null $buffer = null;
 
     private int $bufferOffset = 0;
 
@@ -47,7 +47,7 @@ final class ReadableStream
 
     private int $chunkOffset = 0;
 
-    private ?CursorInterface $chunksIterator = null;
+    private CursorInterface|null $chunksIterator = null;
 
     private int $expectedLastChunkSize = 0;
 

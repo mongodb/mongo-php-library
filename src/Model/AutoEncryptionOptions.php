@@ -136,7 +136,7 @@ final class AutoEncryptionOptions
     private const KEY_KMS_PROVIDERS = 'kmsProviders';
 
     private function __construct(
-        private readonly ?Manager $keyVaultClient,
+        private readonly Manager|null $keyVaultClient,
         private readonly array|stdClass|null $kmsProviders,
         private readonly array $miscOptions,
     ) {

@@ -183,7 +183,7 @@ final class InsertMany
      * @param list<object|array> $documents
      * @return list<object|array>
      */
-    private function validateDocuments(array $documents, ?DocumentCodec $codec): array
+    private function validateDocuments(array $documents, DocumentCodec|null $codec): array
     {
         if (empty($documents)) {
             throw new InvalidArgumentException('$documents is empty');

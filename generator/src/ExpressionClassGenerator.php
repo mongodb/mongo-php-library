@@ -58,7 +58,8 @@ class ExpressionClassGenerator extends AbstractGenerator
 
             // Replace with promoted property in PHP 8.1
             $propertyType = Type::union(...$types);
-            $class->addProperty('name')
+            $class
+                ->addProperty('name')
                 ->setType($propertyType)
                 ->setReadOnly()
                 ->setPublic();
@@ -70,11 +71,11 @@ class ExpressionClassGenerator extends AbstractGenerator
             $namespace->addUseFunction('sprintf');
             $namespace->addUseFunction('str_starts_with');
             $constructor->addBody(<<<PHP
-            if (str_starts_with(\$name, '$')) {
-                throw new InvalidArgumentException(sprintf('Name cannot start with a dollar sign: "%s"', \$name));
-            }
+                if (str_starts_with(\$name, '$')) {
+                    throw new InvalidArgumentException(sprintf('Name cannot start with a dollar sign: "%s"', \$name));
+                }
 
-            PHP);
+                PHP);
 
             $constructor->addBody('$this->name = $name;');
         } elseif ($definition->generate === PhpObject::PhpInterface) {

@@ -47,7 +47,7 @@ class DocumentsMatchConstraint extends Constraint
 
     private BSONArray|BSONDocument $value;
 
-    private ?ComparisonFailure $lastFailure = null;
+    private ComparisonFailure|null $lastFailure = null;
 
     private Factory $comparatorFactory;
 
@@ -63,7 +63,7 @@ class DocumentsMatchConstraint extends Constraint
         $this->comparatorFactory = Factory::getInstance();
     }
 
-    public function evaluate($other, string $description = '', bool $returnResult = false): ?bool
+    public function evaluate($other, string $description = '', bool $returnResult = false): bool|null
     {
         /* TODO: If ignoreExtraKeys and sortKeys are both false, then we may be
          * able to skip preparation, convert both documents to extended JSON,
@@ -144,8 +144,14 @@ class DocumentsMatchConstraint extends Constraint
             }
 
             if (
-                ($expectedValue instanceof BSONArray && $actualValue instanceof BSONArray) ||
-                ($expectedValue instanceof BSONDocument && $actualValue instanceof BSONDocument)
+                (
+                    $expectedValue instanceof BSONArray
+                    && $actualValue instanceof BSONArray
+                )
+                || (
+                    $expectedValue instanceof BSONDocument
+                    && $actualValue instanceof BSONDocument
+                )
             ) {
                 $this->assertEquals($expectedValue, $actualValue, $this->ignoreExtraKeysInEmbedded, $keyPrefix . $key . '.');
                 continue;

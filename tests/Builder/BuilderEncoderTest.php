@@ -171,7 +171,7 @@ class BuilderEncoderTest extends TestCase
                     ...$limit,
                     input: Expression::arrayFieldPath('items'),
                     cond: Expression::gte(Expression::variable('item.price'), 100),
-                    as:'item',
+                    as: 'item',
                 ),
             ),
         );

@@ -133,6 +133,7 @@ class CreateIndexesFunctionalTest extends FunctionalTestCase
             'Serializable' => [fn ($key) => new BSONDocument($key)],
             'Document' => [fn ($key) => Document::fromPHP($key)],
         ];
+
         // phpcs:enable
     }
 
@@ -237,7 +238,7 @@ class CreateIndexesFunctionalTest extends FunctionalTestCase
      * given name is found, it will be passed to the callback, which may perform
      * additional assertions.
      */
-    private function assertIndexExists(string $indexName, ?callable $callback = null): void
+    private function assertIndexExists(string $indexName, callable|null $callback = null): void
     {
         if ($callback !== null && ! is_callable($callback)) {
             throw new InvalidArgumentException('$callback is not a callable');

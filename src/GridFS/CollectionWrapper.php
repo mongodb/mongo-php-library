@@ -99,7 +99,7 @@ final class CollectionWrapper
      * @return int|null Number of deleted files (i.e. 0 or 1), or null if the
      *                   write was not acknowledged
      */
-    public function deleteFileAndChunksById(mixed $id): ?int
+    public function deleteFileAndChunksById(mixed $id): int|null
     {
         $result = $this->filesCollection->deleteOne(['_id' => ['$eq' => $id]]);
         $this->chunksCollection->deleteMany(['files_id' => ['$eq' => $id]]);
@@ -154,7 +154,7 @@ final class CollectionWrapper
      * @see Bucket::downloadToStreamByName()
      * @see Bucket::openDownloadStreamByName()
      */
-    public function findFileByFilenameAndRevision(string $filename, int $revision): ?object
+    public function findFileByFilenameAndRevision(string $filename, int $revision): object|null
     {
         if ($revision < 0) {
             $skip = abs($revision) - 1;
@@ -180,7 +180,7 @@ final class CollectionWrapper
     /**
      * Finds a GridFS file document for a given ID.
      */
-    public function findFileById(mixed $id): ?object
+    public function findFileById(mixed $id): object|null
     {
         $file = $this->filesCollection->findOne(
             ['_id' => ['$eq' => $id]],
@@ -269,10 +269,12 @@ final class CollectionWrapper
      */
     public function updateFilenameForFilename(string $filename, string $newFilename): int
     {
-        return $this->filesCollection->updateMany(
-            ['filename' => $filename],
-            ['$set' => ['filename' => $newFilename]],
-        )->getMatchedCount();
+        return $this->filesCollection
+            ->updateMany(
+                ['filename' => $filename],
+                ['$set' => ['filename' => $newFilename]],
+            )
+            ->getMatchedCount();
     }
 
     /**
@@ -351,7 +353,7 @@ final class CollectionWrapper
         $iterator->attachIterator(new ArrayIterator($actualKeys));
 
         foreach ($iterator as $key => $value) {
-            [$expectedKey, $actualKey]     = $key;
+            [$expectedKey, $actualKey] = $key;
             [$expectedValue, $actualValue] = $value;
 
             if ($expectedKey !== $actualKey) {

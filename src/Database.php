@@ -229,8 +229,8 @@ class Database implements Stringable
          * A read concern is also not compatible with transactions.
          */
         if (
-            ! isset($options['readConcern']) &&
-            ! is_in_transaction($options)
+            ! isset($options['readConcern'])
+            && ! is_in_transaction($options)
         ) {
             $options['readConcern'] = $this->readConcern;
         }
@@ -323,7 +323,7 @@ class Database implements Stringable
      * @throws CreateEncryptedCollectionException for any errors creating data keys or creating the collection
      * @throws UnsupportedException if Queryable Encryption is not supported by the selected server
      */
-    public function createEncryptedCollection(string $collectionName, ClientEncryption $clientEncryption, string $kmsProvider, ?array $masterKey, array $options): array
+    public function createEncryptedCollection(string $collectionName, ClientEncryption $clientEncryption, string $kmsProvider, array|null $masterKey, array $options): array
     {
         if (! isset($options['writeConcern']) && ! is_in_transaction($options)) {
             $options['writeConcern'] = $this->writeConcern;
@@ -559,7 +559,7 @@ class Database implements Stringable
      * @throws InvalidArgumentException for parameter/option parsing errors
      * @throws DriverRuntimeException for other driver errors (e.g. connection errors)
      */
-    public function renameCollection(string $fromCollectionName, string $toCollectionName, ?string $toDatabaseName = null, array $options = []): void
+    public function renameCollection(string $fromCollectionName, string $toCollectionName, string|null $toDatabaseName = null, array $options = []): void
     {
         $toDatabaseName ??= $this->databaseName;
 

@@ -1,0 +1,481 @@
+variant = "loose"
+
+[[issues]]
+file = "benchmark/src/BSON/DocumentBench.php"
+code = "block-statement"
+message = "`foreach` statement should use a block body."
+count = 3
+
+[[issues]]
+file = "benchmark/src/BSON/DocumentBench.php"
+code = "no-empty-loop"
+message = "Loop body is empty."
+count = 3
+
+[[issues]]
+file = "benchmark/src/BSON/PackedArrayBench.php"
+code = "block-statement"
+message = "`foreach` statement should use a block body."
+count = 3
+
+[[issues]]
+file = "benchmark/src/BSON/PackedArrayBench.php"
+code = "no-empty-loop"
+message = "Loop body is empty."
+count = 3
+
+[[issues]]
+file = "benchmark/src/DriverBench/MultiDocBench.php"
+code = "block-statement"
+message = "`foreach` statement should use a block body."
+count = 1
+
+[[issues]]
+file = "benchmark/src/DriverBench/MultiDocBench.php"
+code = "no-empty-loop"
+message = "Loop body is empty."
+count = 1
+
+[[issues]]
+file = "benchmark/src/Extension/EvergreenReport.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "examples/atlas_search.php"
+code = "ambiguous-constant-access"
+message = "Ambiguous constant access detected."
+count = 1
+
+[[issues]]
+file = "examples/persistable.php"
+code = "no-debug-symbols"
+message = "Do not commit debug functions."
+count = 1
+
+[[issues]]
+file = "examples/typemap.php"
+code = "no-debug-symbols"
+message = "Do not commit debug functions."
+count = 1
+
+[[issues]]
+file = "generator/src/AbstractGenerator.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "src/Builder/Encoder/OperatorEncoder.php"
+code = "loop-does-not-iterate"
+message = "Loop is unconditionally terminated and will not iterate."
+count = 1
+
+[[issues]]
+file = "src/Command/ListCollections.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Command/ListDatabases.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Exception/SearchNotSupportedException.php"
+code = "no-duplicate-match-arm"
+message = "This `match` arm has the same result as an earlier arm."
+count = 3
+
+[[issues]]
+file = "src/GridFS/Bucket.php"
+code = "combine-consecutive-issets"
+message = "Consecutive isset calls can be combined."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_close` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_eof` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_open` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_read` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_seek` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_stat` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_tell` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `stream_write` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "method-name"
+message = "Method name `url_stat` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "valid-docblock"
+message = "Unexpected token in PHPDoc type"
+count = 1
+
+[[issues]]
+file = "src/Model/ChangeStreamIterator.php"
+code = "no-redundant-final"
+message = "The `final` modifier on method `commandFailed` is redundant as the class is already final."
+count = 1
+
+[[issues]]
+file = "src/Model/ChangeStreamIterator.php"
+code = "no-redundant-final"
+message = "The `final` modifier on method `commandStarted` is redundant as the class is already final."
+count = 1
+
+[[issues]]
+file = "src/Model/ChangeStreamIterator.php"
+code = "no-redundant-final"
+message = "The `final` modifier on method `commandSucceeded` is redundant as the class is already final."
+count = 1
+
+[[issues]]
+file = "src/Model/CollectionInfo.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Model/DriverOptions.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Model/IndexInfo.php"
+code = "method-name"
+message = "Method name `is2dSphere` should be in camel case."
+count = 1
+
+[[issues]]
+file = "src/Model/IndexInfo.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 2
+
+[[issues]]
+file = "src/Operation/Aggregate.php"
+code = "combine-consecutive-issets"
+message = "Consecutive isset calls can be combined."
+count = 1
+
+[[issues]]
+file = "src/Operation/BulkWrite.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Operation/CreateIndexes.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Operation/Find.php"
+code = "combine-consecutive-issets"
+message = "Consecutive isset calls can be combined."
+count = 1
+
+[[issues]]
+file = "src/Operation/Find.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Operation/FindAndModify.php"
+code = "combine-consecutive-issets"
+message = "Consecutive isset calls can be combined."
+count = 1
+
+[[issues]]
+file = "src/Operation/InsertMany.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Operation/ModifyCollection.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "src/Operation/Watch.php"
+code = "combine-consecutive-issets"
+message = "Consecutive isset calls can be combined."
+count = 1
+
+[[issues]]
+file = "src/Operation/Watch.php"
+code = "no-redundant-final"
+message = "The `final` modifier on method `commandFailed` is redundant as the class is already final."
+count = 1
+
+[[issues]]
+file = "src/Operation/Watch.php"
+code = "no-redundant-final"
+message = "The `final` modifier on method `commandStarted` is redundant as the class is already final."
+count = 1
+
+[[issues]]
+file = "src/Operation/Watch.php"
+code = "no-redundant-final"
+message = "The `final` modifier on method `commandSucceeded` is redundant as the class is already final."
+count = 1
+
+[[issues]]
+file = "src/UpdateResult.php"
+code = "loop-does-not-iterate"
+message = "Loop is unconditionally terminated and will not iterate."
+count = 1
+
+[[issues]]
+file = "src/functions.php"
+code = "loop-does-not-iterate"
+message = "Loop is unconditionally terminated and will not iterate."
+count = 1
+
+[[issues]]
+file = "tests/Collection/CollectionFunctionalTest.php"
+code = "use-specific-assertions"
+message = "Use `assertTrue` instead of `assertSame` for clearer test assertions."
+count = 2
+
+[[issues]]
+file = "tests/Database/DatabaseFunctionalTest.php"
+code = "use-specific-assertions"
+message = "Use `assertTrue` instead of `assertSame` for clearer test assertions."
+count = 2
+
+[[issues]]
+file = "tests/DocumentationExamplesTest.php"
+code = "no-debug-symbols"
+message = "Do not commit debug functions."
+count = 2
+
+[[issues]]
+file = "tests/DocumentationExamplesTest.php"
+code = "no-fully-qualified-global-class-like"
+message = "Fully-qualified class-like reference detected."
+count = 44
+
+[[issues]]
+file = "tests/DocumentationExamplesTest.php"
+code = "no-fully-qualified-global-class-like"
+message = "Fully-qualified class-like reference is already in scope."
+count = 20
+
+[[issues]]
+file = "tests/DocumentationExamplesTest.php"
+code = "no-fully-qualified-global-function"
+message = "Fully-qualified function call detected."
+count = 1
+
+[[issues]]
+file = "tests/FunctionalTestCase.php"
+code = "no-debug-symbols"
+message = "Do not commit debug functions."
+count = 1
+
+[[issues]]
+file = "tests/FunctionalTestCase.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "tests/FunctionalTestCase.php"
+code = "require-preg-quote-delimiter"
+message = "Missing delimiter argument in `preg_quote()` call"
+count = 1
+
+[[issues]]
+file = "tests/FunctionalTestCase.php"
+code = "valid-docblock"
+message = "Unexpected token in PHPDoc type"
+count = 1
+
+[[issues]]
+file = "tests/Functions/GetEncryptedFieldsFromServerFunctionalTest.php"
+code = "require-preg-quote-delimiter"
+message = "Missing delimiter argument in `preg_quote()` call"
+count = 1
+
+[[issues]]
+file = "tests/GridFS/StreamWrapperFunctionalTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 6
+
+[[issues]]
+file = "tests/Model/ChangeStreamIteratorTest.php"
+code = "no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 17
+
+[[issues]]
+file = "tests/Model/IndexInfoFunctionalTest.php"
+code = "method-name"
+message = "Method name `testIs2dSphere` should be in camel case."
+count = 1
+
+[[issues]]
+file = "tests/Model/IndexInfoTest.php"
+code = "method-name"
+message = "Method name `testIs2dSphere` should be in camel case."
+count = 1
+
+[[issues]]
+file = "tests/SpecTests/ClientSideEncryption/FunctionalTestCase.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 3
+
+[[issues]]
+file = "tests/SpecTests/ClientSideEncryptionSpecTest.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 4
+
+[[issues]]
+file = "tests/SpecTests/ClientSideEncryptionSpecTest.php"
+code = "no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 1
+
+[[issues]]
+file = "tests/SpecTests/Context.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 5
+
+[[issues]]
+file = "tests/SpecTests/ErrorExpectation.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 2
+
+[[issues]]
+file = "tests/SpecTests/FunctionalTestCase.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "tests/SpecTests/PrimaryStepDownSpecTest.php"
+code = "no-redundant-isset"
+message = "Redundant `isset` argument(s) detected."
+count = 1
+
+[[issues]]
+file = "tests/UnifiedSpecTests/CollectionData.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 3
+
+[[issues]]
+file = "tests/UnifiedSpecTests/Constraint/IsBsonType.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "tests/UnifiedSpecTests/Constraint/IsBsonTypeTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `SerializableArray` but class `IsBsonTypeTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/UnifiedSpecTests/Constraint/IsBsonTypeTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `SerializableObject` but class `IsBsonTypeTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/UnifiedSpecTests/Constraint/Matches.php"
+code = "loop-does-not-iterate"
+message = "Loop is unconditionally terminated and will not iterate."
+count = 1
+
+[[issues]]
+file = "tests/UnifiedSpecTests/Constraint/Matches.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 5
+
+[[issues]]
+file = "tests/UnifiedSpecTests/Context.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "tests/UnifiedSpecTests/ExpectedError.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 2
+
+[[issues]]
+file = "tests/UnifiedSpecTests/UnifiedTestRunner.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 1
+
+[[issues]]
+file = "tools/detect-extension.php"
+code = "no-empty"
+message = "Use of the `empty` construct."
+count = 2

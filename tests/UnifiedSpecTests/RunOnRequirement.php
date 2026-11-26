@@ -31,19 +31,19 @@ class RunOnRequirement
 
     public const VERSION_PATTERN = '/^[0-9]+(\\.[0-9]+){1,2}$/';
 
-    private ?string $minServerVersion = null;
+    private string|null $minServerVersion = null;
 
-    private ?string $maxServerVersion = null;
+    private string|null $maxServerVersion = null;
 
-    private ?array $topologies = null;
+    private array|null $topologies = null;
 
-    private ?stdClass $serverParameters = null;
+    private stdClass|null $serverParameters = null;
 
-    private ?bool $auth = null;
+    private bool|null $auth = null;
 
-    private ?string $serverless = null;
+    private string|null $serverless = null;
 
-    private ?bool $csfle = null;
+    private bool|null $csfle = null;
 
     private static array $supportedTopologies = [
         self::TOPOLOGY_SINGLE,

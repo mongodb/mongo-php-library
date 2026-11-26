@@ -39,7 +39,7 @@ final class ClientBulkWrite
         private readonly string $namespace,
         /** @psalm-var Encoder<array|stdClass|Document|PackedArray, mixed> */
         private readonly Encoder $builderEncoder,
-        private readonly ?DocumentCodec $codec,
+        private readonly DocumentCodec|null $codec,
     ) {
     }
 

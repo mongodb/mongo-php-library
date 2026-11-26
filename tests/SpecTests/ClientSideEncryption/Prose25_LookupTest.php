@@ -56,12 +56,16 @@ class Prose25_LookupTest extends FunctionalTestCase
             'kmsProviders' => ['local' => ['key' => new Binary(base64_decode(self::LOCAL_MASTERKEY))]],
         ];
 
-        return self::createTestClient(null, [], [
-            'autoEncryption' => $autoEncryptionOpts,
-            /* libmongocrypt caches results from listCollections. Use a new
-             * client in each test to ensure its encryptedFields is applied. */
-            'disableClientPersistence' => true,
-        ]);
+        return self::createTestClient(
+            null,
+            [],
+            [
+                'autoEncryption' => $autoEncryptionOpts,
+                /* libmongocrypt caches results from listCollections. Use a new
+                 * client in each test to ensure its encryptedFields is applied. */
+                'disableClientPersistence' => true,
+            ],
+        );
     }
 
     private function refreshCollections(Client $client): void
@@ -199,7 +203,8 @@ class Prose25_LookupTest extends FunctionalTestCase
 
     public function testCase3_NoSchemaJoinsCsfle(): void
     {
-        $pipeline = [['$match' => ['no_schema' => 'no_schema']],
+        $pipeline = [
+            ['$match' => ['no_schema' => 'no_schema']],
             [
                 '$lookup' => [
                     'from' => 'csfle',
@@ -341,7 +346,8 @@ class Prose25_LookupTest extends FunctionalTestCase
 
         $this->expectExceptionMessage('not supported');
 
-        $this->getEncryptedClient()
+        $this
+            ->getEncryptedClient()
             ->getCollection(self::getDatabaseName(), self::COLL_CSFLE)
             ->aggregate([
                 [

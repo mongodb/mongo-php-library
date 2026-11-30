@@ -18,7 +18,7 @@
         "symfony/polyfill-php85": "^1.33"
     },
     "require-dev": {
-        "carthage-software/mago": "1.61.0",
+        "carthage-software/mago": "1.62.0",
         "phpunit/phpunit": "^10.5.35"
     },
     "replace": {

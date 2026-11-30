@@ -448,13 +448,19 @@ count = 1
 file = "src/Builder/Type/OutputWindow.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 2
+count = 4
 
 [[issues]]
 file = "src/Builder/Type/OutputWindow.php"
 code = "imprecise-type"
 message = "Type `array` in property `$operator` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
+
+[[issues]]
+file = "src/Builder/Type/OutputWindow.php"
+code = "redundant-comparison"
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
+count = 2
 
 [[issues]]
 file = "src/Builder/Type/OutputWindow.php"
@@ -465,14 +471,8 @@ count = 4
 [[issues]]
 file = "src/Builder/Type/OutputWindow.php"
 code = "redundant-logical-operation"
-message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
-count = 2
-
-[[issues]]
-file = "src/Builder/Type/OutputWindow.php"
-code = "redundant-logical-operation"
 message = "Redundant `||` operation: left operand is always falsy and right operand is always falsy."
-count = 2
+count = 4
 
 [[issues]]
 file = "src/Builder/Type/QueryObject.php"
@@ -716,8 +716,20 @@ count = 1
 
 [[issues]]
 file = "src/Command/ListCollections.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 1
+
+[[issues]]
+file = "src/Command/ListCollections.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
+count = 1
+
+[[issues]]
+file = "src/Command/ListDatabases.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -784,6 +796,12 @@ count = 1
 file = "src/GridFS/Bucket.php"
 code = "ambiguous-object-property-access"
 message = "Cannot statically verify property access on a generic `object` type."
+count = 1
+
+[[issues]]
+file = "src/GridFS/Bucket.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -902,8 +920,20 @@ count = 3
 
 [[issues]]
 file = "src/GridFS/ReadableStream.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 3
+
+[[issues]]
+file = "src/GridFS/ReadableStream.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `__debugInfo` is imprecise, equivalent to `array<array-key, mixed>`."
+count = 1
+
+[[issues]]
+file = "src/GridFS/StreamWrapper.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -934,6 +964,12 @@ count = 1
 file = "src/GridFS/StreamWrapper.php"
 code = "mixed-assignment"
 message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/GridFS/WritableStream.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -1178,6 +1214,12 @@ count = 2
 
 [[issues]]
 file = "src/Operation/Aggregate.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 3
+
+[[issues]]
+file = "src/Operation/Aggregate.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -1226,9 +1268,21 @@ count = 2
 
 [[issues]]
 file = "src/Operation/ClientBulkWriteCommand.php"
+code = "no-value"
+message = 'Argument #2 passed to method `MongoDB\Exception\InvalidArgumentException::invalidType` has type `never`, meaning it cannot produce a value.'
+count = 2
+
+[[issues]]
+file = "src/Operation/ClientBulkWriteCommand.php"
 code = "redundant-logical-operation"
 message = "Redundant `&&` operation: left operand is evaluated and right operand is always falsy."
 count = 2
+
+[[issues]]
+file = "src/Operation/Count.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 4
 
 [[issues]]
 file = "src/Operation/Count.php"
@@ -1250,6 +1304,12 @@ count = 1
 
 [[issues]]
 file = "src/Operation/CountDocuments.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 3
+
+[[issues]]
+file = "src/Operation/CountDocuments.php"
 code = "imprecise-type"
 message = "Type `array` in property `$aggregateOptions` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -1259,6 +1319,12 @@ file = "src/Operation/CountDocuments.php"
 code = "imprecise-type"
 message = "Type `array` in property `$countOptions` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
+
+[[issues]]
+file = "src/Operation/CreateCollection.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 4
 
 [[issues]]
 file = "src/Operation/CreateCollection.php"
@@ -1283,6 +1349,12 @@ file = "src/Operation/CreateEncryptedCollection.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
+
+[[issues]]
+file = "src/Operation/CreateIndexes.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 2
 
 [[issues]]
 file = "src/Operation/CreateIndexes.php"
@@ -1346,6 +1418,12 @@ count = 1
 
 [[issues]]
 file = "src/Operation/Distinct.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 1
+
+[[issues]]
+file = "src/Operation/Distinct.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -1382,8 +1460,20 @@ count = 1
 
 [[issues]]
 file = "src/Operation/DropIndexes.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 1
+
+[[issues]]
+file = "src/Operation/DropIndexes.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createOptions` is imprecise, equivalent to `array<array-key, mixed>`."
+count = 1
+
+[[issues]]
+file = "src/Operation/EstimatedDocumentCount.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -1418,6 +1508,12 @@ count = 1
 
 [[issues]]
 file = "src/Operation/Find.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 7
+
+[[issues]]
+file = "src/Operation/Find.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `createExecuteOptions` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -1432,6 +1528,12 @@ count = 1
 file = "src/Operation/Find.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `getCommandDocument` is imprecise, equivalent to `array<array-key, mixed>`."
+count = 1
+
+[[issues]]
+file = "src/Operation/FindAndModify.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -1490,6 +1592,12 @@ count = 1
 
 [[issues]]
 file = "src/Operation/FindOneAndReplace.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
+count = 1
+
+[[issues]]
+file = "src/Operation/FindOneAndReplace.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$replacement` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
@@ -1510,6 +1618,12 @@ count = 1
 file = "src/Operation/FindOneAndReplace.php"
 code = "imprecise-type"
 message = "Type `array` in return type of `validateReplacement` is imprecise, equivalent to `array<array-key, mixed>`."
+count = 1
+
+[[issues]]
+file = "src/Operation/FindOneAndUpdate.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]
@@ -1582,6 +1696,12 @@ count = 1
 file = "src/Operation/InsertOne.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/Operation/ListIndexes.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `is_integer`."
 count = 1
 
 [[issues]]

@@ -50,7 +50,7 @@ class PedantryTest extends TestCase
         ));
 
         $getSortValue = static function (ReflectionMethod $method) {
-            $prefix = match(true) {
+            $prefix = match (true) {
                 $method->isPrivate() => '2',
                 $method->isProtected() => '1',
                 default => '0',

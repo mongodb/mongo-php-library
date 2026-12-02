@@ -2,6 +2,7 @@
 
 namespace MongoDB\Tests;
 
+use MongoDB\Builder\BuilderEncoder;
 use MongoDB\Client;
 use MongoDB\Codec\Encoder;
 use MongoDB\Driver\ClientEncryption;
@@ -10,6 +11,8 @@ use MongoDB\Driver\ReadConcern;
 use MongoDB\Driver\ReadPreference;
 use MongoDB\Driver\WriteConcern;
 use MongoDB\Exception\InvalidArgumentException;
+use MongoDB\Model\BSONArray;
+use MongoDB\Model\BSONDocument;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
@@ -18,11 +21,20 @@ use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
  */
 class ClientTest extends TestCase
 {
-    public function testConstructorDefaultUri(): void
+    public function testConstructorDefaults(): void
     {
         $client = new Client();
+        $debug = $client->__debugInfo();
 
-        $this->assertEquals('mongodb://127.0.0.1/', (string) $client);
+        $this->assertSame('mongodb://127.0.0.1/', $debug['uri']);
+        $this->assertSame([
+            'array' => BSONArray::class,
+            'document' => BSONDocument::class,
+            'root' => BSONDocument::class,
+        ], $debug['typeMap']);
+        $this->assertInstanceOf(BuilderEncoder::class, $debug['builderEncoder']);
+        $this->assertInstanceOf(WriteConcern::class, $debug['writeConcern']);
+        $this->assertTrue($debug['writeConcern']->isDefault());
     }
 
     #[DoesNotPerformAssertions]
@@ -88,11 +100,13 @@ class ClientTest extends TestCase
         return $options;
     }
 
-    public function testToString(): void
+    public function testToStringIsDeprecated(): void
     {
         $client = new Client(static::getUri());
 
-        $this->assertSame(static::getUri(), (string) $client);
+        $uri = $this->assertDeprecated(fn (): string => (string) $client);
+
+        $this->assertSame(static::getUri(), $uri);
     }
 
     public function testSelectCollectionInheritsOptions(): void

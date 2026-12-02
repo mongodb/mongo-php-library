@@ -44,6 +44,10 @@ use MongoDB\Operation\Watch;
 use Stringable;
 
 use function array_diff_key;
+use function sprintf;
+use function trigger_error;
+
+use const E_USER_DEPRECATED;
 
 /**
  * @phpstan-import-type AutoEncryptionOptionsShape from Model\AutoEncryptionOptions
@@ -184,9 +188,13 @@ class Client implements Stringable
 
     /**
      * Return the connection string (i.e. URI).
+     *
+     * @deprecated This method returns the connection string including its credentials. It will be removed in 3.0.
      */
     public function __toString(): string
     {
+        trigger_error(sprintf('Since mongodb/mongodb 2.6: %s() is deprecated and returns the connection string including its credentials. It will be removed in 3.0.', __METHOD__), E_USER_DEPRECATED);
+
         return $this->uri;
     }
 

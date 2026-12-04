@@ -25,6 +25,10 @@
         </testsuite>
     </testsuites>
 
+    <extensions>
+        <bootstrap class="MongoDB\Tests\PrintConfigurationExtension"/>
+    </extensions>
+
     <source>
         <include>
             <directory suffix=".php">src</directory>

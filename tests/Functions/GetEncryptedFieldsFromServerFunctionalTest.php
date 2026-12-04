@@ -16,7 +16,7 @@ use function str_repeat;
 class GetEncryptedFieldsFromServerFunctionalTest extends FunctionalTestCase
 {
     private ClientEncryption $clientEncryption;
-    private Collection $keyVaultCollection;
+    private ?Collection $keyVaultCollection = null;
     private Database $database;
 
     public function setUp(): void

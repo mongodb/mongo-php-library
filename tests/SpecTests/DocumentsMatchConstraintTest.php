@@ -149,7 +149,7 @@ class DocumentsMatchConstraintTest extends TestCase
     {
         return [
             'Root type mismatch' => [
-                'MongoDB\Model\BSONArray Object (...) is not instance of expected class "MongoDB\Model\BSONDocument"',
+                'MongoDB\Model\BSONArray Object () is not instance of expected class "MongoDB\Model\BSONDocument"',
                 new DocumentsMatchConstraint(['foo' => 'bar']),
                 new BSONArray(['foo' => 'bar']),
             ],
@@ -174,7 +174,7 @@ class DocumentsMatchConstraintTest extends TestCase
                 ['foo' => '42'],
             ],
             'Type mismatch' => [
-                'Field path "foo": MongoDB\Model\BSONDocument Object (...) is not instance of expected type "MongoDB\Model\BSONArray".',
+                'Field path "foo": MongoDB\Model\BSONDocument Object () is not instance of expected type "MongoDB\Model\BSONArray".',
                 new DocumentsMatchConstraint(['foo' => ['bar']]),
                 ['foo' => (object) ['bar']],
             ],

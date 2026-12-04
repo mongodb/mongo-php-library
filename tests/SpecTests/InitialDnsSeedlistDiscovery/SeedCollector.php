@@ -17,11 +17,13 @@ use MongoDB\Driver\Monitoring\TopologyOpeningEvent;
 
 use function strtolower;
 
-/** Collects the host and port of every server opened by the topology. */
+/** Collects the initial seeds of the topology. */
 final class SeedCollector implements SDAMSubscriber
 {
     /** @var array<string, true> */
     public array $seeds = [];
+
+    private bool $heartbeatStarted = false;
 
     public function topologyOpening(TopologyOpeningEvent $event): void
     {
@@ -37,6 +39,12 @@ final class SeedCollector implements SDAMSubscriber
 
     public function serverOpening(ServerOpeningEvent $event): void
     {
+        /* Seeds are opened before monitoring starts. Servers discovered from a
+         * hello response are opened after the first heartbeat. */
+        if ($this->heartbeatStarted) {
+            return;
+        }
+
         $this->seeds[strtolower($event->getHost()) . ':' . $event->getPort()] = true;
     }
 
@@ -54,6 +62,7 @@ final class SeedCollector implements SDAMSubscriber
 
     public function serverHeartbeatStarted(ServerHeartbeatStartedEvent $event): void
     {
+        $this->heartbeatStarted = true;
     }
 
     public function serverHeartbeatSucceeded(ServerHeartbeatSucceededEvent $event): void

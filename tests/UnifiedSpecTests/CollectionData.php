@@ -12,7 +12,7 @@ use MongoDB\Tests\UnifiedSpecTests\Constraint\Matches;
 use MultipleIterator;
 use stdClass;
 
-use function PHPUnit\Framework\assertContainsOnly;
+use function PHPUnit\Framework\assertContainsOnlyObject;
 use function PHPUnit\Framework\assertIsArray;
 use function PHPUnit\Framework\assertIsObject;
 use function PHPUnit\Framework\assertIsString;
@@ -40,7 +40,7 @@ class CollectionData
         $this->databaseName = $o->databaseName;
 
         assertIsArray($o->documents);
-        assertContainsOnly('object', $o->documents);
+        assertContainsOnlyObject($o->documents);
         $this->documents = $o->documents;
 
         if (isset($o->createOptions)) {

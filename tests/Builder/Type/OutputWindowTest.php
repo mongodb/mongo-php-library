@@ -66,7 +66,7 @@ class OutputWindowTest extends TestCase
         $this->expectExceptionMessage('Expected $documents argument to be a list of 2 string or int');
 
         new OutputWindow(
-            operator: $this->createMock(WindowInterface::class),
+            operator: $this->createStub(WindowInterface::class),
             documents: $documents,
         );
     }
@@ -88,7 +88,7 @@ class OutputWindowTest extends TestCase
         $this->expectExceptionMessage('Expected $range argument to be a list of 2 string or numeric');
 
         new OutputWindow(
-            operator: $this->createMock(WindowInterface::class),
+            operator: $this->createStub(WindowInterface::class),
             range: $range,
         );
     }

@@ -188,9 +188,23 @@ class InitialDnsSeedlistDiscoverySpecTest extends TestCase
         foreach (['replica-set', 'sharded', 'load-balanced'] as $topology) {
             $files = glob(self::TEST_DIR . '/' . $topology . '/*.json');
 
+            if ($files === false || $files === []) {
+                throw new RuntimeException(sprintf('Cannot list the test files in "%s"', $topology));
+            }
+
             foreach ($files as $file) {
                 $contents = file_get_contents($file);
+
+                if ($contents === false) {
+                    throw new RuntimeException(sprintf('Cannot read "%s"', $file));
+                }
+
                 $test = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
+
+                if (! is_array($test)) {
+                    throw new RuntimeException(sprintf('The test "%s" must contain a JSON object', $file));
+                }
+
                 $name = $topology . '/' . basename($file, '.json');
 
                 yield $name => [$name, $topology, $test];

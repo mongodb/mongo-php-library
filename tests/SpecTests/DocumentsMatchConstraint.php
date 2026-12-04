@@ -22,9 +22,9 @@ use function is_float;
 use function is_int;
 use function is_object;
 use function PHPUnit\Framework\assertThat;
-use function PHPUnit\Framework\containsOnly;
+use function PHPUnit\Framework\containsOnlyString;
 use function PHPUnit\Framework\isInstanceOf;
-use function PHPUnit\Framework\isType;
+use function PHPUnit\Framework\isString;
 use function PHPUnit\Framework\logicalAnd;
 use function PHPUnit\Framework\logicalOr;
 use function sprintf;
@@ -107,7 +107,7 @@ class DocumentsMatchConstraint extends Constraint
     {
         assertThat(
             $expectedType,
-            logicalOr(isType('string'), logicalAnd(isInstanceOf(BSONArray::class), containsOnly('string'))),
+            logicalOr(isString(), logicalAnd(isInstanceOf(BSONArray::class), containsOnlyString())),
             '$$type requires string or string[]',
         );
 

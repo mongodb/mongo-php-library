@@ -146,7 +146,7 @@ class QueryObjectTest extends TestCase
 
     public function testShortCutQueryObject(): void
     {
-        $query = $this->createMock(QueryInterface::class);
+        $query = $this->createStub(QueryInterface::class);
         $queryObject = QueryObject::create([$query]);
 
         $this->assertSame($query, $queryObject);

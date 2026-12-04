@@ -27,7 +27,7 @@ use function implode;
 use function in_array;
 use function is_string;
 use function parse_url;
-use function PHPUnit\Framework\assertContainsOnly;
+use function PHPUnit\Framework\assertContainsOnlyObject;
 use function PHPUnit\Framework\assertInstanceOf;
 use function PHPUnit\Framework\assertIsArray;
 use function PHPUnit\Framework\assertIsString;
@@ -243,7 +243,7 @@ final class UnifiedTestRunner
         static $cachedIsSatisfiedArgs;
 
         assertNotEmpty($runOnRequirements);
-        assertContainsOnly('object', $runOnRequirements);
+        assertContainsOnlyObject($runOnRequirements);
 
         $cachedIsSatisfiedArgs ??= [
             $this->getServerVersion(),
@@ -402,7 +402,7 @@ final class UnifiedTestRunner
     private function assertOutcome(array $outcome): void
     {
         assertNotEmpty($outcome);
-        assertContainsOnly('object', $outcome);
+        assertContainsOnlyObject($outcome);
 
         foreach ($outcome as $data) {
             $collectionData = new CollectionData($data);
@@ -413,7 +413,7 @@ final class UnifiedTestRunner
     private function prepareInitialData(array $initialData, Context $context, bool $isAdvanceClusterTimeNeeded): void
     {
         assertNotEmpty($initialData);
-        assertContainsOnly('object', $initialData);
+        assertContainsOnlyObject($initialData);
 
         /* In order to avoid MigrationConflict errors on sharded clusters, use the cluster time obtained from creating
          * collections to advance session entities. This is necessary because initialData uses an internal MongoClient,

@@ -68,8 +68,8 @@ class PipelineTest extends TestCase
         $this->expectExceptionMessage('Named arguments are not supported for pipelines');
 
         new Pipeline(
-            $this->createMock(StageInterface::class),
-            foo: $this->createMock(StageInterface::class),
+            $this->createStub(StageInterface::class),
+            foo: $this->createStub(StageInterface::class),
         );
     }
 }

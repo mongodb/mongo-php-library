@@ -2,7 +2,7 @@
 
 <phpunit
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/8.3/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
          beStrictAboutOutputDuringTests="true"
          beStrictAboutChangesToGlobalState="true"
          colors="true"
@@ -23,4 +23,7 @@
             <directory>./tests/</directory>
         </testsuite>
     </testsuites>
+    <extensions>
+        <bootstrap class="MongoDB\Tests\PrintConfigurationExtension"/>
+    </extensions>
 </phpunit>

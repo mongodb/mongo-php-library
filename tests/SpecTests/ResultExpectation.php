@@ -242,8 +242,8 @@ final class ResultExpectation
             case self::ASSERT_MATCHES_DOCUMENT:
                 $test->assertIsObject($expected);
                 $test->assertThat($actual, $test->logicalOr(
-                    $test->isType('array'),
-                    $test->isType('object'),
+                    $test->isArray(),
+                    $test->isObject(),
                 ));
                 $test->assertMatchesDocument($expected, $actual);
                 break;
@@ -262,8 +262,8 @@ final class ResultExpectation
             case self::ASSERT_SAME_DOCUMENT:
                 $test->assertIsObject($expected);
                 $test->assertThat($actual, $test->logicalOr(
-                    $test->isType('array'),
-                    $test->isType('object'),
+                    $test->isArray(),
+                    $test->isObject(),
                 ));
                 $test->assertSameDocument($expected, $actual);
                 break;

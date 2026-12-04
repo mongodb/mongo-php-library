@@ -11,12 +11,12 @@ use MongoDB\Driver\ReadPreference;
 use MongoDB\Driver\Server;
 use MongoDB\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use RuntimeException;
 use Throwable;
 
 use function array_diff;
 use function array_keys;
 use function array_map;
+use function assert;
 use function basename;
 use function file_get_contents;
 use function glob;
@@ -24,20 +24,19 @@ use function implode;
 use function is_array;
 use function is_string;
 use function json_decode;
+use function parse_url;
 use function phpversion;
 use function preg_match;
 use function preg_replace;
-use function preg_split;
 use function sort;
 use function sprintf;
 use function str_contains;
-use function strrpos;
 use function strtolower;
-use function substr;
 use function usleep;
 use function version_compare;
 
 use const JSON_THROW_ON_ERROR;
+use const PHP_URL_HOST;
 
 /**
  * Runs the JSON tests for initial DNS seedlist discovery.
@@ -187,23 +186,14 @@ class InitialDnsSeedlistDiscoverySpecTest extends TestCase
     {
         foreach (['replica-set', 'sharded', 'load-balanced'] as $topology) {
             $files = glob(self::TEST_DIR . '/' . $topology . '/*.json');
-
-            if ($files === false || $files === []) {
-                throw new RuntimeException(sprintf('Cannot list the test files in "%s"', $topology));
-            }
+            assert($files !== false && $files !== [], sprintf('Cannot list the test files in "%s"', $topology));
 
             foreach ($files as $file) {
                 $contents = file_get_contents($file);
-
-                if ($contents === false) {
-                    throw new RuntimeException(sprintf('Cannot read "%s"', $file));
-                }
+                assert($contents !== false, sprintf('Cannot read "%s"', $file));
 
                 $test = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
-
-                if (! is_array($test)) {
-                    throw new RuntimeException(sprintf('The test "%s" must contain a JSON object', $file));
-                }
+                assert(is_array($test), sprintf('The test "%s" must contain a JSON object', $file));
 
                 $name = $topology . '/' . basename($file, '.json');
 
@@ -218,9 +208,7 @@ class InitialDnsSeedlistDiscoverySpecTest extends TestCase
         $hosts = [];
 
         foreach ($manager->getServers() as $server) {
-            if (! $server instanceof Server) {
-                continue;
-            }
+            assert($server instanceof Server);
 
             $hosts[] = strtolower($server->getHost()) . ':' . $server->getPort();
         }
@@ -232,16 +220,10 @@ class InitialDnsSeedlistDiscoverySpecTest extends TestCase
 
     private static function hasUppercaseHost(string $uri): bool
     {
-        $authority = preg_replace('#^mongodb(?:\+srv)?://#i', '', $uri) ?? $uri;
-        $authority = (preg_split('#[/?]#', $authority, 2) ?: [$authority])[0];
+        $host = parse_url($uri, PHP_URL_HOST);
+        assert(is_string($host), sprintf('Cannot parse the host of "%s"', $uri));
 
-        $at = strrpos($authority, '@');
-
-        if ($at !== false) {
-            $authority = substr($authority, $at + 1);
-        }
-
-        return preg_match('/[A-Z]/', $authority) === 1;
+        return preg_match('/[A-Z]/', $host) === 1;
     }
 
     private static function hasLoadBalancedDeployment(): bool

@@ -330,7 +330,7 @@ function is_pipeline(array|object $pipeline, bool $allowEmpty = false): bool
  * {@see StageInterface} object.
  *
  * @internal
- * @psalm-assert-if-true list<StageInterface|array<string,mixed>|stdClass> $pipeline
+ * @psalm-assert-if-true =list<StageInterface|array<string,mixed>|stdClass> $pipeline
  */
 function is_builder_pipeline(array $pipeline): bool
 {

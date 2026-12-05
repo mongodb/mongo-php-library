@@ -74,7 +74,7 @@ final class BuilderEncoder implements Encoder
         ];
     }
 
-    /** @psalm-assert-if-true object $value */
+    /** @psalm-assert-if-true =object $value */
     public function canEncode(mixed $value): bool
     {
         if (! is_object($value)) {

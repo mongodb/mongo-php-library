@@ -20,7 +20,7 @@ final class PipelineEncoder implements Encoder
     use EncodeIfSupported;
     use RecursiveEncode;
 
-    /** @psalm-assert-if-true Pipeline $value */
+    /** @psalm-assert-if-true Pipeline|UpdatePipeline $value */
     public function canEncode(mixed $value): bool
     {
         return $value instanceof Pipeline || $value instanceof UpdatePipeline;
@@ -29,6 +29,7 @@ final class PipelineEncoder implements Encoder
     /** @return list<mixed> */
     public function encode(mixed $value): array
     {
+        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

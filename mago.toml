@@ -1,5 +1,5 @@
 #:schema vendor/carthage-software/mago/schema.json
-version = "1.62.0"
+version = "1.65.1"
 php-version = "8.1"
 
 [source]
@@ -131,7 +131,8 @@ check-missing-override = false
 enforce-class-finality = false
 allow-array-truthy-operand = true
 ignore = [
-    "redundant-type-comparison",
-    "impossible-type-comparison",
+    "redundant-condition-given-docblock-type",
+    "docblock-type-contradiction",
+    "imprecise-type",
     { code = "uninitialized-property", in = ["examples/typemap.php"] },
 ]

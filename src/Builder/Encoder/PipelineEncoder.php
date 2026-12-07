@@ -29,7 +29,6 @@ final class PipelineEncoder implements Encoder
     /** @return list<mixed> */
     public function encode(mixed $value): array
     {
-        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

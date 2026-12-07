@@ -36,7 +36,6 @@ final class OutputWindowEncoder implements Encoder
 
     public function encode(mixed $value): stdClass
     {
-        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

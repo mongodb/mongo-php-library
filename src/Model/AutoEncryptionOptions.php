@@ -147,7 +147,6 @@ final class AutoEncryptionOptions
     {
         $kmsProviders = $options[self::KEY_KMS_PROVIDERS] ?? null;
 
-        /** @var mixed $keyVaultClient */
         $keyVaultClient = $options[self::KEY_KEY_VAULT_CLIENT] ?? null;
 
         unset($options[self::KEY_KMS_PROVIDERS], $options[self::KEY_KEY_VAULT_CLIENT]);

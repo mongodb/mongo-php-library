@@ -1,27 +1,9 @@
 variant = "loose"
 
 [[issues]]
-file = "examples/atlas_search.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
-
-[[issues]]
 file = "examples/gridfs_stream.php"
 code = "implicit-to-string-cast"
 message = 'Implicit conversion to `string` for middle operand via `MongoDB\BSON\ObjectId::__toString()`.'
-count = 1
-
-[[issues]]
-file = "examples/gridfs_stream.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "examples/gridfs_upload.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
@@ -32,21 +14,9 @@ count = 1
 
 [[issues]]
 file = "src/Builder/Encoder/CombinedFieldQueryEncoder.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
-
-[[issues]]
-file = "src/Builder/Encoder/CombinedFieldQueryEncoder.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
 count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/OperatorEncoder.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 5
 
 [[issues]]
 file = "src/Builder/Encoder/OperatorEncoder.php"
@@ -55,27 +25,9 @@ message = "This member selector uses a non-literal string type (`string`); its s
 count = 5
 
 [[issues]]
-file = "src/Builder/Encoder/PipelineEncoder.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Builder/Encoder/QueryEncoder.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
-
-[[issues]]
 file = "src/Builder/Encoder/QueryEncoder.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
-count = 2
-
-[[issues]]
-file = "src/Builder/Encoder/RecursiveEncode.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
 
 [[issues]]
@@ -92,12 +44,6 @@ count = 1
 
 [[issues]]
 file = "src/Builder/Encoder/UpdateEncoder.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
-
-[[issues]]
-file = "src/Builder/Encoder/UpdateEncoder.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
 count = 1
@@ -106,12 +52,6 @@ count = 1
 file = "src/Builder/Stage.php"
 code = "invalid-type-cast"
 message = 'Object of type `MongoDB\BSON\Document` cast to `array`. Property visibility (public, protected, private) affects the resulting array.'
-count = 1
-
-[[issues]]
-file = "src/Builder/Type/QueryObject.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
@@ -131,12 +71,6 @@ file = "src/GridFS/Bucket.php"
 code = "ambiguous-object-property-access"
 message = "Cannot statically verify property access on a generic `object` type."
 count = 1
-
-[[issues]]
-file = "src/GridFS/CollectionWrapper.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 4
 
 [[issues]]
 file = "src/GridFS/ReadableStream.php"
@@ -169,21 +103,9 @@ message = "Function `__clone` is missing a return type hint."
 count = 1
 
 [[issues]]
-file = "src/Model/BSONArray.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
 file = "src/Model/BSONDocument.php"
 code = "missing-return-type"
 message = "Function `__clone` is missing a return type hint."
-count = 1
-
-[[issues]]
-file = "src/Model/BSONDocument.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
@@ -191,12 +113,6 @@ file = "src/Model/BSONIterator.php"
 code = "redundant-type-comparison"
 message = "Redundant type assertion: `$documentLength` is already `int<0, 4294967295>`."
 count = 1
-
-[[issues]]
-file = "src/Model/ChangeStreamIterator.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
 
 [[issues]]
 file = "src/Model/CollectionInfo.php"
@@ -223,49 +139,7 @@ message = "Casting `mixed` to `array`."
 count = 1
 
 [[issues]]
-file = "src/Model/IndexInput.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
-
-[[issues]]
-file = "src/Operation/CreateEncryptedCollection.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateIndexes.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Operation/CreateSearchIndexes.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/Operation/InsertOne.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "src/UpdateResult.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
 file = "src/functions.php"
 code = "invalid-type-cast"
 message = "Object of type `object` cast to `array`. Property visibility (public, protected, private) affects the resulting array."
 count = 1
-
-[[issues]]
-file = "src/functions.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 4

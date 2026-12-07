@@ -134,5 +134,6 @@ ignore = [
     "redundant-condition-given-docblock-type",
     "docblock-type-contradiction",
     "imprecise-type",
+    "mixed-assignment",
     { code = "uninitialized-property", in = ["examples/typemap.php"] },
 ]

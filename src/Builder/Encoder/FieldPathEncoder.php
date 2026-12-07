@@ -25,7 +25,6 @@ final class FieldPathEncoder implements Encoder
 
     public function encode(mixed $value): string
     {
-        /** @var mixed $value */
         if (! $this->canEncode($value)) {
             throw UnsupportedValueException::invalidEncodableValue($value);
         }

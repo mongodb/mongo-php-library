@@ -118,7 +118,6 @@ final class ClientBulkWrite
         }
 
         // Capture the document's _id, which may have been generated, in an optional output variable
-        /** @var mixed $id */
         $id = $this->bulkWriteCommand->insertOne($this->namespace, $document);
 
         return $this;

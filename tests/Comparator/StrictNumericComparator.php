@@ -19,9 +19,11 @@ final class StrictNumericComparator extends ScalarComparator
 {
     public function accepts(mixed $expected, mixed $actual): bool
     {
-        return (is_numeric($expected) || $expected instanceof Int64)
-            && (is_numeric($actual) || $actual instanceof Int64)
-            && ! (is_string($expected) && is_string($actual));
+        return (
+            (is_numeric($expected) || $expected instanceof Int64)
+                && (is_numeric($actual) || $actual instanceof Int64)
+                && ! (is_string($expected) && is_string($actual))
+        );
     }
 
     /** @throws ComparisonFailure */
@@ -45,14 +47,20 @@ final class StrictNumericComparator extends ScalarComparator
             );
         }
 
+        $isInt64Comparison = $expected instanceof Int64 || $actual instanceof Int64;
+
         if (
-            $expected instanceof Int64 || $actual instanceof Int64
+            $isInt64Comparison
                 ? $expected != $actual
                 : (
-                    ($this->isInfinite($actual) xor $this->isInfinite($expected))
-                    || ($this->isNan($actual) || $this->isNan($expected))
-                    || abs($actual - $expected) > $delta
+                    $this->isInfinite($actual)
+                    xor $this->isInfinite($expected)
                 )
+                    || (
+                        $this->isNan($actual)
+                        || $this->isNan($expected)
+                    )
+                    || abs($actual - $expected) > $delta
         ) {
             $exporter = new Exporter();
 

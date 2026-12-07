@@ -27,11 +27,14 @@ class ClientTest extends TestCase
         $debug = $client->__debugInfo();
 
         $this->assertSame('mongodb://127.0.0.1/', $debug['uri']);
-        $this->assertSame([
-            'array' => BSONArray::class,
-            'document' => BSONDocument::class,
-            'root' => BSONDocument::class,
-        ], $debug['typeMap']);
+        $this->assertSame(
+            [
+                'array' => BSONArray::class,
+                'document' => BSONDocument::class,
+                'root' => BSONDocument::class,
+            ],
+            $debug['typeMap'],
+        );
         $this->assertInstanceOf(BuilderEncoder::class, $debug['builderEncoder']);
         $this->assertInstanceOf(WriteConcern::class, $debug['writeConcern']);
         $this->assertTrue($debug['writeConcern']->isDefault());
@@ -104,7 +107,7 @@ class ClientTest extends TestCase
     {
         $client = new Client(static::getUri());
 
-        $uri = $this->assertDeprecated(fn (): string => (string) $client);
+        $uri = $this->assertDeprecated(static fn (): string => (string) $client);
 
         $this->assertSame(static::getUri(), $uri);
     }

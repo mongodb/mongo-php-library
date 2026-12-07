@@ -103,60 +103,6 @@ message = "Use explicit octal numeral notation."
 count = 2
 
 [[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_close` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_eof` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_open` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_read` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_seek` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_stat` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_tell` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `stream_write` should be in camel case."
-count = 1
-
-[[issues]]
-file = "src/GridFS/StreamWrapper.php"
-code = "method-name"
-message = "Method name `url_stat` should be in camel case."
-count = 1
-
-[[issues]]
 file = "src/Model/ChangeStreamIterator.php"
 code = "no-redundant-final"
 message = "The `final` modifier on method `commandFailed` is redundant as the class is already final."

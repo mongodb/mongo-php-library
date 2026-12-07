@@ -247,7 +247,7 @@ final class ReadableStream
 
         $currentChunk = $this->chunksIterator->current();
         assert(is_object($currentChunk));
-        assert(is_integer($currentChunk->n));
+        assert(is_int($currentChunk->n));
 
         if ($currentChunk->n !== $this->chunkOffset) {
             throw CorruptFileException::unexpectedIndex($currentChunk->n, $this->chunkOffset);

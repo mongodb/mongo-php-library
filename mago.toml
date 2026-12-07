@@ -63,7 +63,7 @@ assertion-style = { enabled = false }
 # Preserve the existing API names and Doctrine naming conventions.
 class-name = { psr = false, exclude = ["tests/SpecTests/*/Prose*"] }
 function-name = { either = true }
-method-name = { enabled = true, camel = true, exclude = ["src/GridFS/StreamWrapper", "tests/DocumentationExamplesTest.php", "tests/GridFS/UnusableStream.php", "tests/SpecTests/ClientSideEncryption/Prose*"] }
+method-name = { enabled = true, camel = true, exclude = ["src/GridFS/StreamWrapper.php", "tests/DocumentationExamplesTest.php", "tests/GridFS/UnusableStream.php", "tests/SpecTests/ClientSideEncryption/Prose*"] }
 file-name = { exclude = ["examples"] }
 single-class-per-file = { exclude = ["examples", "tests/PHPUnit/ConstraintTrait.php"] }
 no-fully-qualified-global-class-like = { enabled = true }

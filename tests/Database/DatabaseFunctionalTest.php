@@ -396,7 +396,7 @@ class DatabaseFunctionalTest extends FunctionalTestCase
     public function testWithOptionsInheritsOptions(): void
     {
         $databaseOptions = [
-            'builderEncoder' => $this->createMock(Encoder::class),
+            'builderEncoder' => $this->createStub(Encoder::class),
             'readConcern' => new ReadConcern(ReadConcern::LOCAL),
             'readPreference' => new ReadPreference(ReadPreference::SECONDARY_PREFERRED),
             'typeMap' => ['root' => 'array'],
@@ -427,7 +427,7 @@ class DatabaseFunctionalTest extends FunctionalTestCase
     public function testWithOptionsPassesOptions(): void
     {
         $databaseOptions = [
-            'builderEncoder' => $this->createMock(Encoder::class),
+            'builderEncoder' => $this->createStub(Encoder::class),
             'readConcern' => new ReadConcern(ReadConcern::LOCAL),
             'readPreference' => new ReadPreference(ReadPreference::SECONDARY_PREFERRED),
             'typeMap' => ['root' => 'array'],

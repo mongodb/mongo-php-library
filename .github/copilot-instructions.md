@@ -10,7 +10,7 @@
 ### PHP Version and Type Requirements
 - The minimum PHP version supported is in `./composer.json`. Code must support **this version and newer**
 - Use **full type declarations** wherever possible
-- Leverage PHP 8.1+ features when appropriate (enums, readonly properties, intersection types, etc.)
+- Leverage PHP 8.2+ features when appropriate (enums, readonly properties, intersection types, etc.)
 - Use **PHPDoc blocks** to supplement native types where PHP limitations exist:
   - Generics: `@template T`, `@param Collection<T>`, `@return T`
   - Union types for complex scenarios

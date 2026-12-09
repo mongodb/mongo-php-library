@@ -31,8 +31,10 @@ use function PHPUnit\Framework\assertIsInt;
 use function PHPUnit\Framework\assertIsObject;
 use function PHPUnit\Framework\assertIsString;
 use function PHPUnit\Framework\assertThat;
+use function PHPUnit\Framework\isArray;
 use function PHPUnit\Framework\isInstanceOf;
-use function PHPUnit\Framework\isType;
+use function PHPUnit\Framework\isInt;
+use function PHPUnit\Framework\isString;
 use function PHPUnit\Framework\logicalOr;
 
 final class Util
@@ -150,7 +152,7 @@ final class Util
 
     public static function assertHasOnlyKeys($arrayOrObject, array $keys): void
     {
-        assertThat($arrayOrObject, logicalOr(isType('array'), isInstanceOf(stdClass::class)));
+        assertThat($arrayOrObject, logicalOr(isArray(), isInstanceOf(stdClass::class)));
         $diff = array_diff_key((array) $arrayOrObject, array_fill_keys($keys, 1));
         assertEmpty($diff, 'Unsupported keys: ' . implode(',', array_keys($diff)));
     }
@@ -211,7 +213,7 @@ final class Util
         $wtimeoutMS = $o->wtimeoutMS ?? 0;
         $journal = $o->journal ?? null;
 
-        assertThat($w, logicalOr(isType('int'), isType('string')));
+        assertThat($w, logicalOr(isInt(), isString()));
         assertIsInt($wtimeoutMS);
 
         $args = [$w, $wtimeoutMS];

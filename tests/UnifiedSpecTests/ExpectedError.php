@@ -15,7 +15,8 @@ use Throwable;
 
 use function count;
 use function PHPUnit\Framework\assertArrayHasKey;
-use function PHPUnit\Framework\assertContainsOnly;
+use function PHPUnit\Framework\assertContainsOnlyObject;
+use function PHPUnit\Framework\assertContainsOnlyString;
 use function PHPUnit\Framework\assertCount;
 use function PHPUnit\Framework\assertFalse;
 use function PHPUnit\Framework\assertInstanceOf;
@@ -113,13 +114,13 @@ final class ExpectedError
 
         if (isset($o->errorLabelsContain)) {
             assertIsArray($o->errorLabelsContain);
-            assertContainsOnly('string', $o->errorLabelsContain);
+            assertContainsOnlyString($o->errorLabelsContain);
             $this->includedLabels = $o->errorLabelsContain;
         }
 
         if (isset($o->errorLabelsOmit)) {
             assertIsArray($o->errorLabelsOmit);
-            assertContainsOnly('string', $o->errorLabelsOmit);
+            assertContainsOnlyString($o->errorLabelsOmit);
             $this->excludedLabels = $o->errorLabelsOmit;
         }
 
@@ -129,7 +130,7 @@ final class ExpectedError
 
         if (isset($o->writeErrors)) {
             assertIsObject($o->writeErrors);
-            assertContainsOnly('object', (array) $o->writeErrors);
+            assertContainsOnlyObject((array) $o->writeErrors);
 
             foreach ($o->writeErrors as $i => $writeError) {
                 $this->writeErrors[$i] = new Matches($writeError, $entityMap);
@@ -138,7 +139,7 @@ final class ExpectedError
 
         if (isset($o->writeConcernErrors)) {
             assertIsArray($o->writeConcernErrors);
-            assertContainsOnly('object', $o->writeConcernErrors);
+            assertContainsOnlyObject($o->writeConcernErrors);
 
             foreach ($o->writeConcernErrors as $i => $writeConcernError) {
                 $this->writeConcernErrors[$i] = new Matches($writeConcernError, $entityMap);

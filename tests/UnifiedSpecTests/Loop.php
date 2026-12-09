@@ -13,7 +13,7 @@ use Throwable;
 use function array_key_exists;
 use function call_user_func;
 use function microtime;
-use function PHPUnit\Framework\assertContainsOnly;
+use function PHPUnit\Framework\assertContainsOnlyInstancesOf;
 use function PHPUnit\Framework\assertFalse;
 use function PHPUnit\Framework\assertGreaterThanOrEqual;
 use function PHPUnit\Framework\assertInstanceOf;
@@ -36,7 +36,7 @@ final class Loop
 
     public function __construct(private array $operations, private Context $context, array $options = [])
     {
-        assertContainsOnly(Operation::class, $operations);
+        assertContainsOnlyInstancesOf(Operation::class, $operations);
 
         foreach (['storeErrorsAsEntity', 'storeFailuresAsEntity', 'storeSuccessesAsEntity', 'storeIterationsAsEntity'] as $option) {
             if (array_key_exists($option, $options)) {

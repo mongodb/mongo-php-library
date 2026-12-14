@@ -13,7 +13,7 @@
         "symfony/polyfill-php81": "*"
     },
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.2",
         "ext-pcntl": "*",
         "amphp/parallel": "^2.2",
         "mongodb/mongodb": "@dev",

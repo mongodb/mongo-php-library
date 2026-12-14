@@ -98,7 +98,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
 
     public function testGetBuilderEncoder(): void
     {
-        $collectionOptions = ['builderEncoder' => $this->createMock(Encoder::class)];
+        $collectionOptions = ['builderEncoder' => $this->createStub(Encoder::class)];
         $collection = new Collection($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $collectionOptions);
 
         $this->assertSame($collectionOptions['builderEncoder'], $collection->getBuilderEncoder());
@@ -106,7 +106,7 @@ class CollectionFunctionalTest extends FunctionalTestCase
 
     public function testGetCodec(): void
     {
-        $collectionOptions = ['codec' => $this->createMock(DocumentCodec::class)];
+        $collectionOptions = ['codec' => $this->createStub(DocumentCodec::class)];
         $collection = new Collection($this->manager, $this->getDatabaseName(), $this->getCollectionName(), $collectionOptions);
 
         $this->assertSame($collectionOptions['codec'], $collection->getCodec());
@@ -405,8 +405,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
     public function testWithOptionsInheritsOptions(): void
     {
         $collectionOptions = [
-            'builderEncoder' => $this->createMock(Encoder::class),
-            'codec' => $this->createMock(DocumentCodec::class),
+            'builderEncoder' => $this->createStub(Encoder::class),
+            'codec' => $this->createStub(DocumentCodec::class),
             'readConcern' => new ReadConcern(ReadConcern::LOCAL),
             'readPreference' => new ReadPreference(ReadPreference::SECONDARY_PREFERRED),
             'typeMap' => ['root' => 'array'],
@@ -438,8 +438,8 @@ class CollectionFunctionalTest extends FunctionalTestCase
     public function testWithOptionsPassesOptions(): void
     {
         $collectionOptions = [
-            'builderEncoder' => $this->createMock(Encoder::class),
-            'codec' => $this->createMock(DocumentCodec::class),
+            'builderEncoder' => $this->createStub(Encoder::class),
+            'codec' => $this->createStub(DocumentCodec::class),
             'readConcern' => new ReadConcern(ReadConcern::LOCAL),
             'readPreference' => new ReadPreference(ReadPreference::SECONDARY_PREFERRED),
             'typeMap' => ['root' => 'array'],

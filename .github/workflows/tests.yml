@@ -22,7 +22,6 @@ jobs:
         os:
           - "ubuntu-24.04"
         php-version:
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"
@@ -52,17 +51,17 @@ jobs:
             driver-version: "lowest"
           # Test lowest server/php versions
           - os: "ubuntu-22.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "6.0"
             topology: "server"
             driver-version: "lowest"
           - os: "ubuntu-22.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "6.0"
             topology: "replica_set"
             driver-version: "lowest"
           - os: "ubuntu-22.04"
-            php-version: "8.1"
+            php-version: "8.2"
             mongodb-version: "6.0"
             topology: "sharded_cluster"
             driver-version: "lowest"

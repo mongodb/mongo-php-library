@@ -23,7 +23,7 @@ class CodecCursorFunctionalTest extends FunctionalTestCase
         $collection = self::createTestClient()->selectCollection($this->getDatabaseName(), $this->getCollectionName());
         $cursor = $collection->find();
 
-        $codecCursor = CodecCursor::fromCursor($cursor, $this->createMock(DocumentCodec::class));
+        $codecCursor = CodecCursor::fromCursor($cursor, $this->createStub(DocumentCodec::class));
 
         $this->assertError(E_USER_WARNING, fn () => $codecCursor->setTypeMap(['root' => 'array']));
     }
@@ -33,7 +33,7 @@ class CodecCursorFunctionalTest extends FunctionalTestCase
         $collection = self::createTestClient()->selectCollection($this->getDatabaseName(), $this->getCollectionName());
         $cursor = $collection->find();
 
-        $codecCursor = CodecCursor::fromCursor($cursor, $this->createMock(DocumentCodec::class));
+        $codecCursor = CodecCursor::fromCursor($cursor, $this->createStub(DocumentCodec::class));
 
         self::assertInstanceOf(Int64::class, $codecCursor->getId());
     }

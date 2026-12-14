@@ -7,7 +7,7 @@ The `generator` directory is not included in `mongodb/mongodb` package and is no
 
 Updating the generated code can be done only by modifying the code generator, or its configuration.
 
-To run the generator, you need to have PHP 8.1+ installed and Composer.
+To run the generator, you need to have PHP 8.2+ installed and Composer.
 
 1. Move to the `generator` directory: `cd generator`
 2. Install dependencies: `composer install`

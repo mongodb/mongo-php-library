@@ -8,7 +8,7 @@ use stdClass;
 use function array_diff;
 use function in_array;
 use function PHPUnit\Framework\assertContains;
-use function PHPUnit\Framework\assertContainsOnly;
+use function PHPUnit\Framework\assertContainsOnlyString;
 use function PHPUnit\Framework\assertEmpty;
 use function PHPUnit\Framework\assertInstanceOf;
 use function PHPUnit\Framework\assertIsArray;
@@ -77,7 +77,7 @@ class RunOnRequirement
 
         if (isset($o->topologies)) {
             assertIsArray($o->topologies);
-            assertContainsOnly('string', $o->topologies);
+            assertContainsOnlyString($o->topologies);
             assertEmpty(array_diff($o->topologies, self::$supportedTopologies));
             $this->topologies = $o->topologies;
         }

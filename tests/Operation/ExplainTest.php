@@ -12,7 +12,7 @@ class ExplainTest extends TestCase
     #[DataProvider('provideInvalidConstructorOptions')]
     public function testConstructorOptionTypeChecks(array $options): void
     {
-        $explainable = $this->createMock(Explainable::class);
+        $explainable = $this->createStub(Explainable::class);
         $this->expectException(InvalidArgumentException::class);
         new Explain($this->getDatabaseName(), $explainable, $options);
     }

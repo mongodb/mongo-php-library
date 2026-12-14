@@ -39,9 +39,9 @@ use function PHPUnit\Framework\assertNotNull;
 use function PHPUnit\Framework\assertStringStartsWith;
 use function PHPUnit\Framework\assertThat;
 use function PHPUnit\Framework\assertTrue;
-use function PHPUnit\Framework\containsOnly;
+use function PHPUnit\Framework\containsOnlyString;
 use function PHPUnit\Framework\isInstanceOf;
-use function PHPUnit\Framework\isType;
+use function PHPUnit\Framework\isString;
 use function PHPUnit\Framework\logicalAnd;
 use function PHPUnit\Framework\logicalOr;
 use function range;
@@ -267,7 +267,7 @@ class Matches extends Constraint
         if ($name === '$$type') {
             assertThat(
                 $operator['$$type'],
-                logicalOr(isType('string'), logicalAnd(isInstanceOf(BSONArray::class), containsOnly('string'))),
+                logicalOr(isString(), logicalAnd(isInstanceOf(BSONArray::class), containsOnlyString())),
                 '$$type requires string or string[]',
             );
 

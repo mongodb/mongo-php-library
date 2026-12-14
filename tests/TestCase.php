@@ -29,11 +29,9 @@ use function is_object;
 use function is_string;
 use function iterator_to_array;
 use function preg_match;
-use function preg_replace;
 use function restore_error_handler;
 use function set_error_handler;
 use function sprintf;
-use function strtr;
 
 use const E_DEPRECATED;
 use const E_USER_DEPRECATED;
@@ -48,40 +46,10 @@ abstract class TestCase extends BaseTestCase
         return getenv('MONGODB_URI') ?: 'mongodb://127.0.0.1:27017';
     }
 
-    public static function printConfiguration(): void
-    {
-        $template = <<<'OUTPUT'
-Test configuration:
-  URI: %uri%
-  Database: %database%
-  API version: %apiVersion%
-  
-  crypt_shared: %cryptSharedAvailable% 
-  mongocryptd: %mongocryptdAvailable%
-
-OUTPUT;
-
-        // Redact credentials in the URI to be safe
-        $uri = static::getUri();
-        if (preg_match('#://.+:.+@#', $uri)) {
-            $uri = preg_replace('#(.+://).+:.+@(.+)$#', '$1<redacted>@$2', $uri);
-        }
-
-        $configuration = [
-            '%uri%' => $uri,
-            '%database%' => static::getDatabaseName(),
-            '%apiVersion%' => getenv('API_VERSION') ?: 'Not configured',
-            '%cryptSharedAvailable%' => FunctionalTestCase::isCryptSharedLibAvailable() ? 'Available' : 'Not available',
-            '%mongocryptdAvailable%' => FunctionalTestCase::isMongocryptdAvailable() ? 'Available' : 'Not available',
-        ];
-
-        echo strtr($template, $configuration) . "\n";
-    }
-
     /**
      * Return the test database name.
      */
-    protected static function getDatabaseName(): string
+    public static function getDatabaseName(): string
     {
         return getenv('MONGODB_DATABASE') ?: 'phplib_test';
     }

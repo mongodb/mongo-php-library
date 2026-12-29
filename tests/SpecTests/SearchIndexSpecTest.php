@@ -156,6 +156,25 @@ class SearchIndexSpecTest extends FunctionalTestCase
     }
 
     /**
+     * Case 9: Drivers use server default for unspecified name ("default") and type ("search")
+     *
+     * @see https://github.com/mongodb/specifications/blob/master/source/index-management/tests/README.md#case-9-drivers-use-server-default-for-unspecified-name-default-and-type-search
+     */
+    public function testCreateSearchIndexWithDefaultNameAndType(): void
+    {
+        $collection = $this->createCollection($this->getDatabaseName(), $this->getCollectionName());
+
+        $createdName = $collection->createSearchIndex(['mappings' => ['dynamic' => true]]);
+        $this->assertSame('default', $createdName);
+
+        $indexes = $this->waitForIndexes($collection, fn ($indexes) => $this->allIndexesAreQueryable($indexes));
+
+        $this->assertCount(1, $indexes);
+        $this->assertSame('default', $indexes[0]->name);
+        $this->assertSame('search', $indexes[0]->type);
+    }
+
+    /**
      * Randomize the collection name to avoid duplicate index names when running tests concurrently.
      * Search index operations are asynchronous and can take up to a few minutes.
      */
